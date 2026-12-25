@@ -10,7 +10,12 @@ The look and the tools are in `template/`. The approved example is `template/con
 
 Talk to the user in casual Indonesian. The brand owner's master document wins over everything here; ask for it if a rule is unclear.
 
+## Check first, then execute
+Make sure everything is right before recording or rendering. Two gates in `references/cek-sebelum-render.md`: **gate 1** before voices (sources, script, adab),
+**gate 2** before the full render (voices, timing, text, stills). Show the user the result of each gate and wait for their yes.
+
 ## Never
+- Never record voices or start a full render while a gate has an open box the user has not accepted.
 - Never draw the Prophet or his companions. During a source, Dika and Rafi act out the content instead.
 - Never publish, or call an episode ready to publish, before a qualified reviewer has checked the fikih. Creative approval is not fikih approval.
 - Never write a hadith text, number, grading or ruling from memory. Check it, write down where, and mark what is unchecked (`references/fikih.md`).
@@ -18,14 +23,14 @@ Talk to the user in casual Indonesian. The brand owner's master document wins ov
 - Never ask for an API key in chat, and never commit keys, recordings or signed download links.
 
 ## Steps
-1. **Topic and source card.** Fill `kartu-sumber.md`. `references/fikih.md`.
-2. **Script.** Dialogue, narrator lines, one line per shot, 35-45 s. Show it and stop: no voices and no render before the user's yes.
+1. **Topic and source card.** Fill `kartu-sumber.md` from opened sources, before writing the final script. `references/fikih.md`.
+2. **Script.** Dialogue, narrator lines, one line per shot, 35-45 s. Show it with the result of **gate 1** and stop: no voices and no render before the user's yes.
 3. **Voices.** Two takes per line, let the user choose. Say the credit estimate first. `references/suara.md`. Then write `suara/waktu.json`.
 4. **New episode folder.** Copy `template/` into the project once. For each episode copy `contoh-bersin/` to a new name next to it and change, in this order:
    `lines.json`, `suara/`, `waktu.py` (pauses and shots), `episode.json` (all text on screen), `adegan.py` (movement and camera), `susun.py` (only the effects).
 5. **Stills.** `python buat.py <episode> cek 0.7,1.5,...`: at least one time in every shot and every bubble. Open `hasil/cek/lembar.png`, go through the
-   checklist in `references/adegan.md`, show the user a few stills when the look is new.
-6. **Render and video.** `python buat.py <episode> render` in the background, then `video`. After a fix, render only that part: `render 16.1-26.3`.
+   checklist in `references/adegan.md`, then show the user the stills with the result of **gate 2** and stop.
+6. **Render and video**, only after the yes at gate 2. `python buat.py <episode> render` in the background, then `video`. After a fix, render only that part: `render 16.1-26.3`.
 7. **Check.** Full decode, length, contact sheet of one picture per second, a close look at every transition with the hadith card.
 8. **Hand over.** Links to the MP4 and SRT, what changed, what is unchecked. You cannot hear: say so and ask the user to listen.
 

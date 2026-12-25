@@ -48,6 +48,15 @@ python buat.py contoh-bersin cek 0.7,1.5,12.2,20.3
 
 Hasilnya `contoh-bersin/hasil/cek/lembar.png`. Untuk video penuh jalankan `render`, lalu `video` (sekitar 20 menit di komputer di atas).
 
+## Aturan utama: cek dulu, baru eksekusi
+
+Semua harus dipastikan sesuai sebelum rekam suara atau render:
+
+- **Sebelum rekam:** tiap klaim dicek ke sumber yang dibuka langsung, teks Arab dicocokkan kata per kata, adab gerakan karakter ikut dicek, dan naskah disetujui.
+- **Sebelum render:** suara, timing, teks di layar, dan gambar diam tiap adegan dicek dan disetujui.
+
+Daftar lengkapnya ada di [`cek-sebelum-render.md`](skill/fiqh-in-motion/references/cek-sebelum-render.md).
+
 ## Bikin episode baru
 
 Salin `contoh-bersin` jadi folder baru di sebelahnya, lalu ubah berurutan:
