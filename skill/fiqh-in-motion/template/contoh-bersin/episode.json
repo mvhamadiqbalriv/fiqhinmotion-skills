@@ -1,0 +1,27 @@
+{
+ "judul": ["Kok nggak", "*didoain?*"],
+ "judul_kecil": "Kok nggak *didoain?*",
+ "tanda": "@fiqhinmotion",
+ "sumber": {"pita": "Sahih al-Bukhari", "label": "Sahih al-Bukhari no. 6224", "catatan": "Penggalan hadis · terjemahan kerja", "angka": "6224", "kata_pita": 1, "kata_no": 3, "kata_angka": [4, 6, 8, 10]},
+ "pembuka_hadis": [
+  {"teks": ["*Rasulullah*"], "y": 440, "ukuran": 104, "kata": 11},
+  {"teks": ["shallallahu 'alaihi wasallam"], "y": 545, "ukuran": 58, "kata": 12},
+  {"teks": ["bersabda:"], "y": 634, "ukuran": 70, "kata": 15}
+ ],
+ "hadis": [
+  {"ar": "«إذا <b>عَطَسَ</b> أحَدُكُمْ", "arti": ["“Jika salah seorang", "dari kalian *bersin,*"]},
+  {"ar": "فَلْيَقُلِ: <b>الحَمْدُ لِلَّهِ،</b>", "arti": ["ucapkanlah *alhamdulillah.*"]},
+  {"ar": "ولْيَقُلْ له <b>أخُوهُ</b>", "arti": ["Dan hendaklah *saudaranya*"]},
+  {"ar": "-أوْ <b>صاحِبُهُ</b>-:", "arti": ["atau *temannya*"]},
+  {"ar": "<b>يَرْحَمُكَ اللَّهُ»</b>", "arti": ["mengucapkan *yarhamukallah.*”"]}
+ ],
+ "balon": [
+  {"nama": "d2", "teks": ["Kok gue", "nggak *didoain?*"], "pusat": [540, 492], "ujung": [512, 752], "ukuran": 92, "mulai": ["d2", 0], "selesai": "rafi1"},
+  {"nama": "r1", "teks": ["Lo belum bilang", "*alhamdulillah.*"], "pusat": [540, 432], "ujung": [572, 622], "ukuran": 80, "bentuk": 5, "mulai": ["r1", 0], "selesai": "dua2"},
+  {"nama": "d3", "teks": ["*Alhamdulillah!*"], "pusat": [352, 600], "ujung": [268, 748], "ukuran": 76, "bentuk": 6, "lengkung": 10, "mulai": ["d3", 1], "selesai": "rafi3"},
+  {"nama": "r2", "teks": ["*Yarhamukallah.*"], "pusat": [540, 540], "ujung": [512, 726], "ukuran": 92, "bentuk": 4, "mulai": ["r2", 0], "selesai": "dika3"},
+  {"nama": "d4", "teks": ["*Yahdikumullah*", "wa yushlihu balakum."], "pusat": [540, 466], "ujung": [505, 690], "ukuran": 76, "bentuk": 8, "mulai": ["d4", 0], "selesai": "dua4"},
+  {"nama": "h2", "teks": ["*Alhamdulillah*"], "pusat": [372, 828], "ujung": [376, 926], "ukuran": 54, "bentuk": 5, "lengkung": 8, "mulai": ["n2", 7], "selesai": ["n2", 8]},
+  {"nama": "h5", "teks": ["*Yarhamukallah*"], "pusat": [742, 828], "ujung": [752, 926], "ukuran": 54, "bentuk": 7, "lengkung": -8, "mulai": ["n2", 14], "selesai": "dika2"}
+ ]
+}

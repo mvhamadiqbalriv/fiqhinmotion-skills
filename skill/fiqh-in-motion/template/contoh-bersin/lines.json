@@ -1,0 +1,44 @@
+{
+ "judul": "Kok nggak didoain?",
+ "voices": {
+  "d": {
+   "who": "Dika",
+   "eleven": "Alqis",
+   "id": "XotCjwyXKZut9iYp5lQ8"
+  },
+  "r": {
+   "who": "Rafi",
+   "eleven": "ChrizBe",
+   "id": "xw9TKt9F8gTH9KkstbE9"
+  },
+  "n": {
+   "who": "Narator",
+   "eleven": "Baron",
+   "id": "gQQvBatMocMgEreeSqHb"
+  }
+ },
+ "urutan": [
+  "d1",
+  "d2",
+  "r1",
+  "n1",
+  "n2",
+  "n3",
+  "d3",
+  "r2",
+  "d4",
+  "n4"
+ ],
+ "lines": {
+  "d1": "Haaa... HATCHIII!",
+  "d2": "Kok gue | nggak didoain?",
+  "r1": "Lo belum bilang | alhamdulillah.",
+  "n1": "Dalam Sahih al-Bukhari | nomor enam ribu dua ratus dua puluh empat, | Rasulullah shallallahu 'alaihi wasallam bersabda:",
+  "n2": "Jika salah seorang dari kalian bersin, | ucapkanlah alhamdulillah. | Dan hendaklah saudaranya | atau temannya | mengucapkan yarhamukallah.",
+  "n3": "Yang bersin memuji Allah, | yang mendengar mendoakan.",
+  "d3": "HATCHI! | Alhamdulillah!",
+  "r2": "Yarhamukallah.",
+  "d4": "Yahdikumullah | wa yushlihu balakum.",
+  "n4": "Wallahu a'lam bishawab."
+ }
+}
