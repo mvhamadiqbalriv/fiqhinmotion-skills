@@ -152,10 +152,10 @@ FLIP = [(SH["buku"] + .15, .75), (SH["buku"] + .72, .75), (SH["nomor"] + .25, .8
 
 
 def tampak(s):
-    """Jamaah di balik lengkung: rukuk sampai Dika berhenti, berdiri lagi saat keduanya jalan masuk. Yang tidak masuk gambar dimatikan supaya render cepat."""
-    ada = "rafi_dalam" if s == "rukuk" else "rafi_berdiri" if s in ("rapi", "masuk") else "rafi_rukuk" if s in ("lari", "dika1", "dua1") else "-"
+    """Jamaah di balik lengkung: rukuk sampai Dika berhenti, duduk tahiyat saat keduanya jalan masuk. Yang tidak masuk gambar dimatikan supaya render cepat."""
+    ada = "rafi_dalam" if s == "rukuk" else "rafi_duduk" if s in ("rapi", "masuk") else "rafi_rukuk" if s in ("lari", "dika1", "dua1") else "-"
     for o in bpy.data.objects:
-        if o.name.startswith(("rafi_dalam", "rafi_rukuk", "rafi_berdiri")):
+        if o.name.startswith(("rafi_dalam", "rafi_rukuk", "rafi_duduk")):
             for c in o.children: c.hide_render = not o.name.startswith(ada)
 
 
