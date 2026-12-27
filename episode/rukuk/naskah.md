@@ -34,6 +34,12 @@ Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi 
 - Dika di penutup terlihat serius belajar tenang, bukan bercanda. Al-Majmu' 4/206 menyebut sunnahnya tidak bermain-main saat berjalan ke salat.
 - Nomor hadisnya tiga digit. `kata_angka` di `episode.json` menjadi `[4, 6, 8]` dan kata "Rasulullah" ada di urutan 9. Posisi angka di `susun.py` ikut diubah.
 
+## Storyboard
+- 17 gambar diam sudah dirender dan diperiksa (27 Des 2026). Pemilik belum menyetujuinya.
+- `suara/waktu.json` berisi waktu perkiraan, bukan dari rekaman. Ganti setelah suara direkam.
+- Beda dari tabel shot: Rafi berdiri santai sejak awal (tidak masuk dari belakang), dan di shot 8 Rafi berdiri di samping Dika, bukan di depan pintu.
+- Latar `serambi.py` dibuat baru karena latar "Sandal gue mana?" tidak ada di repo. Sepatu Dika diganti sandal.
+
 ## Gerbang 1
 - [x] Setiap klaim punya baris di `kartu-sumber.md`, termasuk alasan di balik lelucon
 - [x] Setiap sumber dibuka: edisi, jilid, halaman, dan nomor hadis tertera di halamannya
