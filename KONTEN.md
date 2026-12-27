@@ -21,11 +21,12 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Numpang lewat!" | Hak orang lewat saat nongkrong di jalan | Sahih al-Bukhari 2465 | Gang depan warung, sore | 0:51 | `lewat` |
 | "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | 0:47 | `diem` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | Rekam | 27 Des 2026 | `bawa` |
+| "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | Naskah | 27 Des 2026 | `rukuk` |
 
 ## Ide yang belum diambil
 
@@ -33,7 +34,6 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 
 | Ide judul | Pembahasan | Petunjuk sumber |
 |---|---|---|
-| "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 |
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
 | "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
