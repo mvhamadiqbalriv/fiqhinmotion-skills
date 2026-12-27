@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 28 Desember 2026
 
-## Selesai dirender (11)
+## Selesai dirender (12)
 
 Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
@@ -21,12 +21,13 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Numpang lewat!" | Hak orang lewat saat nongkrong di jalan | Sahih al-Bukhari 2465 | Gang depan warung, sore | 0:51 | `lewat` |
 | "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | 0:47 | `diem` |
 | "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | 0:57 | `bawa` |
+| "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim lesehan, sore | 0:57 | `lagi` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (0)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim | Cek | 28 Des 2026 | `lagi` |
+| _Belum ada_ | | | | | | |
 
 ## Ide yang belum diambil
 
