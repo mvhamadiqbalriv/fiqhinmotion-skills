@@ -4,8 +4,9 @@ import json, os, re
 H = os.path.dirname(os.path.abspath(__file__)); DIR = H + "/suara"
 L = json.load(open(H + "/lines.json", encoding="utf-8")); W = json.load(open(DIR + "/waktu.json", encoding="utf-8"))
 end = lambda k: W[k]["words"][-1][2]
-T = {"d1": .45}
-S2 = T["d1"] + end("d1") + .75
+T = {"d1": .75}
+RK = T["d1"] + W["d1"]["words"][1][1] - .06                 # "udah rukuk!" terdengar di atas gambar jamaah
+S2 = T["d1"] + end("d1") + .95
 T["r1"] = S2 + .15
 S3 = T["r1"] + end("r1") + .3
 T["d2"] = S3 + .1
@@ -26,7 +27,7 @@ T["r3"] = S9 + .15
 S10 = T["r3"] + end("r3") + .6
 T["n4"] = S10 + .3
 END = T["n4"] + end("n4") + .75
-SHOTS = [("lari", 0, 0), ("rafi1", S2, .2), ("dika1", S3, .2), ("dua1", S4, .2), ("buku", S5, .42), ("nomor", NO, .25), ("rasul", RS, .42), ("hadis", S6, .30),
+SHOTS = [("lari", 0, 0), ("rukuk", RK, .2), ("rafi1", S2, .2), ("dika1", S3, .2), ("dua1", S4, .2), ("buku", S5, .42), ("nomor", NO, .25), ("rasul", RS, .42), ("hadis", S6, .30),
          ("rapi", S7, .42), ("pelan", S8, .42), ("rafi2", S9, .2), ("masuk", S10, .42)]
 
 

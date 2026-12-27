@@ -2,12 +2,13 @@
 
 Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi pasti baru diketahui setelah rekaman.
 
-**Latar:** serambi masjid, menjelang malam, salat Magrib. Imam dan jamaah tidak ditampilkan.
+**Latar:** serambi masjid, menjelang malam, salat Magrib. Jamaah terlihat sebentar saat rukuk (orang biasa, dari samping belakang); imam tidak ditampilkan.
 **Pesan:** datang ke salat dengan tenang; yang tertinggal bisa disempurnakan.
 
 | Shot | Detik | Baris | Suara | Gambar |
 |---|---|---|---|---|
-| 1 | 0-2 | d1 | Dika: "Buruan, udah rukuk!" | Dika lari masuk serambi, satu sandal terlempar. Judul besar. |
+| 1 | 0-1 | d1 | Dika: "Buruan, ..." | Dika lari di halaman, satu sandal terlempar. Judul besar. |
+| 1b | 1-3 | d1 | Dika: "... udah rukuk!" (suara dari luar) | Di dalam masjid, satu saf jamaah sedang rukuk. |
 | 2 | 3-4 | r1 | Rafi: "Jalan aja, Dik." | Rafi berjalan santai dari belakang, suaranya pelan. |
 | 3 | 4-6 | d2 | Dika: "Nanti ketinggalan!" | Dika lari di tempat, menunjuk ke dalam masjid. |
 | 4 | 6-9 | r2 | Rafi: "Yang ketinggalan, nanti disempurnain." | Rafi mengangkat telapak tangan. Dika berhenti. |
@@ -35,8 +36,9 @@ Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi 
 - Nomor hadisnya tiga digit. `kata_angka` di `episode.json` menjadi `[4, 6, 8]` dan kata "Rasulullah" ada di urutan 9. Posisi angka di `susun.py` ikut diubah.
 
 ## Storyboard
-- 17 gambar diam sudah dirender dan diperiksa (27 Des 2026). Pemilik belum menyetujuinya.
+- Revisi 1 (28 Des 2026) atas permintaan pemilik: batas suci diperjelas, ada adegan jamaah rukuk, dan buku di depan Dika dan Rafi dihapus. 18 gambar diam sudah dirender dan diperiksa. Pemilik belum menyetujuinya.
 - `suara/waktu.json` berisi waktu perkiraan, bukan dari rekaman. Ganti setelah suara direkam.
+- Batas suci ada di tepi serambi. Di halaman mereka memakai sandal; di serambi harus tanpa alas kaki.
 - Beda dari tabel shot: Rafi berdiri santai sejak awal (tidak masuk dari belakang), dan di shot 8 Rafi berdiri di samping Dika, bukan di depan pintu.
 - Latar `serambi.py` dibuat baru karena latar "Sandal gue mana?" tidak ada di repo. Sepatu Dika diganti sandal.
 

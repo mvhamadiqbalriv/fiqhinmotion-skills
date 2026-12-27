@@ -24,6 +24,7 @@ AWAL = dict(x=0, y=0, z=0, R=rest, L=rest, lean=0, nod=0, yaw=0, turn=0, tilt=0,
 GERAK = {
  "dika": {
   "lari": (dict(x=1.35, y=.6, R="depan", L="belakang", lean=15, nod=-2, yaw=-42, turn=16, tilt=5, ayun=40, irama=2.6), [(0, 2.7, "x", 2.35)]),
+  "rukuk": (dict(x=9), []),
   "rafi1": (dict(x=9), []),
   "dika1": (dict(x=X, R="tunjuk", L="chest", lean=4, nod=-2, yaw=12, turn=-8, tilt=8, ayun=13, irama=2.6), []),
   "dua1": (dict(x=X, R="tunjuk", L=rest, yaw=26, turn=8, tilt=3, nod=2), [(.7, .5, "R", rest), (.9, .5, "nod", 9), (.9, .5, "tilt", 9)]),
@@ -38,9 +39,10 @@ GERAK = {
   "rapi": (dict(x=X, y=.3, R="chest", L=rest, yaw=-24, turn=26, nod=6, ayun=15, irama=.9), []),
   "pelan": (dict(x=1.0, y=1.0, R="imbang", L="imbang", lean=-4, nod=12, yaw=-34, turn=20, tilt=4, ayun=30, irama=.42), []),
   "rafi2": (dict(x=9), []),
-  "masuk": (dict(x=2.6, y=-4.7, z=S.PORCH, yaw=184, turn=-16, nod=2, ayun=14, irama=.9), [])},
+  "masuk": (dict(x=4.05, y=-4.9, z=S.PORCH, yaw=184, turn=-16, nod=2, ayun=14, irama=.9), [])},
  "rafi": {
   "lari": (dict(x=-2.3, y=-1.0, R=rest, L=rest, lean=0, yaw=-30, turn=-4, tilt=-3, ayun=14, irama=1.0), [(0, 2.7, "x", -1.9)]),
+  "rukuk": (dict(x=-9), []),
   "rafi1": (dict(x=-X, R="tahan", L=rest, yaw=-14, turn=-14, tilt=-4, nod=4, ayun=8, irama=1.0), []),
   "dika1": (dict(x=-9), []),
   "dua1": (dict(x=-X, R=rest, L="open", yaw=-24, turn=-6, tilt=-4, nod=3), []),
@@ -55,7 +57,7 @@ GERAK = {
   "rapi": (dict(x=-X + .3, y=0, yaw=-28, turn=-4, nod=2, tilt=-4, ayun=14, irama=.9), []),
   "pelan": (dict(x=-X, y=-1.6, R=rest, L=rest, yaw=-20, turn=-16, tilt=-7), []),
   "rafi2": (dict(x=-X, R=rest, L="open", yaw=-12, turn=-14, tilt=-9, nod=4), []),
-  "masuk": (dict(x=.1, y=-4.6, z=S.PORCH, yaw=166, turn=-6, nod=2, ayun=14, irama=.9), [])}}
+  "masuk": (dict(x=1.7, y=-4.8, z=S.PORCH, yaw=166, turn=-6, nod=2, ayun=14, irama=.9), [])}}
 for c in GERAK:                                              # shot buku memakai sikap shot sebelumnya
     for n in ("buku", "nomor"): GERAK[c][n] = GERAK[c]["dua1"]
 nilai = lambda v: P[v] if isinstance(v, str) else v
@@ -63,6 +65,7 @@ nilai = lambda v: P[v] if isinstance(v, str) else v
 # kamera: (lokasi, sasaran, lebar, roll, fstop) awal -> akhir
 C = {
  "lari": (((.6, 24, 5.4), (0, 0, 6.15), 8.8, -2, .5), ((.6, 24, 5.4), (.25, 0, 6.1), 8.3, -3, .5)),
+ "rukuk": (((S.IX - 11, 24, 11.5), (S.IX + 1.6, -2.2, 5.2), 10.0, -1, .5), ((S.IX - 10, 24, 11.5), (S.IX + 1.8, -2.2, 5.0), 9.2, 0, .5)),
  "rafi1": (((-1.0, 18, 6.0), (-X, 0, 5.95), 5.5, -1.0, .33), ((-1.4, 18, 6.0), (-X, 0, 5.90), 5.1, -1.8, .33)),
  "dika1": (((1.2, 18, 6.0), (X + .25, 0, 5.90), 5.9, 1.0, .33), ((1.2, 18, 6.0), (X + .25, 0, 5.85), 5.5, 2.0, .33)),
  "dua1": (((.5, 22, 5.8), (-.05, 0, 5.85), 8.0, 1, .4), ((.5, 22, 5.8), (-.15, 0, 5.85), 7.5, 0, .4)),
@@ -72,7 +75,7 @@ C = {
  "rapi": (((.4, 22, 5.6), (.15, 0, 4.6), 7.8, 0, .4), ((.4, 22, 5.6), (.2, 0, 4.55), 7.4, 0, .4)),
  "pelan": (((.7, 24, 5.0), (-.1, 0, 4.9), 8.4, 1.5, .5), ((.7, 24, 5.0), (.0, 0, 4.9), 8.0, 0, .5)),
  "rafi2": (((-1.0, 18, 6.0), (-X, 0, 5.9), 5.6, -1, .33), ((-1.4, 18, 6.0), (-X, 0, 5.9), 5.2, -2, .33)),
- "masuk": (((1.0, 22, 6.2), (1.35, -4.6, 5.5), 8.4, 0, .6), ((1.0, 22, 6.2), (1.35, -4.6, 5.4), 7.9, 0, .6))}
+ "masuk": (((2.0, 22, 6.2), (2.45, -4.6, 5.5), 8.6, 0, .6), ((2.0, 22, 6.2), (2.45, -4.6, 5.4), 8.1, 0, .6))}
 HK = [(HD, .01, ((0, 24, 7.4), (0, 0, 6.72), 8.1, 0, .9)), (HD + f2[0] + .3, .8, ((.9, 22, 7.2), (1.1, 0, 6.82), 6.5, 1, .9)), (HD + f2[1] - .1, .8, ((0, 24, 7.4), (0, 0, 6.72), 7.9, 0, .9)),
       (HD + f2[3] - .1, .6, ((.4, 23, 7.3), (.35, 0, 6.75), 7.4, 1.5, .9)), (HD + f2[4] - .1, .8, ((-.2, 24, 7.4), (-.1, 0, 6.72), 7.7, 0, .9))]
 flat5 = lambda c: tuple(c[0]) + tuple(c[1]) + tuple(c[2:])
@@ -91,7 +94,7 @@ def kamera(t):
     else:
         q = min(1, (t - t0) / max(.8, t1 - t0)); q = 1 - (1 - q) ** 2
         v = tuple(x + (y - x) * q for x, y in zip(flat5(C[s][0]), flat5(C[s][1])))
-    G.cam(V(v[:3]), V(v[3:6]), v[6], v[7], fokus=(BK, .4, 1.6) if s in ("buku", "nomor") else (v[0], -4.6, v[5]) if s == "masuk" else None)
+    G.cam(V(v[:3]), V(v[3:6]), v[6], v[7], fokus=(BK, .4, 1.6) if s in ("buku", "nomor") else (v[0], -4.6, v[5]) if s == "masuk" else (S.IX + 1, .6, 2) if s == "rukuk" else None)
     bpy.context.scene.camera.data.dof.aperture_fstop = v[8]
 
 
@@ -127,11 +130,11 @@ def tubuh(t):
     # sandal kanan Dika: terbang saat lari, tergeletak sampai kartu hadis selesai; sesudah itu dipakai lagi
     p = ob["dika_sandalR"]
     if t < LEPAS or t >= SH["rasul"] and s != "masuk": p.matrix_world = ob["dika_footR"].matrix_world
-    elif s == "masuk": taruh(p, (2.95, -1.9, .49), 176)
+    elif s == "masuk": taruh(p, (4.42, -2.6, .49), 176)
     else:
         q = min(1, (t - LEPAS) / 1.5); w = V((.9, .2, .8)).lerp(V((-.15, 1.9, .5)), q) + V((0, 0, 4 * 3.0 * q * (1 - q)))
         p.matrix_world = M.LocRotScale(w, (RZ(60 + 160 * q) @ RX(-520 * (1 - q)) @ RY(150 * (1 - q))).to_quaternion(), None)
-    for n, (x, y, z) in (("dika_sandalL", (2.25, -1.9, .49)), ("rafi_sandalR", (.45, -1.9, .49)), ("rafi_sandalL", (-.25, -1.9, .49))):
+    for n, (x, y, z) in (("dika_sandalL", (3.7, -2.6, .49)), ("rafi_sandalR", (2.05, -2.6, .49)), ("rafi_sandalL", (1.35, -2.6, .49))):
         if s == "masuk": taruh(ob[n], (x, y, z), 180)
         else: ob[n].matrix_world = ob[n.replace("sandal", "foot")].matrix_world
     ob["dika_hat"].matrix_world = ob["dika_skull"].matrix_world @ A.REST
@@ -144,9 +147,7 @@ FLIP = [(SH["buku"] + .15, .75), (SH["buku"] + .72, .75), (SH["nomor"] + .25, .8
 
 
 def pose(t):
-    tubuh(t); s = shot(t)[0]; ob = bpy.data.objects; r = ob["bukudepan"]; depan = s in ("rasul", "hadis")
-    r.scale, r.location = ((.74,) * 3, (0, 5.05, 1.62)) if depan else ((1, 1, 1), (BK, 0, 0))
-    for o in TABLE: o.hide_render = not depan
+    tubuh(t); s = shot(t)[0]; ob = bpy.data.objects; r = ob["bukudepan"]; r.scale, r.location = (1, 1, 1), (BK, 0, 0)          # buku hanya di shot buku dan nomor
     q = [(t - a) / d for a, d in FLIP if 0 < (t - a) / d < 1]; A.balik(ob["halaman"], q[0] if q else 0)
     ob["halaman"].data.update_tag(); kamera(t); bpy.context.view_layer.update()
 

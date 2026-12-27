@@ -35,5 +35,6 @@ Terjemahan kerja: "Jika kalian mendengar iqamah, berjalanlah menuju salat, henda
 1. Cukupkah ceritanya dibuat Magrib tanpa menyebut pengecualian Jumat dan waktu hampir habis?
 2. Tepatkah "berwibawa" untuk الوقار?
 3. Lelucon penutup, Dika berjalan kelewat lambat lalu ditegur Rafi: masih pantas, atau diganti?
+4. Posisi rukuk jamaah di shot 1b (punggung rata, tangan di lutut, saf rapat): sudah benar untuk ditampilkan? Belum dicek ke kitab.
 
 Keputusan reviewer: ______

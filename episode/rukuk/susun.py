@@ -25,7 +25,7 @@ BAL = [("b_" + b["nama"], kapan(b["mulai"]) - .06, kapan(b["selesai"]) - .03, b[
 
 def judul(im, t):
     """Besar di pembuka dan penutup, kecil di tengah."""
-    a, b = SH["rafi1"] - .5, SH["masuk"] + .15; q = sm((t - a) / .45) * (1 - sm((t - b) / .45)); w = .7 * sin(t * 1.7)
+    a, b = SH["rukuk"] - .15, SH["masuk"] + .15; q = sm((t - a) / .45) * (1 - sm((t - b) / .45)); w = .7 * sin(t * 1.7)
     if q < 1: put(im, "besar", (540, 330), 1 - .56 * q, w * (1 - q), 1 - sm((q - .72) / .2), (0, -104 * q))
     if q > .7: put(im, "kecil", (540, 226), 1 + .5 * (1 - q), 0, sm((q - .70) / .16))
     put(im, "pil")
