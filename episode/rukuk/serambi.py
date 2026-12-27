@@ -61,33 +61,25 @@ def serambi():
     box((0, -30, -.12), (120, 56, .1), flat("#C6A57E"), 0)
     box((0, -7.4, PORCH / 2), (40, 7.5, PORCH), marmer, .02)          # lantai serambi: bersih, beda warna dari halaman
     for i in range(-9, 10): box((i * 2.0, -7.4, PORCH + .006), (.05, 7.4, .012), flat("#D8CCB4"), 0)
-    # deretan tiang dan lengkung
+    # deretan tiang dan lengkung; satu lengkung tepat di tengah supaya jamaah kelihatan di antara Dika dan Rafi
     y, z0, h, top, W = -6.3, 6.4, 2.7, 15, 4.9
-    for c in range(-3, 3):
-        x = (c + .5) * W; w = W - .9
-        for dy, m in ((0, krem),): sheet(lambda u, v: V((x + (u - .5) * W, y + dy, (a := lengkung((u - .5) * W, w, z0, h) if abs(u - .5) * W < w / 2 else z0) + (top - a) * v)), 44, 6, None, m, thick=.5, line=.03, sub=0)
+    for c in range(-3, 4):
+        x = c * W; w = W - .9
+        o = sheet(lambda u, v: V((x + (u - .5) * W, y, (a := lengkung((u - .5) * W, w, z0, h) if abs(u - .5) * W < w / 2 else z0) + (top - a) * v)), 44, 6, None, krem, thick=.5, line=.03, sub=0)
+        o.visible_shadow = False                              # supaya ruang salat di belakangnya tidak gelap
         sheet(lambda u, v: V((x + (u - .5) * w * (1 + .10 * v), y + .3, lengkung((u - .5) * w, w, z0, h) + .02 + .24 * v)), 44, 2, None, sage, thick=.10, line=.02, sub=0)
         lampu(x, y - 1.0, 7.3)
-    for c in range(-3, 4):
-        x = c * W; box((x, y, PORCH + 2.95), (.8, .8, 5.9), krem, .03)
+    for c in range(-4, 4):
+        x = (c + .5) * W; box((x, y, PORCH + 2.95), (.8, .8, 5.9), krem, .03)
         box((x, y, PORCH + .3), (1.05, 1.05, .6), sage, .03); box((x, y, 6.45), (1.08, 1.0, .3), sage, .03)
-    # dinding ruang salat (kiri layar) dan pintunya yang terang
-    yw, dx, dw = -10.6, 2.45, 3.1
-    box((dx + dw / 2 + 9, yw, 8), (18, .3, 16), krem, 0); box(((dx - dw / 2 - .2) / 2, yw, 8), (dx - dw / 2 + .2, .3, 16), krem, 0)
-    sheet(lambda u, v: V((dx + (u - .5) * dw, yw + .15, (a := lengkung((u - .5) * dw, dw, 5.4, 1.7)) + (16 - a) * v)), 30, 2, None, krem, thick=.3, line=.03, sub=0)
-    box((dx + .7, yw - 3.2, 5), (5.2, .1, 12), flat("#F3C777"), 0); box((dx + .5, yw - 1.6, PORCH), (4.6, 3.2, .06), flat("#8FA374"), 0)        # ruang salat: dinding terang, karpet hijau
-    for i in range(3): box((dx + .5, yw - .7 - i * .9, PORCH + .04), (4.6, .1, .02), flat("#FFEFC4"), 0)
-    sheet(lambda u, v: V((dx + (u - .5) * 1.9, yw - 3.1, PORCH + (lengkung((u - .5) * 1.9, 1.9, 3.6, 1.1) - PORCH) * v)), 24, 2, None, flat("#FFE0A0"), thick=.02, line=.02, sub=0)
-    sheet(lambda u, v: V((dx + (u - .5) * dw * (1 + .13 * v), yw + .34, lengkung((u - .5) * dw, dw, 5.4, 1.7) + .28 * v)), 30, 2, None, sage, thick=.1, line=.02, sub=0)
-    for s in (-1, 1): box((dx + s * (dw / 2 + .1), yw + .3, 3), (.28, .16, 4.9), sage, .02)
-    # senja (kanan layar)
-    for i, c in enumerate(("#6F6A8E", "#9A7B93", "#C98C84", "#E9A46F", "#F6C27A", "#FFE0A0")):
-        b = 13.4 - i * 2.0; sheet(lambda u, v: V((-26 + 27 * u, -24 + i * .05, b - 3.4 + 7 * v * (1 if i == 0 else .49) + .25 * sin(u * 9 + i))), 30, 1, None, flat(c), thick=.01, line=0, sub=0)
-    ball((.75, .05, .75), (-3.9, -23.2, 5.0), None, flat("#FFEFC4"), line=0)
-    for x, z, r, c in ((-1.0, 2.4, 1.7, "#5E6B52"), (-3.2, 1.8, 1.6, "#4C5A48"), (-5.6, 2.6, 1.9, "#5E6B52"), (-8.2, 2.2, 2.0, "#4C5A48"), (-11, 2.8, 2.4, "#5E6B52")): ball((r, .2, r), (x, -19 + .1 * x, z), None, flat(c), line=0)
-    for x, w, z in ((-4.4, 2.6, 2.4), (-7.6, 3.0, 2.9)):
-        box((x, -17, z / 2), (w, .2, z), flat("#7A5E63"), 0); mesh([(x - w * .62, -16.9, z), (x + w * .62, -16.9, z), (x, -16.9, z + 1.1)], [(0, 1, 2)], None, flat("#4C5A48"), line=0, sub=0)
-        box((x + .5, -16.8, z * .55), (.5, .05, .6), flat("#FFD98A"), 0)
+    # ruang salat di balik lengkung: karpet, dinding, jendela; jamaahnya dipasang di ruang_salat()
+    box((0, -17.2, PORCH / 2 + .03), (44, 15, PORCH), flat("#7F9A6C"), 0); box((0, -24, 8), (44, .3, 18), krem, 0); box((0, -23.8, PORCH + .8), (44, .2, 1.6), sage, .02)
+    for c in range(-3, 4):
+        x = c * 6.0
+        sheet(lambda u, v: V((x + (u - .5) * 2.6, -23.75, 4.2 + (lengkung((u - .5) * 2.6, 2.6, 7.2, 1.6) - 4.2) * v)), 30, 2, None, flat("#F3C777"), thick=.02, line=.03, sub=0)
+        sheet(lambda u, v: V((x + (u - .5) * 2.6 * (1 + .14 * v), -23.65, lengkung((u - .5) * 2.6, 2.6, 7.2, 1.6) + .3 * v)), 30, 2, None, sage, thick=.1, line=.02, sub=0)
+        box((x, -23.65, 5.9), (.14, .12, 3.4), sage, .02); box((x, -23.65, 5.9), (2.7, .12, .14), sage, .02)
+    kabut = G.trans("#F6DFAE", .36); sheet(lambda u, v: V((-22 + 44 * u, -8.6, PORCH + 12 * v)), 1, 1, None, kabut, thick=0, line=0, sub=0)      # udara hangat: jamaah hanya samar
     # rak sandal dan tanaman
     kayu = mat("#A06C45", "#7F5233")
     for z in (.42, 1.12): box((-4.35, -2.55, z), (2.2, .75, .09), kayu, .02)
@@ -112,9 +104,9 @@ def batas_suci():
     hijau, putih = mat("#4F7F5F", "#3A6248"), flat("#FFF8E6")
     box((0, -3.60, PORCH / 2), (40, .12, PORCH), hijau, .02); box((0, -3.72, PORCH + .02), (40, .36, .05), putih, .02)
     for x in (-10, -5, 0, 5, 10): tulisan("BATAS SUCI", (x, -3.52, PORCH / 2 - .02), .46, putih)
-    box((0, -4.1, PORCH + 1.3), (.12, .12, 2.6), mat("#7A4F33"), .02); box((0, -4.1, PORCH + .06), (.9, .5, .1), mat("#7A4F33"), .02)
-    box((0, -4.0, 3.75), (1.86, .10, 1.62), putih, .03); box((0, -3.95, 3.75), (1.70, .08, 1.46), hijau, 0)
-    tulisan("BATAS\nSUCI", (0, -3.89, 3.95), .60, putih); tulisan("lepas alas kaki", (0, -3.89, 3.21), .27, putih)
+    for x in (-.6, .6): box((x, -4.1, PORCH + .3), (.1, .1, .6), mat("#7A4F33"), .02)          # papan pendek, tidak menutupi jamaah
+    box((0, -4.0, 1.66), (2.1, .10, 1.16), putih, .03); box((0, -3.95, 1.66), (1.96, .08, 1.02), hijau, 0)
+    tulisan("BATAS SUCI", (0, -3.89, 1.84), .44, putih); tulisan("lepas alas kaki", (0, -3.89, 1.40), .27, putih)
     for i, (x, y, a) in enumerate(((-3.3, -2.95, 176), (5.5, -3.0, 172), (-6.2, -3.0, 190), (6.6, -2.9, 181))):
         for s in (-1, 1): p = piv("sandal_jamaah", None, (x + s * .37, y + .06 * s, .49)); p.rotation_quaternion = M.Rotation(rad(a - 5 * s), 3, "Z").to_quaternion(); alas(p, s, p)
 
@@ -125,22 +117,43 @@ JAMAAH = ((("#F4EEDF", "#D3C8B0"), ("#3F3A44", "#2B2730"), ("#7C6A8C", "#5E4F6D"
           (("#F4EEDF", "#D3C8B0"), ("#F4EEDF", "#D3C8B0"), ("#A4604A", "#7E4534")),
           (("#B7C2A0", "#8F9B78"), ("#3F3A44", "#2B2730"), None))
 RUKUK = dict(badan=-86, kepala=3, lengan=((.35, -.30, -1), (-.20, -.80, -.55), (-.10, -.30, -.9), (-.1, -1, -.2)))      # arah lengan dalam ruang dunia
+BERDIRI = ((.36, .36, -.85), (-.72, .52, .10), (-.95, .22, .05), (-.05, -1, .1))             # bersedekap
 IX = -60                                                     # ruang salat berdiri jauh di samping, seperti buku
 
 
-def orang_rukuk(i, x, y):
-    """Salinan diam model Rafi dalam posisi rukuk: punggung rata, tangan di lutut, menghadap +x (kiri layar)."""
-    ob, (koko, peci, sarung) = bpy.data.objects, JAMAAH[i % len(JAMAAH)]
-    r = piv(f"rafi_jamaah{i}", None, (x, y, 0)); bpy.context.view_layer.update(); asal = ob["rafi"].matrix_world.inverted()
+def cetak(i):
+    """Model Rafi dalam sikapnya sekarang, dibekukan dengan baju jamaah ke-i. Hasil: [(mesh, matriks)] untuk ditempel berkali-kali."""
+    ob, (koko, peci, sarung) = bpy.data.objects, JAMAAH[i % len(JAMAAH)]; asal = ob["rafi"].matrix_world.inverted(); dg = bpy.context.evaluated_depsgraph_get(); isi = []
     ganti = {"#9BA383": mat(*koko), "#5A4133": mat(*peci), "#CFAE8C": mat("#8A7F78", "#6A605B")}
+    def ambil(o, m):
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
+        for k, q in enumerate(me.materials):
+            if q and q.name in ganti: me.materials[k] = ganti[q.name]
+        isi.append((me, m))
     for o in list(ob["rafi"].children_recursive):
         if o.type != "MESH" or o.parent.name.startswith("rafi_sandal") or o.data.materials[0].name == "flat" + K.LINE: continue
         if sarung and o.parent.name.startswith("rafi_leg"): continue                       # celana tertutup sarung
-        c = o.copy(); c.data = o.data.copy(); bpy.context.collection.objects.link(c); c.parent = r; c.matrix_parent_inverse = M(); c.matrix_basis = asal @ o.matrix_world
-        for k, m in enumerate(c.data.materials):
-            if m and m.name in ganti: c.data.materials[k] = ganti[m.name]
-    if sarung: loft([(0, .02, z, a, b) for z, a, b in ((.34, .80, .52), (.38, .84, .56), (1.2, .80, .55), (2.0, .76, .52), (2.4, .70, .46), (2.6, .5, .35))], r, mat(*sarung), p=2.4)
-    r.rotation_quaternion = M.Rotation(rad(-90), 3, "Z").to_quaternion()
+        ambil(o, asal @ o.matrix_world)
+    if sarung:
+        o = loft([(0, .02, z, a, b) for z, a, b in ((.34, .80, .52), (.38, .84, .56), (1.2, .80, .55), (2.0, .76, .52), (2.4, .70, .46), (2.6, .5, .35))], None, mat(*sarung), p=2.4)
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); ambil(o, M.Identity(4)); bpy.data.objects.remove(o)
+    return isi
+
+
+def ringkas(isi, rasio=.22):
+    """Salinan mesh yang lebih ringan untuk orang di kejauhan, supaya render tidak lambat. isi: daftar hasil cetak()."""
+    O = []
+    for me in {me for q in isi for me, _ in q if len(me.polygons) >= 400}:
+        o = bpy.data.objects.new("r", me); bpy.context.collection.objects.link(o); o.modifiers.new("d", "DECIMATE").ratio = rasio; O.append((me, o))
+    dg = bpy.context.evaluated_depsgraph_get(); baru = {me: bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg) for me, o in O}
+    for _, o in O: bpy.data.objects.remove(o)
+    return [[(baru.get(me, me), m) for me, m in q] for q in isi]
+
+
+def jamaah(nama, isi, x, y, z=0):
+    """Satu orang menghadap +x (kiri layar, arah kiblat)."""
+    r = piv("rafi_" + nama, None, (x, y, z)); r.rotation_quaternion = M.Rotation(rad(-90), 3, "Z").to_quaternion()
+    for me, m in isi: c = bpy.data.objects.new("j", me); bpy.context.collection.objects.link(c); c.parent = r; c.matrix_basis = m
 
 
 def ruang_salat():
@@ -148,9 +161,15 @@ def ruang_salat():
     ob = bpy.data.objects; q = M.Rotation(rad(RUKUK["badan"]), 3, "X"); b = ob["rafi_body"]; hip = V((0, 0, 2.3))
     b.rotation_quaternion = q.to_quaternion(); b.location = hip - q @ hip; ob["rafi_head"].rotation_quaternion = M.Rotation(rad(RUKUK["kepala"]), 3, "X").to_quaternion()
     for s in (1, -1): A.set_arm("rafi", s, tuple(tuple(q.inverted() @ V(v)) for v in RUKUK["lengan"]))
-    bpy.context.view_layer.update()
-    for i in range(5): orang_rukuk(i, IX, 1.0 - i * 2.05)
-    b.rotation_quaternion = (1, 0, 0, 0); b.location = (0, 0, 0)
+    bpy.context.view_layer.update(); n = len(JAMAAH); R = [cetak(i) for i in range(n)]
+    for i in range(5): jamaah(f"dalam{i}", R[i], IX, 1.0 - i * 2.05)
+    b.rotation_quaternion = (1, 0, 0, 0); b.location = (0, 0, 0); ob["rafi_head"].rotation_quaternion = M.Rotation(rad(-16), 3, "X").to_quaternion()
+    for s in (1, -1): A.set_arm("rafi", s, BERDIRI)
+    bpy.context.view_layer.update(); B = [cetak(i) for i in range(n)]
+    R, B = ringkas(R), ringkas(B)
+    # yang terlihat samar dari halaman: saf demi saf, dilihat dari samping. Rukuk di awal cerita, berdiri lagi di akhir
+    for a in range(-2, 3):
+        for q in range(3): jamaah(f"rukuk{a}{q}", R[(a * 2 + q + 5) % n], a * 4.9 - 1.7, -11.2 - q * 2.1, PORCH + .06); jamaah(f"berdiri{a}{q}", B[(a * 2 + q + 5) % n], a * 4.9 - .2 + .1 * q, -11.2 - q * 2.1, PORCH + .06)
     krem, sage = mat("#F0DDB8", "#CDB48C"), mat("#A9B08F", "#7F8868")
     box((IX, -4, -.06), (44, 26, .1), flat("#7F9A6C"), 0)      # karpet dan garis saf
     for x in (-13.2, -6.6, 0, 6.6): box((IX + x - .95, -4, .0), (.22, 26, .03), flat("#F3E3B8"), 0); box((IX + x - 1.35, -4, .0), (.10, 26, .03), flat("#C98F70"), 0)

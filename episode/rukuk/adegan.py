@@ -41,7 +41,7 @@ GERAK = {
   "rapi": (dict(x=1.9, y=.6, R=rest, L=rest, yaw=-168, turn=10, nod=2, ayun=17, irama=.9), [(0, 3.6, "y", -.9)]),
   "pelan": (dict(x=1.0, y=1.0, R="imbang", L="imbang", lean=-4, nod=12, yaw=-34, turn=20, tilt=4, ayun=30, irama=.42), []),
   "rafi2": (dict(x=9), []),
-  "masuk": (dict(x=4.05, y=-4.9, z=S.PORCH, yaw=184, turn=-16, nod=2, ayun=14, irama=.9), [])},
+  "masuk": (dict(x=1.8, y=-4.9, z=S.PORCH, yaw=178, turn=-12, nod=2, ayun=14, irama=.9), [])},
  "rafi": {
   "lari": (dict(x=-2.1, y=1.3, R=rest, L=rest, lean=0, yaw=-160, turn=8, tilt=-3, ayun=16, irama=1.0), [(0, 2.7, "y", .6)]),
   "rukuk": (dict(x=-9), []),
@@ -59,7 +59,7 @@ GERAK = {
   "rapi": (dict(x=-1.7, y=.5, yaw=-166, turn=-26, nod=2, tilt=-3, ayun=17, irama=.9), [(0, 3.6, "y", -1.0)]),
   "pelan": (dict(x=-X, y=-1.6, R=rest, L=rest, yaw=-20, turn=-16, tilt=-7), []),
   "rafi2": (dict(x=-X, R=rest, L="open", yaw=-12, turn=-14, tilt=-9, nod=4), []),
-  "masuk": (dict(x=1.7, y=-4.8, z=S.PORCH, yaw=166, turn=-6, nod=2, ayun=14, irama=.9), [])}}
+  "masuk": (dict(x=-1.8, y=-4.8, z=S.PORCH, yaw=182, turn=10, nod=2, ayun=14, irama=.9), [])}}
 for c in GERAK:                                              # shot buku memakai sikap shot sebelumnya
     for n in ("buku", "nomor"): GERAK[c][n] = GERAK[c]["dua1"]
 DEPAN = ("rafi1", "rasul", "hadis", "pelan", "rafi2")          # menghadap kamera = berjalan ke masjid; latarnya gerbang dan jalan
@@ -78,7 +78,7 @@ C = {
  "rapi": (((.4, 22, 5.6), (.15, 0, 4.6), 7.8, 0, .4), ((.4, 22, 5.6), (.2, 0, 4.55), 7.4, 0, .4)),
  "pelan": (((.7, 24, 5.0), (-.1, 0, 4.9), 8.4, 1.5, .5), ((.7, 24, 5.0), (.0, 0, 4.9), 8.0, 0, .5)),
  "rafi2": (((-1.0, 18, 6.0), (-X, 0, 5.9), 5.6, -1, .33), ((-1.4, 18, 6.0), (-X, 0, 5.9), 5.2, -2, .33)),
- "masuk": (((2.0, 22, 6.2), (2.45, -4.6, 5.5), 8.6, 0, .6), ((2.0, 22, 6.2), (2.45, -4.6, 5.4), 8.1, 0, .6))}
+ "masuk": (((.4, 22, 6.4), (0, -4.6, 5.5), 9.1, 0, .35), ((.4, 22, 6.4), (0, -4.6, 5.4), 8.6, 0, .35))}
 HK = [(HD, .01, ((0, 24, 7.4), (0, 0, 6.72), 8.1, 0, .9)), (HD + f2[0] + .3, .8, ((.9, 22, 7.2), (1.1, 0, 6.82), 6.5, 1, .9)), (HD + f2[1] - .1, .8, ((0, 24, 7.4), (0, 0, 6.72), 7.9, 0, .9)),
       (HD + f2[3] - .1, .6, ((.4, 23, 7.3), (.35, 0, 6.75), 7.4, 1.5, .9)), (HD + f2[4] - .1, .8, ((-.2, 24, 7.4), (-.1, 0, 6.72), 7.7, 0, .9))]
 flat5 = lambda c: tuple(c[0]) + tuple(c[1]) + tuple(c[2:])
@@ -135,11 +135,11 @@ def tubuh(t):
     # sandal kanan Dika: terbang saat lari, tergeletak sampai kartu hadis selesai; sesudah itu dipakai lagi
     p = ob["dika_sandalR"]
     if t < LEPAS or t >= SH["rasul"] and s != "masuk": p.matrix_world = ob["dika_footR"].matrix_world
-    elif s == "masuk": taruh(p, (4.42, -2.6, .49), 176)
+    elif s == "masuk": taruh(p, (2.15, -2.6, .49), 176)
     else:
         q = min(1, (t - LEPAS) / 1.5); w = V((.9, .2, .8)).lerp(V((-.15, 1.9, .5)), q) + V((0, 0, 4 * 3.0 * q * (1 - q)))
         p.matrix_world = M.LocRotScale(w, (RZ(60 + 160 * q) @ RX(-520 * (1 - q)) @ RY(150 * (1 - q))).to_quaternion(), None)
-    for n, (x, y, z) in (("dika_sandalL", (3.7, -2.6, .49)), ("rafi_sandalR", (2.05, -2.6, .49)), ("rafi_sandalL", (1.35, -2.6, .49))):
+    for n, (x, y, z) in (("dika_sandalL", (1.45, -2.6, .49)), ("rafi_sandalR", (-1.45, -2.6, .49)), ("rafi_sandalL", (-2.15, -2.6, .49))):
         if s == "masuk": taruh(ob[n], (x, y, z), 180)
         else: ob[n].matrix_world = ob[n.replace("sandal", "foot")].matrix_world
     ob["dika_hat"].matrix_world = ob["dika_skull"].matrix_world @ A.REST
@@ -151,8 +151,16 @@ def taruh(o, at, yaw): o.matrix_world = M.LocRotScale(V(at), RZ(yaw).to_quaterni
 FLIP = [(SH["buku"] + .15, .75), (SH["buku"] + .72, .75), (SH["nomor"] + .25, .8), (SH["rasul"] + .7, .9)]
 
 
+def tampak(s):
+    """Jamaah di balik lengkung: rukuk sampai Dika berhenti, berdiri lagi saat keduanya jalan masuk. Yang tidak masuk gambar dimatikan supaya render cepat."""
+    ada = "rafi_dalam" if s == "rukuk" else "rafi_berdiri" if s in ("rapi", "masuk") else "rafi_rukuk" if s in ("lari", "dika1", "dua1") else "-"
+    for o in bpy.data.objects:
+        if o.name.startswith(("rafi_dalam", "rafi_rukuk", "rafi_berdiri")):
+            for c in o.children: c.hide_render = not o.name.startswith(ada)
+
+
 def pose(t):
-    tubuh(t); s = shot(t)[0]; ob = bpy.data.objects; r = ob["bukudepan"]; r.scale, r.location = (1, 1, 1), (BK, 0, 0)          # buku hanya di shot buku dan nomor
+    tubuh(t); s = shot(t)[0]; tampak(s); ob = bpy.data.objects; r = ob["bukudepan"]; r.scale, r.location = (1, 1, 1), (BK, 0, 0)          # buku hanya di shot buku dan nomor
     q = [(t - a) / d for a, d in FLIP if 0 < (t - a) / d < 1]; A.balik(ob["halaman"], q[0] if q else 0)
     ob["halaman"].data.update_tag(); kamera(t); bpy.context.view_layer.update()
 
