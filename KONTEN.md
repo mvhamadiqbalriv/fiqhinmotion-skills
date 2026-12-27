@@ -26,7 +26,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim | Latar | 28 Des 2026 | `lagi` |
+| "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim | Rekam | 28 Des 2026 | `lagi` |
 
 ## Ide yang belum diambil
 
