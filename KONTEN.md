@@ -25,8 +25,8 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | Rekam | 27 Des 2026 | `bawa` |
 | "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | Latar | 27 Des 2026 | `rukuk` |
+| "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | Cek | 27 Des 2026 | `bawa` |
 
 ## Ide yang belum diambil
 
