@@ -25,7 +25,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | Naskah | 27 Des 2026 | `bawa` |
+| "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | Latar | 27 Des 2026 | `bawa` |
 
 ## Ide yang belum diambil
 
