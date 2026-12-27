@@ -2,7 +2,7 @@
 
 Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya tidak ada episode yang dikerjakan dua kali.
 
-Terakhir diperbarui: 27 Desember 2026
+Terakhir diperbarui: 28 Desember 2026
 
 ## Selesai dirender (11)
 
@@ -22,11 +22,12 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | 0:47 | `diem` |
 | "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | 0:57 | `bawa` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | Latar | 27 Des 2026 | `rukuk` |
+| "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim | Naskah | 28 Des 2026 | `lagi` |
 
 ## Ide yang belum diambil
 
@@ -37,7 +38,6 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
 | "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
-| "Sekali lagi!" | Jangan marah, ceritanya kalah main gim | Sahih al-Bukhari 6116, Fathul Bari 10/519-520 |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472, Sahih Muslim 1914, Syarh Muslim 16/171 |
 | "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng | Sahih al-Bukhari 2489 dan 2455, Fathul Bari 5/132 |
 | "Belum lima menit!" | Makanan yang jatuh | Sahih Muslim 2033, Syarh Muslim 13/204 |
