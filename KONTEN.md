@@ -1,0 +1,51 @@
+# Daftar konten Fikih Sehari-hari
+
+Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya tidak ada episode yang dikerjakan dua kali.
+
+Terakhir diperbarui: 27 Desember 2026
+
+## Selesai dirender (9)
+
+Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
+
+| Judul | Pembahasan | Sumber utama | Latar | Durasi | Folder |
+|---|---|---|---|---|---|
+| Kok nggak didoain? | Adab bersin dan mendoakannya | Sahih al-Bukhari 6224 | Ruang tamu | 0:42 | `bersin` |
+| "Siapa?" "Gue!" | Menyebut nama saat ditanya siapa di pintu | Sahih al-Bukhari 6250 | Ruang tamu, pintu depan | 0:50 | `siapa` |
+| "Gue ngebosenin, ya?" | Menahan dan menutup mulut saat menguap | Sahih al-Bukhari 3289 | Ruang tamu | 0:49 | `menguap` |
+| "Nanti gue bayar" | Menunda bayar utang padahal mampu | Sahih al-Bukhari 2400 | Taman kompleks | 0:46 | `utang` |
+| "Sandal gue mana?" | Bercanda dengan menyembunyikan barang orang | Sunan Abi Dawud 5003 | Serambi masjid | 0:45 | `sandal` |
+| "Kok asin?" | Tidak mencela makanan | Sahih al-Bukhari 5409 | Dapur | 0:51 | `asin` |
+| "OTW!" | Bohong kecil soal sudah di jalan | Sahih Muslim 2607 | Kamar tidur dan halte | 0:52 | `otw` |
+| "Tapi kan bener!" | Ghibah, walaupun yang diceritakan benar | Sahih Muslim 2589 | Pos ronda, malam | 0:56 | `bener` |
+| "Numpang lewat!" | Hak orang lewat saat nongkrong di jalan | Sahih al-Bukhari 2465 | Gang depan warung, sore | 0:51 | `lewat` |
+
+## Sedang dikerjakan (1)
+
+| Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
+|---|---|---|---|---|---|---|
+| "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | Render | 27 Des 2026 | `diem` |
+
+## Ide yang belum diambil
+
+Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
+
+| Ide judul | Pembahasan | Petunjuk sumber |
+|---|---|---|
+| "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 |
+| "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
+| "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
+| "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
+| "Sekali lagi!" | Jangan marah, ceritanya kalah main gim | Sahih al-Bukhari 6116, Fathul Bari 10/519-520 |
+| "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472, Sahih Muslim 1914, Syarh Muslim 16/171 |
+| "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng | Sahih al-Bukhari 2489 dan 2455, Fathul Bari 5/132 |
+| "Belum lima menit!" | Makanan yang jatuh | Sahih Muslim 2033, Syarh Muslim 13/204 |
+
+## Aturan supaya tidak bentrok
+
+1. **Sebelum mulai:** `git pull`, lalu cek ketiga tabel di atas. Topik dan hadis yang sudah ada jangan diulang.
+2. **Ambil topik:** pindahkan atau tambahkan barisnya ke **Sedang dikerjakan**, lalu commit dan push **sebelum** menulis naskah. Yang push duluan yang mengerjakan.
+3. **Kalau push ditolak:** `git pull` dulu, lalu cek apakah topiknya sudah diambil PC lain.
+4. **Selama dikerjakan:** ubah kolom Tahap: naskah, rekam, latar, animasi, cek, render.
+5. **Selesai:** pindahkan ke **Selesai dirender** dan isi durasinya.
+6. **Batal:** kembalikan ke tabel ide, supaya bisa diambil lagi.

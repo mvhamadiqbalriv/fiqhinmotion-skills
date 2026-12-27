@@ -6,6 +6,8 @@ dirender lewat Blender di komputermu.
 > **Isi fikih di episode contoh belum direview.** Contoh ini ada untuk gaya dan cara kerja, bukan rujukan hukum. Status tiap klaim ada di
 > [`kartu-sumber.md`](skill/fiqh-in-motion/template/contoh-bersin/kartu-sumber.md).
 
+**Sudah ada konten apa saja?** Lihat [`KONTEN.md`](KONTEN.md). Cek dan perbarui daftar itu sebelum mulai episode baru, supaya tidak bentrok antar-PC.
+
 ## Isi
 
 | Folder | Isinya |

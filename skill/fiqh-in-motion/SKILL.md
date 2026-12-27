@@ -23,6 +23,9 @@ Make sure everything is right before recording or rendering. Two gates in `refer
 - Never ask for an API key in chat, and never commit keys, recordings or signed download links.
 
 ## Steps
+0. **Check the shared content list** before proposing or starting a topic: read `KONTEN.md` in https://github.com/mvhamadiqbalriv/fiqhinmotion-skills
+   (the newest version on `main`, not a local copy). Do not repeat a topic or hadith that is finished or in progress. Once the user picks a topic, add it to
+   *Sedang dikerjakan* and push before writing the script; if you cannot push, ask the user to. Update the stage as you go and move the row when the video is done.
 1. **Topic and source card.** Fill `kartu-sumber.md` from opened sources, before writing the final script. `references/fikih.md`.
 2. **Script.** Dialogue, narrator lines, one line per shot, 35-45 s. Show it with the result of **gate 1** and stop: no voices and no render before the user's yes.
 3. **Voices.** Two takes per line, let the user choose. Say the credit estimate first. `references/suara.md`. Then write `suara/waktu.json`.
