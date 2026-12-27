@@ -9,7 +9,9 @@ from ruang import P, X, BK, TABLE, RX, RY, RZ, ease, track, set_arm
 S.pasang(); FPS = 30
 SH = {n: t for n, t, _ in T.SHOTS}
 beats = {c: [T.T[k] + w[1] for k in T.T if k[0] == c for w in T.W[k]["words"]] for c in "dr"}
-P.update(langkah=((.22, .42, -.88), (.10, .62, -.70), (.02, .55, -.80), (-1, .25, 0)),            # ayunan jalan biasa
+P.update(tenang=((.45, .55, -.70), (.25, .80, .50), (.25, .55, .80), (-.2, .8, -.4)),
+         ajak=((.30, .75, -.45), (.10, .95, .35), (.05, .95, .30), (-1, .1, .3)),             # menunjuk ke depan badan, ke arah masjid
+         langkah=((.22, .42, -.88), (.10, .62, -.70), (.02, .55, -.80), (-1, .25, 0)),            # ayunan jalan biasa
          dengar=((.30, .30, -.9), (-.45, .72, .10), (-.80, .45, .15), (-.1, -.9, .5)),
          depan=((.32, .62, -.62), (-.18, .75, .62), (-.12, .45, .85), (-1, .1, .2)),            # ayunan lari ke depan
          belakang=((.42, -.78, -.42), (.18, .10, -1), (.10, .3, -.95), (-1, .2, 0)),            # ayunan lari ke belakang
@@ -23,11 +25,11 @@ AWAL = dict(x=0, y=0, z=0, R=rest, L=rest, lean=0, nod=0, yaw=0, turn=0, tilt=0,
 # x y z: posisi; ayun: ayunan kaki (derajat); irama: langkah per detik
 GERAK = {
  "dika": {
-  "lari": (dict(x=1.35, y=.6, R="depan", L="belakang", lean=15, nod=-2, yaw=-42, turn=16, tilt=5, ayun=40, irama=2.6), [(0, 2.7, "x", 2.35)]),
+  "lari": (dict(x=1.2, y=1.0, R="depan", L="belakang", lean=15, nod=-2, yaw=-116, turn=30, tilt=4, ayun=40, irama=2.6), [(0, 2.4, "x", 2.1), (0, 2.4, "y", -1.2)]),
   "rukuk": (dict(x=9), []),
   "rafi1": (dict(x=9), []),
-  "dika1": (dict(x=X, R="tunjuk", L="chest", lean=4, nod=-2, yaw=12, turn=-8, tilt=8, ayun=13, irama=2.6), []),
-  "dua1": (dict(x=X, R="tunjuk", L=rest, yaw=26, turn=8, tilt=3, nod=2), [(.7, .5, "R", rest), (.9, .5, "nod", 9), (.9, .5, "tilt", 9)]),
+  "dika1": (dict(x=X, y=-1.0, R=rest, L="ajak", lean=5, nod=-2, yaw=-112, turn=72, tilt=6, ayun=13, irama=2.6), []),
+  "dua1": (dict(x=X - .1, y=-.8, R=rest, L="ajak", yaw=-118, turn=74, tilt=3, nod=2), [(.7, .5, "L", rest), (.9, .5, "nod", 9), (.9, .5, "tilt", 7)]),
   "rasul": (dict(x=X, R="dengar", L="dengar", lean=6, nod=14, yaw=14, tilt=4), []),
   "hadis": (dict(x=X, R="dengar", L="dengar", lean=6, nod=14, yaw=14, tilt=4),
             [(f2[0] + .5, .4, "L", "telinga"), (f2[0] + .5, .4, "nod", -4), (f2[0] + .5, .4, "lean", 0), (f2[0] + .5, .4, "yaw", -8), (f2[0] + .5, .4, "tilt", 10),
@@ -36,16 +38,16 @@ GERAK = {
              (f2[3] - .1, .3, "R", "depan"), (f2[3] - .1, .3, "L", "belakang"), (f2[3] - .1, .3, "lean", 14), (f2[3] - .1, .3, "yaw", -26), (f2[3] - .1, .3, "nod", -4),
              (f2[4] - .1, .4, "R", "sedekap"), (f2[4] - .1, .4, "L", "sedekap"), (f2[4] - .1, .4, "lean", 0), (f2[4] - .1, .4, "yaw", 6), (f2[4] - .1, .4, "nod", 13),
              (f2[5], .4, "R", "open"), (f2[5], .4, "L", rest), (f2[5], .4, "yaw", 26), (f2[5], .4, "nod", 5), (f2[5], .4, "tilt", 7)]),
-  "rapi": (dict(x=X, y=.3, R="chest", L=rest, yaw=-24, turn=26, nod=6, ayun=15, irama=.9), []),
+  "rapi": (dict(x=1.9, y=.6, R=rest, L=rest, yaw=-168, turn=10, nod=2, ayun=17, irama=.9), [(0, 3.6, "y", -.9)]),
   "pelan": (dict(x=1.0, y=1.0, R="imbang", L="imbang", lean=-4, nod=12, yaw=-34, turn=20, tilt=4, ayun=30, irama=.42), []),
   "rafi2": (dict(x=9), []),
   "masuk": (dict(x=4.05, y=-4.9, z=S.PORCH, yaw=184, turn=-16, nod=2, ayun=14, irama=.9), [])},
  "rafi": {
-  "lari": (dict(x=-2.3, y=-1.0, R=rest, L=rest, lean=0, yaw=-30, turn=-4, tilt=-3, ayun=14, irama=1.0), [(0, 2.7, "x", -1.9)]),
+  "lari": (dict(x=-2.1, y=1.3, R=rest, L=rest, lean=0, yaw=-160, turn=8, tilt=-3, ayun=16, irama=1.0), [(0, 2.7, "y", .6)]),
   "rukuk": (dict(x=-9), []),
   "rafi1": (dict(x=-X, R="tahan", L=rest, yaw=-14, turn=-14, tilt=-4, nod=4, ayun=8, irama=1.0), []),
   "dika1": (dict(x=-9), []),
-  "dua1": (dict(x=-X, R=rest, L="open", yaw=-24, turn=-6, tilt=-4, nod=3), []),
+  "dua1": (dict(x=-X + .1, y=.3, R=rest, L="tenang", yaw=-84, turn=26, tilt=-4, nod=3, ayun=10, irama=1.0), []),
   "rasul": (dict(x=-X, R="dengar", L="dengar", lean=6, nod=14, yaw=-14, tilt=-4), []),
   "hadis": (dict(x=-X, R="dengar", L="dengar", lean=6, nod=14, yaw=-14, tilt=-4),
             [(f2[0] + .7, .4, "nod", 0), (f2[0] + .7, .4, "turn", -14), (f2[0] + .7, .4, "lean", 0),
@@ -54,12 +56,13 @@ GERAK = {
              (f2[3] + .1, .3, "R", rest), (f2[3] + .1, .3, "L", "tahan"), (f2[3] + .1, .3, "yaw", -28), (f2[3] + .1, .3, "nod", 2),
              (f2[4] - .1, .4, "R", "sedekap"), (f2[4] - .1, .4, "L", "sedekap"), (f2[4] - .1, .4, "yaw", -6), (f2[4] - .1, .4, "nod", 13),
              (f2[5], .4, "R", rest), (f2[5], .4, "L", "open"), (f2[5], .4, "yaw", -26), (f2[5], .4, "nod", 4)]),
-  "rapi": (dict(x=-X + .3, y=0, yaw=-28, turn=-4, nod=2, tilt=-4, ayun=14, irama=.9), []),
+  "rapi": (dict(x=-1.7, y=.5, yaw=-166, turn=-26, nod=2, tilt=-3, ayun=17, irama=.9), [(0, 3.6, "y", -1.0)]),
   "pelan": (dict(x=-X, y=-1.6, R=rest, L=rest, yaw=-20, turn=-16, tilt=-7), []),
   "rafi2": (dict(x=-X, R=rest, L="open", yaw=-12, turn=-14, tilt=-9, nod=4), []),
   "masuk": (dict(x=1.7, y=-4.8, z=S.PORCH, yaw=166, turn=-6, nod=2, ayun=14, irama=.9), [])}}
 for c in GERAK:                                              # shot buku memakai sikap shot sebelumnya
     for n in ("buku", "nomor"): GERAK[c][n] = GERAK[c]["dua1"]
+DEPAN = ("rafi1", "rasul", "hadis", "pelan", "rafi2")          # menghadap kamera = berjalan ke masjid; latarnya gerbang dan jalan
 nilai = lambda v: P[v] if isinstance(v, str) else v
 
 # kamera: (lokasi, sasaran, lebar, roll, fstop) awal -> akhir
@@ -94,12 +97,14 @@ def kamera(t):
     else:
         q = min(1, (t - t0) / max(.8, t1 - t0)); q = 1 - (1 - q) ** 2
         v = tuple(x + (y - x) * q for x, y in zip(flat5(C[s][0]), flat5(C[s][1])))
+    if s in DEPAN: v = (v[0] + S.GX, *v[1:3], v[3] + S.GX, *v[4:])
     G.cam(V(v[:3]), V(v[3:6]), v[6], v[7], fokus=(BK, .4, 1.6) if s in ("buku", "nomor") else (v[0], -4.6, v[5]) if s == "masuk" else (S.IX + 1, .6, 2) if s == "rukuk" else None)
     bpy.context.scene.camera.data.dof.aperture_fstop = v[8]
 
 
 def sikap(nm, t):
     s, t0, _ = shot(t); a, ubah = GERAK[nm][s]; g = {}
+    a = {**a, "x": a.get("x", 0) + S.GX} if s in DEPAN else a
     for k, v in {**AWAL, **a}.items(): g[k] = track(t - t0, [(0, 0, nilai(v))] + [(u, d, nilai(w)) for u, d, n, w in ubah if n == k])
     return g
 

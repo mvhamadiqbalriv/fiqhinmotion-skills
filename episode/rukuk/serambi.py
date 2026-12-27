@@ -94,7 +94,7 @@ def serambi():
     for x in (-5.4, -3.3): box((x, -2.55, .62), (.1, .75, 1.25), kayu, .02)
     for i, (x, z, c) in enumerate(((-5.0, .47, "#8C9583"), (-4.55, .47, "#8C9583"), (-3.95, 1.17, "#C8896F"), (-3.6, 1.17, "#C8896F"))): loft([(x, -2.5, z + a, .16, .30) for a in (0, .02, .1, .12)], None, mat(c), line=.015)
     pot(5.9, -1.9, 0, .95); pot(-6.6, -2.2, 0, .9)
-    batas_suci(); ruang_salat()
+    batas_suci(); ruang_salat(); gerbang()
 
 
 def tulisan(isi, at, besar, m):
@@ -163,6 +163,43 @@ def ruang_salat():
         box((x, -12.7, 5.2), (3.1, .14, .14), sage, .02); box((x + 3.1, -11.8, 6), (.9, .9, 12), krem, .03); box((x + 3.1, -11.8, .5), (1.2, 1.2, 1.0), sage, .03)
         lampu(x, -9.0, 9.2)
     box((IX + 13, -4, 8), (.3, 26, 16), krem, 0); box((IX + 12.8, -4, .8), (.2, 26, 1.6), sage, .02)
+
+
+GX = 130                                                     # halaman sisi gerbang berdiri jauh di samping
+
+
+def gerbang():
+    """Halaman dilihat DARI serambi masjid: di belakang karakter ada gerbang dan jalan, jadi yang berjalan ke arah kamera sedang masuk."""
+    krem, sage, besi, putih = mat("#F0DDB8", "#CDB48C"), mat("#A9B08F", "#7F8868"), mat("#5E5A52", "#45423C"), flat("#FFF8E6")
+    for i in range(-8, 9):
+        for j in range(8): box((GX + i * 2.2, -8.0 + j * 2.2, -.06), (2.16, 2.16, .1), flat("#D9B78E" if (i + j) % 2 else "#D0AB80"), 0)
+    box((GX, -16, -.14), (80, 14, .1), flat("#9C8F88"), 0); box((GX, -9.9, .02), (80, .5, .2), mat("#CDBDA2", "#A99A80"), .02)      # jalan dan trotoar
+    for i in range(-6, 7): box((GX + i * 3.4, -14.6, -.08), (1.7, .22, .02), putih, 0)
+    # tepi serambi di depan kamera: lantai putih dan garis hijau batas suci
+    box((GX, 8.2, PORCH / 2), (40, 9, PORCH), mat("#F6F0E2", "#D8CCB4"), .02); box((GX, 3.95, PORCH + .02), (40, .55, .05), mat("#4F7F5F", "#3A6248"), .02)
+    # gerbang lengkung
+    y, W, w, z0, h, top = -8.4, 7.2, 5.6, 6.3, 2.3, 9.7
+    sheet(lambda u, v: V((GX + (u - .5) * W, y, (a := lengkung((u - .5) * W, w, z0, h) if abs(u - .5) * W < w / 2 else z0) + (top + .5 * (1 - (2 * u - 1) ** 2) - a) * v)), 44, 6, None, krem, thick=.7, line=.03, sub=0)
+    sheet(lambda u, v: V((GX + (u - .5) * w * (1 + .10 * v), y + .4, lengkung((u - .5) * w, w, z0, h) + .02 + .24 * v)), 44, 2, None, sage, thick=.10, line=.02, sub=0)
+    for s in (-1, 1):
+        x = GX + s * (W + w) / 4
+        box((x, y, z0 / 2), (.85, .85, z0), krem, .03); box((x, y, .35), (1.15, 1.15, .7), sage, .03); box((x, y, z0 + .02), (1.1, 1.05, .3), sage, .03)
+        ball((.34, .34, .36), (x, y, top + .55), None, flat("#FFEFC4"), line=.02); box((x, y, top + .12), (.5, .5, .24), mat("#7A4F33"), .02)
+        # pagar: tembok rendah dan jeruji
+        box((GX + s * 12.0, y, .8), (16.6, .5, 1.6), krem, .03); box((GX + s * 12.0, y, 1.68), (16.8, .7, .18), sage, .02); box((GX + s * 12.0, y, 3.7), (16.6, .12, .12), besi, .015)
+        for i in range(20): box((GX + s * (4.2 + i * .62), y, 2.8), (.09, .09, 2.1), besi, .012)
+        # daun gerbang terbuka ke dalam
+        for i in range(5): box((GX + s * (2.72 + .02 * i), y + .5 + i * .42, 2.0), (.10, .10, 3.6 - .12 * i), besi, .012)
+        for z in (.5, 3.2): box((GX + s * 2.76, y + 1.35, z), (.10, 1.9, .10), besi, .012)
+        pot(GX + s * 4.6, -6.6, 0, .85)
+    # langit senja sisi timur: lebih redup, tanpa matahari; pohon dan rumah di seberang jalan
+    for i, c in enumerate(("#9A7B93", "#C98C84", "#E9A46F", "#F6C27A")):
+        b = 16.5 - i * 3.6; sheet(lambda u, v: V((GX - 40 + 80 * u, -27 + i * .05, b - 4.2 + (22 if i == 0 else 5.2) * v + .3 * sin(u * 22 + i))), 40, 1, None, flat(c), thick=.01, line=0, sub=0)
+    box((GX, -25, 1.2), (80, .1, 2.8), flat("#4C5A48"), 0)
+    for x, z, r, c in ((-9.5, 3.4, 2.6, "#5E6B52"), (-6.2, 2.8, 2.0, "#4C5A48"), (.2, 2.6, 1.7, "#5E6B52"), (6.4, 3.0, 2.3, "#4C5A48"), (9.8, 3.6, 2.8, "#5E6B52")): ball((r, .2, r), (GX + x, -23, z), None, flat(c), line=0)
+    for x, w1, z in ((-3.0, 4.0, 3.2), (3.3, 3.6, 2.9), (-12, 4.4, 3.4), (12.5, 4.2, 3.2)):
+        box((GX + x, -21, z / 2), (w1, .2, z), flat("#7A5E63"), 0); mesh([(GX + x - w1 * .6, -20.9, z), (GX + x + w1 * .6, -20.9, z), (GX + x, -20.9, z + 1.4)], [(0, 1, 2)], None, flat("#4C5A48"), line=0, sub=0)
+        for k in (-.25, .25): box((GX + x + k * w1, -20.8, z * .55), (.55, .05, .7), flat("#FFD98A"), 0)
 
 
 def pasang():

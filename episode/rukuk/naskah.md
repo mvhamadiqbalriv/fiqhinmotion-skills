@@ -39,7 +39,8 @@ Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi 
 - Revisi 1 (28 Des 2026) atas permintaan pemilik: batas suci diperjelas, ada adegan jamaah rukuk, dan buku di depan Dika dan Rafi dihapus. 18 gambar diam sudah dirender dan diperiksa. Pemilik belum menyetujuinya.
 - `suara/waktu.json` berisi waktu perkiraan, bukan dari rekaman. Ganti setelah suara direkam.
 - Batas suci ada di tepi serambi. Di halaman mereka memakai sandal; di serambi harus tanpa alas kaki.
-- Beda dari tabel shot: Rafi berdiri santai sejak awal (tidak masuk dari belakang), dan di shot 8 Rafi berdiri di samping Dika, bukan di depan pintu.
+- Revisi 2 (28 Des 2026) atas permintaan pemilik: arah jalan harus jelas masuk ke masjid. Kalau masjid di belakang gambar, badan mereka membelakangi kamera atau menyamping ke arah pintu. Kalau mereka menghadap kamera, latarnya gerbang dan jalan (`DEPAN` di `adegan.py`, `gerbang()` di `serambi.py`).
+- Beda dari tabel shot: di shot 8 Rafi berdiri di samping Dika, bukan di depan pintu.
 - Latar `serambi.py` dibuat baru karena latar "Sandal gue mana?" tidak ada di repo. Sepatu Dika diganti sandal.
 
 ## Gerbang 1
