@@ -21,11 +21,11 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Numpang lewat!" | Hak orang lewat saat nongkrong di jalan | Sahih al-Bukhari 2465 | Gang depan warung, sore | 0:51 | `lewat` |
 | "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | 0:47 | `diem` |
 
-## Sedang dikerjakan (0)
+## Sedang dikerjakan (1)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| (kosong) | | | | | | |
+| "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | Naskah | 27 Des 2026 | `bawa` |
 
 ## Ide yang belum diambil
 
@@ -36,11 +36,13 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 | "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 |
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
-| "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
+| "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
 | "Sekali lagi!" | Jangan marah, ceritanya kalah main gim | Sahih al-Bukhari 6116, Fathul Bari 10/519-520 |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472, Sahih Muslim 1914, Syarh Muslim 16/171 |
 | "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng | Sahih al-Bukhari 2489 dan 2455, Fathul Bari 5/132 |
 | "Belum lima menit!" | Makanan yang jatuh | Sahih Muslim 2033, Syarh Muslim 13/204 |
+| "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290, Syarh Muslim 14/167 |
+| "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566, Syarh Muslim 7/119-120 |
 
 ## Aturan supaya tidak bentrok
 
