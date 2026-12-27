@@ -27,7 +27,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | Latar | 27 Des 2026 | `rukuk` |
-| "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim | Rekam | 28 Des 2026 | `lagi` |
+| "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim | Cek | 28 Des 2026 | `lagi` |
 
 ## Ide yang belum diambil
 
