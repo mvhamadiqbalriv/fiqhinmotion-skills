@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 27 Desember 2026
 
-## Selesai dirender (9)
+## Selesai dirender (10)
 
 Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
@@ -19,12 +19,13 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "OTW!" | Bohong kecil soal sudah di jalan | Sahih Muslim 2607 | Kamar tidur dan halte | 0:52 | `otw` |
 | "Tapi kan bener!" | Ghibah, walaupun yang diceritakan benar | Sahih Muslim 2589 | Pos ronda, malam | 0:56 | `bener` |
 | "Numpang lewat!" | Hak orang lewat saat nongkrong di jalan | Sahih al-Bukhari 2465 | Gang depan warung, sore | 0:51 | `lewat` |
+| "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | 0:47 | `diem` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (0)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | Render | 27 Des 2026 | `diem` |
+| (kosong) | | | | | | |
 
 ## Ide yang belum diambil
 
