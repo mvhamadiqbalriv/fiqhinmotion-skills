@@ -1,6 +1,6 @@
 # Naskah: "Satu-satu, dong!"
 
-Durasi 43,4 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik.
+Durasi 43,2 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik.
 
 **Latar:** balkon rumah, sore biasa, langit mulai jingga. Bukan Ramadan: tidak ada azan, takjil, atau hiasan Ramadan.
 **Pesan:** makanan milik bersama jangan diambil dobel, kecuali temannya mengizinkan.
@@ -8,7 +8,7 @@ Durasi 43,4 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 | Shot | Baris | Suara | Gambar |
 |---|---|---|---|
 | 1 | d1 | Dika: "Wih Raf, oleh-oleh umrah!" | Piring berisi tiga kurma di atas kotak oleh-oleh. Tangan kanan Dika langsung menyambar dua. Judul besar. |
-| 2 | r1 | Rafi: "Satu-satu dong, Dik!" | Kamera dekat ke Rafi, telapak tangannya terangkat. |
+| 2 | r1 | Rafi: "Satu-satu dong Dik!" | Kamera dekat ke Rafi, telapak tangannya terangkat. |
 | 3 | d2 | Dika: "Kan kecil-kecil." | Dika memamerkan dua kurma di telapak tangannya. |
 | 4 | r2 | Rafi: "Tapi ini buat berdua." | Rafi melirik piring yang tinggal satu. Dika ikut melihat, lalu mengembalikan satu. |
 | 5 | n1 | Narator: "Dalam Sahih al-Bukhari nomor dua ribu empat ratus delapan puluh sembilan, Ibnu Umar radhiyallahu 'anhuma berkata:" | Angka 2-4-8-9 jatuh satu per satu, lalu kartu hadis. |
@@ -43,6 +43,7 @@ Durasi 43,4 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - `suara/waktu.json` berisi waktu kata dari take pilihan (semua A). Rekamannya tidak ada di repo.
 - Suara: "رضي الله عنهما" dalam huruf Arab dibaca narator sebagai "'anhu", dengan atau tanpa harakat. Tulis "radhiyallahu anhumaa" dengan huruf Latin supaya "-ma"-nya terucap. Baris n1 disambung dari dua rekaman di jeda setelah "sembilan,".
 - 28 Des 2026, atas permintaan pemilik: Dika dan Rafi saling panggil nama ("Raf" di d1 dan d3, "Dik" di r1). Tiga baris itu direkam ulang, 196 kredit. Judul episode tetap "Satu-satu, dong!".
+- Suara: r1 direkam ulang sekali lagi (110 kredit) karena "Dik" terdengar "De". Tanpa koma sebelum "Dik!", huruf k-nya terucap. Balon teksnya tetap memakai koma.
 - Suara: "Boleh." sendirian terucap dua kali, jadi dipotong. Kedua ucapannya menjadi take A dan B.
 - Letak tiap kurma diatur di `ISI` dalam `adegan.py`. Tangan yang menyentuh sesuatu memakai titik tujuan `W(...)` atau `B(...)`, sikunya dihitung sendiri.
 - Kurma dipegang di atas telapak yang menghadap ke atas. Kalau telapak menghadap badan, kurmanya tertutup jari dan gerak makan terlihat seperti menutup mulut.
@@ -63,6 +64,6 @@ Durasi 43,4 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 ## Gerbang 2
 - [ ] Pemilik memilih take: semua A (28 Des 2026), tapi d1, r1, dan d3 direkam ulang sesudahnya dan sementara memakai A
 - [x] Jumlah dan urutan kata di `suara/waktu.json` sama dengan `lines.json`
-- [x] `python buat.py satu waktu` dibaca: 43,4 detik, urutan shot benar
+- [x] `python buat.py satu waktu` dibaca: 43,2 detik, urutan shot benar
 - [x] Gerak semua shot diperiksa dari render kasar, teks dari pratinjau dan 6 gambar diam di waktu yang baru
 - [ ] Pemilik menyetujui render penuh di Mac miliknya
