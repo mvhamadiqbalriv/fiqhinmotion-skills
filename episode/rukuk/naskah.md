@@ -43,6 +43,7 @@ Durasi 43 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik.
 - Revisi 3 dan 4 (28 Des 2026) atas permintaan pemilik: di balik lengkung masjid terlihat jamaah dari kejauhan, bukan pemandangan. Dari arah pintu masuk mereka membelakangi kamera (kiblat di depan), dengan orang, baju, karpet, dan jendela yang sama seperti shot 1b. Mereka rukuk di shot 1-4 dan duduk tahiyat di shot 7 dan 10.
 - Revisi 5 (28 Des 2026) atas permintaan pemilik: tangan di frasa "Yang kalian dapati, salatlah" dulu saling menembus dan tidak jelas maksudnya. Sekarang sedekap, tangan kanan di atas pergelangan kiri.
 - 28 Des 2026, atas permintaan pemilik: baris d1 menjadi "Buruan Raf, udah rukuk!" dan direkam ulang (45 kredit). Judul episode tetap "Buruan, udah rukuk!".
+- Setelah render pertama (28 Des 2026): tangan saat menyimak (shot rasul dan frasa pertama hadis) diganti ke `simak_kanan` dan `simak_kiri` karena jarinya menyatu, dan jarak Dika-Rafi di shot 8 dilebarkan supaya tangan Dika tidak lewat di depan bahu Rafi.
 - Beda dari tabel shot: di shot 8 Rafi berdiri di samping Dika, bukan di depan pintu.
 - Latar `serambi.py` dibuat baru karena latar "Sandal gue mana?" tidak ada di repo. Sepatu Dika diganti sandal.
 

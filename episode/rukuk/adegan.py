@@ -12,7 +12,8 @@ beats = {c: [T.T[k] + w[1] for k in T.T if k[0] == c for w in T.W[k]["words"]] f
 P.update(tenang=((.45, .55, -.70), (.25, .80, .50), (.25, .55, .80), (-.2, .8, -.4)),
          ajak=((.30, .75, -.45), (.10, .95, .35), (.05, .95, .30), (-1, .1, .3)),             # menunjuk ke depan badan, ke arah masjid
          langkah=((.22, .42, -.88), (.10, .62, -.70), (.02, .55, -.80), (-1, .25, 0)),            # ayunan jalan biasa
-         dengar=((.30, .30, -.9), (-.45, .72, .10), (-.80, .45, .15), (-.1, -.9, .5)),
+         simak_kanan=((.25, .28, -.92), (-.66, .55, -.52), (-.70, .05, -.72), (0, -1, 0)),      # menyimak: kedua tangan di depan perut bawah, kanan di atas kiri
+         simak_kiri=((.25, .12, -.95), (-.68, .48, -.52), (-.70, 0, -.72), (0, -1, 0)),
          depan=((.32, .62, -.62), (-.18, .75, .62), (-.12, .45, .85), (-1, .1, .2)),            # ayunan lari ke depan
          belakang=((.42, -.78, -.42), (.18, .10, -1), (.10, .3, -.95), (-1, .2, 0)),            # ayunan lari ke belakang
          tahan=((.34, .52, -.70), (.12, .72, .62), (.05, .25, .95), (0, 1, -.15)),              # telapak ke depan: pelan dulu
@@ -31,8 +32,8 @@ GERAK = {
   "rafi1": (dict(x=9), []),
   "dika1": (dict(x=X, y=-1.0, R=rest, L="ajak", lean=5, nod=-2, yaw=-112, turn=72, tilt=6, ayun=13, irama=2.6), []),
   "dua1": (dict(x=X - .1, y=-.8, R=rest, L="ajak", yaw=-118, turn=74, tilt=3, nod=2), [(.7, .5, "L", rest), (.9, .5, "nod", 9), (.9, .5, "tilt", 7)]),
-  "rasul": (dict(x=X, R="dengar", L="dengar", lean=6, nod=14, yaw=14, tilt=4), []),
-  "hadis": (dict(x=X, R="dengar", L="dengar", lean=6, nod=14, yaw=14, tilt=4),
+  "rasul": (dict(x=X, R="simak_kanan", L="simak_kiri", lean=6, nod=14, yaw=14, tilt=4), []),
+  "hadis": (dict(x=X, R="simak_kanan", L="simak_kiri", lean=6, nod=14, yaw=14, tilt=4),
             [(f2[0] + .5, .4, "L", "telinga"), (f2[0] + .5, .4, "nod", -4), (f2[0] + .5, .4, "lean", 0), (f2[0] + .5, .4, "yaw", -8), (f2[0] + .5, .4, "tilt", 10),
              (f2[1], .3, "L", "langkah"), (f2[1], .3, "R", rest), (f2[1], .3, "yaw", -30), (f2[1], .3, "tilt", 0), (f2[1], .3, "ayun", 16),
              (f2[2], .4, "L", rest), (f2[2], .4, "R", "chest"), (f2[2], .4, "yaw", 8), (f2[2], .4, "ayun", 0), (f2[2], .4, "nod", 6),
@@ -40,7 +41,7 @@ GERAK = {
              (f2[4] - .1, .4, "R", "sedekap_kanan"), (f2[4] - .1, .4, "L", "sedekap_kiri"), (f2[4] - .1, .4, "lean", 0), (f2[4] - .1, .4, "yaw", 6), (f2[4] - .1, .4, "nod", 13),
              (f2[5], .4, "R", "open"), (f2[5], .4, "L", rest), (f2[5], .4, "yaw", 26), (f2[5], .4, "nod", 5), (f2[5], .4, "tilt", 7)]),
   "rapi": (dict(x=1.9, y=.6, R=rest, L=rest, yaw=-168, turn=10, nod=2, ayun=17, irama=.9), [(0, 3.6, "y", -.9)]),
-  "pelan": (dict(x=1.0, y=1.0, R="imbang", L="imbang", lean=-4, nod=12, yaw=-34, turn=20, tilt=4, ayun=30, irama=.42), []),
+  "pelan": (dict(x=1.35, y=1.0, R="imbang", L="imbang", lean=-4, nod=12, yaw=-34, turn=20, tilt=4, ayun=30, irama=.42), []),
   "rafi2": (dict(x=9), []),
   "masuk": (dict(x=1.8, y=-4.9, z=S.PORCH, yaw=178, turn=-12, nod=2, ayun=14, irama=.9), [])},
  "rafi": {
@@ -49,8 +50,8 @@ GERAK = {
   "rafi1": (dict(x=-X, R="tahan", L=rest, yaw=-14, turn=-14, tilt=-4, nod=4, ayun=8, irama=1.0), []),
   "dika1": (dict(x=-9), []),
   "dua1": (dict(x=-X + .1, y=.3, R=rest, L="tenang", yaw=-84, turn=26, tilt=-4, nod=3, ayun=10, irama=1.0), []),
-  "rasul": (dict(x=-X, R="dengar", L="dengar", lean=6, nod=14, yaw=-14, tilt=-4), []),
-  "hadis": (dict(x=-X, R="dengar", L="dengar", lean=6, nod=14, yaw=-14, tilt=-4),
+  "rasul": (dict(x=-X, R="simak_kanan", L="simak_kiri", lean=6, nod=14, yaw=-14, tilt=-4), []),
+  "hadis": (dict(x=-X, R="simak_kanan", L="simak_kiri", lean=6, nod=14, yaw=-14, tilt=-4),
             [(f2[0] + .7, .4, "nod", 0), (f2[0] + .7, .4, "turn", -14), (f2[0] + .7, .4, "lean", 0),
              (f2[1], .3, "R", rest), (f2[1], .3, "L", "langkah"), (f2[1], .3, "yaw", -36), (f2[1], .3, "turn", 0), (f2[1], .3, "ayun", 14),
              (f2[2], .4, "L", rest), (f2[2], .4, "R", "chest"), (f2[2], .4, "yaw", -8), (f2[2], .4, "ayun", 0), (f2[2], .4, "nod", 6),
@@ -58,7 +59,7 @@ GERAK = {
              (f2[4] - .1, .4, "R", "sedekap_kanan"), (f2[4] - .1, .4, "L", "sedekap_kiri"), (f2[4] - .1, .4, "yaw", -6), (f2[4] - .1, .4, "nod", 13),
              (f2[5], .4, "R", rest), (f2[5], .4, "L", "open"), (f2[5], .4, "yaw", -26), (f2[5], .4, "nod", 4)]),
   "rapi": (dict(x=-1.7, y=.5, yaw=-166, turn=-26, nod=2, tilt=-3, ayun=17, irama=.9), [(0, 3.6, "y", -1.0)]),
-  "pelan": (dict(x=-X, y=-1.6, R=rest, L=rest, yaw=-20, turn=-16, tilt=-7), []),
+  "pelan": (dict(x=-2.65, y=-1.6, R=rest, L=rest, yaw=-20, turn=-16, tilt=-7), []),
   "rafi2": (dict(x=-X, R=rest, L="open", yaw=-12, turn=-14, tilt=-9, nod=4), []),
   "masuk": (dict(x=-1.8, y=-4.8, z=S.PORCH, yaw=182, turn=10, nod=2, ayun=14, irama=.9), [])}}
 for c in GERAK:                                              # shot buku memakai sikap shot sebelumnya
