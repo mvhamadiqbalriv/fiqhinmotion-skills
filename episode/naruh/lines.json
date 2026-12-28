@@ -1,0 +1,44 @@
+{
+ "judul": "Siapa yang naruh?",
+ "voices": {
+  "d": {
+   "who": "Dika",
+   "eleven": "Alqis",
+   "id": "XotCjwyXKZut9iYp5lQ8"
+  },
+  "r": {
+   "who": "Rafi",
+   "eleven": "ChrizBe",
+   "id": "xw9TKt9F8gTH9KkstbE9"
+  },
+  "n": {
+   "who": "Narator",
+   "eleven": "Baron",
+   "id": "gQQvBatMocMgEreeSqHb"
+  }
+ },
+ "urutan": [
+  "d1",
+  "r1",
+  "d2",
+  "r2",
+  "n1",
+  "n2",
+  "n3",
+  "r3",
+  "d3",
+  "n4"
+ ],
+ "lines": {
+  "d1": "Aduh! | Siapa sih yang naruh?",
+  "r1": "Angin, Dik.",
+  "d2": "Angin siapa?",
+  "r2": "Udah, | pinggirin aja.",
+  "n1": "Dalam Sahih al-Bukhari | nomor dua ribu empat ratus tujuh puluh dua, | Rasulullah shallallahu 'alaihi wasallam bersabda:",
+  "n2": "Ketika seorang lelaki | berjalan di sebuah jalan, | ia menemukan dahan berduri, | lalu mengambilnya. | Maka Allah menerima amalnya, | lalu mengampuninya.",
+  "n3": "Ada yang mengganggu di jalan? | Singkirkan, | walau bukan kita yang menaruh.",
+  "r3": "Dik, | dahannya udah nggak ada.",
+  "d3": "Jaga-jaga, Raf. | Takut ada dahan yang terbang lagi.",
+  "n4": "Wallahu a'lam bishawab."
+ }
+}

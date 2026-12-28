@@ -1,0 +1,240 @@
+{
+ "judul": [
+  "Buruan,",
+  "*udah rukuk!*"
+ ],
+ "judul_kecil": "Buruan, *udah rukuk!*",
+ "tanda": "@fiqhinmotion",
+ "sumber": {
+  "pita": "Sahih al-Bukhari",
+  "label": "Sahih al-Bukhari no. 636",
+  "catatan": "Terjemahan kerja",
+  "angka": "636",
+  "kata_pita": 1,
+  "kata_no": 3,
+  "kata_angka": [
+   4,
+   6,
+   8
+  ]
+ },
+ "pembuka_hadis": [
+  {
+   "teks": [
+    "*Rasulullah*"
+   ],
+   "y": 440,
+   "ukuran": 104,
+   "kata": 9
+  },
+  {
+   "teks": [
+    "shallallahu 'alaihi wasallam"
+   ],
+   "y": 545,
+   "ukuran": 58,
+   "kata": 10
+  },
+  {
+   "teks": [
+    "bersabda:"
+   ],
+   "y": 634,
+   "ukuran": 70,
+   "kata": 13
+  }
+ ],
+ "hadis": [
+  {
+   "ar": "«إِذَا سَمِعْتُمُ <b>الْإِقَامَةَ</b>",
+   "arti": [
+    "“Jika kalian",
+    "mendengar *iqamah,*"
+   ]
+  },
+  {
+   "ar": "<b>فَامْشُوا</b> إِلَى الصَّلَاةِ،",
+   "arti": [
+    "*berjalanlah* menuju salat,"
+   ]
+  },
+  {
+   "ar": "وَعَلَيْكُمْ <b>بِالسَّكِينَةِ</b> وَالْوَقَارِ،",
+   "arti": [
+    "hendaklah *tenang*",
+    "dan berwibawa,"
+   ]
+  },
+  {
+   "ar": "وَلَا <b>تُسْرِعُوا،</b>",
+   "arti": [
+    "dan *jangan terburu-buru.*"
+   ]
+  },
+  {
+   "ar": "فَمَا أَدْرَكْتُمْ <b>فَصَلُّوا،</b>",
+   "arti": [
+    "Yang kalian dapati,",
+    "*salatlah,*"
+   ]
+  },
+  {
+   "ar": "وَمَا فَاتَكُمْ <b>فَأَتِمُّوا»</b>",
+   "arti": [
+    "dan yang terlewat,",
+    "*sempurnakanlah.*”"
+   ]
+  }
+ ],
+ "balon": [
+  {
+   "nama": "d1",
+   "teks": [
+    "*Buruan* Raf,"
+   ],
+   "pusat": [
+    330,
+    610
+   ],
+   "ujung": [
+    330,
+    770
+   ],
+   "ukuran": 74,
+   "mulai": [
+    "d1",
+    0
+   ],
+   "selesai": "rukuk"
+  },
+  {
+   "nama": "d1b",
+   "teks": [
+    "udah *rukuk!*"
+   ],
+   "pusat": [
+    540,
+    470
+   ],
+   "ujung": [
+    900,
+    720
+   ],
+   "ukuran": 92,
+   "bentuk": 5,
+   "mulai": [
+    "d1",
+    2
+   ],
+   "selesai": "rafi1"
+  },
+  {
+   "nama": "r1",
+   "teks": [
+    "*Jalan aja,* Dik."
+   ],
+   "pusat": [
+    540,
+    470
+   ],
+   "ujung": [
+    560,
+    725
+   ],
+   "ukuran": 92,
+   "bentuk": 5,
+   "mulai": [
+    "r1",
+    0
+   ],
+   "selesai": "dika1"
+  },
+  {
+   "nama": "d2",
+   "teks": [
+    "Nanti",
+    "*ketinggalan!*"
+   ],
+   "pusat": [
+    540,
+    470
+   ],
+   "ujung": [
+    520,
+    690
+   ],
+   "ukuran": 92,
+   "bentuk": 6,
+   "mulai": [
+    "d2",
+    0
+   ],
+   "selesai": "dua1"
+  },
+  {
+   "nama": "r2",
+   "teks": [
+    "Yang ketinggalan,",
+    "nanti *disempurnain.*"
+   ],
+   "pusat": [
+    600,
+    470
+   ],
+   "ujung": [
+    790,
+    780
+   ],
+   "ukuran": 78,
+   "bentuk": 4,
+   "mulai": [
+    "r2",
+    0
+   ],
+   "selesai": "buku"
+  },
+  {
+   "nama": "d3",
+   "teks": [
+    "*Begini?*"
+   ],
+   "pusat": [
+    330,
+    560
+   ],
+   "ujung": [
+    330,
+    720
+   ],
+   "ukuran": 88,
+   "bentuk": 6,
+   "mulai": [
+    "d3",
+    0
+   ],
+   "selesai": "rafi2"
+  },
+  {
+   "nama": "r3",
+   "teks": [
+    "Nggak *selambat*",
+    "itu juga."
+   ],
+   "pusat": [
+    540,
+    460
+   ],
+   "ujung": [
+    560,
+    720
+   ],
+   "ukuran": 86,
+   "bentuk": 8,
+   "mulai": [
+    "r3",
+    0
+   ],
+   "selesai": "masuk"
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "judul": [
+  "Siapa yang",
+  "*naruh?*"
+ ],
+ "judul_kecil": "Siapa yang *naruh?*",
+ "tanda": "@fiqhinmotion",
+ "sumber": {
+  "pita": "Sahih al-Bukhari",
+  "label": "Sahih al-Bukhari no. 2472",
+  "catatan": "Terjemahan kerja",
+  "angka": "2472",
+  "kata_pita": 1,
+  "kata_no": 3,
+  "kata_angka": [
+   4,
+   6,
+   8,
+   10
+  ]
+ },
+ "pembuka_hadis": [
+  {
+   "teks": [
+    "*Rasulullah*"
+   ],
+   "y": 440,
+   "ukuran": 104,
+   "kata": 11
+  },
+  {
+   "teks": [
+    "shallallahu 'alaihi wasallam"
+   ],
+   "y": 545,
+   "ukuran": 58,
+   "kata": 12
+  },
+  {
+   "teks": [
+    "bersabda:"
+   ],
+   "y": 634,
+   "ukuran": 70,
+   "kata": 15
+  }
+ ],
+ "hadis": [
+  {
+   "ar": "«<b>بَيْنَمَا</b> رَجُلٌ",
+   "arti": [
+    "“Ketika *seorang lelaki*"
+   ]
+  },
+  {
+   "ar": "<b>يَمْشِي</b> بِطَرِيقٍ،",
+   "arti": [
+    "*berjalan* di sebuah jalan,"
+   ]
+  },
+  {
+   "ar": "وَجَدَ <b>غُصْنَ شَوْكٍ</b>",
+   "arti": [
+    "ia menemukan *dahan berduri,*"
+   ]
+  },
+  {
+   "ar": "<b>فَأَخَذَهُ،</b>",
+   "arti": [
+    "lalu *mengambilnya.*"
+   ]
+  },
+  {
+   "ar": "<b>فَشَكَرَ</b> اللهُ لَهُ",
+   "arti": [
+    "Maka Allah *menerima* amalnya,"
+   ]
+  },
+  {
+   "ar": "<b>فَغَفَرَ</b> لَهُ.»",
+   "arti": [
+    "lalu *mengampuninya.*”"
+   ]
+  }
+ ],
+ "balon": [
+  {
+   "nama": "d1",
+   "teks": [
+    "*Aduh!* Siapa sih",
+    "yang naruh?"
+   ],
+   "pusat": [
+    400,
+    640
+   ],
+   "ujung": [
+    330,
+    800
+   ],
+   "ukuran": 62,
+   "bentuk": 6,
+   "mulai": [
+    "d1",
+    0
+   ],
+   "selesai": "rafi1"
+  },
+  {
+   "nama": "r1",
+   "teks": [
+    "*Angin,* Dik."
+   ],
+   "pusat": [
+    540,
+    480
+   ],
+   "ujung": [
+    540,
+    690
+   ],
+   "ukuran": 92,
+   "bentuk": 5,
+   "mulai": [
+    "r1",
+    0
+   ],
+   "selesai": "dika1"
+  },
+  {
+   "nama": "d2",
+   "teks": [
+    "Angin *siapa?*"
+   ],
+   "pusat": [
+    540,
+    470
+   ],
+   "ujung": [
+    540,
+    670
+   ],
+   "ukuran": 88,
+   "bentuk": 3,
+   "mulai": [
+    "d2",
+    0
+   ],
+   "selesai": "ambil"
+  },
+  {
+   "nama": "r2",
+   "teks": [
+    "Udah,",
+    "*pinggirin* aja."
+   ],
+   "pusat": [
+    640,
+    470
+   ],
+   "ujung": [
+    760,
+    720
+   ],
+   "ukuran": 80,
+   "bentuk": 4,
+   "mulai": [
+    "r2",
+    0
+   ],
+   "selesai": "buku"
+  },
+  {
+   "nama": "r3",
+   "teks": [
+    "Dik, dahannya",
+    "udah *nggak ada.*"
+   ],
+   "pusat": [
+    620,
+    440
+   ],
+   "ujung": [
+    780,
+    660
+   ],
+   "ukuran": 70,
+   "bentuk": 4,
+   "mulai": [
+    "r3",
+    0
+   ],
+   "selesai": "jaga"
+  },
+  {
+   "nama": "d3",
+   "teks": [
+    "*Jaga-jaga,* Raf."
+   ],
+   "pusat": [
+    540,
+    440
+   ],
+   "ujung": [
+    540,
+    640
+   ],
+   "ukuran": 84,
+   "bentuk": 3,
+   "mulai": [
+    "d3",
+    0
+   ],
+   "selesai": [
+    "d3",
+    2
+   ]
+  },
+  {
+   "nama": "d3b",
+   "teks": [
+    "Takut ada *dahan*",
+    "yang *terbang lagi.*"
+   ],
+   "pusat": [
+    540,
+    440
+   ],
+   "ujung": [
+    540,
+    640
+   ],
+   "ukuran": 72,
+   "bentuk": 4,
+   "mulai": [
+    "d3",
+    2
+   ],
+   "selesai": "tutup"
+  }
+ ]
+}

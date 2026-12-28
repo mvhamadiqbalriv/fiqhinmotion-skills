@@ -1,0 +1,46 @@
+{
+ "judul": "Satu-satu, dong!",
+ "voices": {
+  "d": {
+   "who": "Dika",
+   "eleven": "Alqis",
+   "id": "XotCjwyXKZut9iYp5lQ8"
+  },
+  "r": {
+   "who": "Rafi",
+   "eleven": "ChrizBe",
+   "id": "xw9TKt9F8gTH9KkstbE9"
+  },
+  "n": {
+   "who": "Narator",
+   "eleven": "Baron",
+   "id": "gQQvBatMocMgEreeSqHb"
+  }
+ },
+ "urutan": [
+  "d1",
+  "r1",
+  "d2",
+  "r2",
+  "n1",
+  "n2",
+  "n3",
+  "d3",
+  "r3",
+  "d4",
+  "n4"
+ ],
+ "lines": {
+  "d1": "Wih Raf, | oleh-oleh umrah!",
+  "r1": "Satu-satu dong Dik!",
+  "d2": "Kan kecil-kecil.",
+  "r2": "Tapi ini buat berdua.",
+  "n1": "Dalam Sahih al-Bukhari | nomor dua ribu empat ratus delapan puluh sembilan, | Ibnu Umar radhiyallahu 'anhuma berkata:",
+  "n2": "Nabi shallallahu 'alaihi wasallam melarang | seseorang menggabungkan | dua kurma sekaligus, | sampai ia meminta izin teman-temannya.",
+  "n3": "Kalau makanannya milik bersama, | jangan ambil dobel tanpa izin.",
+  "d3": "Raf, | yang terakhir | boleh buat gue?",
+  "r3": "Boleh.",
+  "d4": "Kita bagi dua aja, deh.",
+  "n4": "Wallahu a'lam bishawab."
+ }
+}
