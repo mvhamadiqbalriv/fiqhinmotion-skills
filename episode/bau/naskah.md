@@ -1,6 +1,6 @@
 # Naskah: "Bau apaan, nih?"
 
-Perkiraan durasi 53 detik (`waktu.py`, dari perkiraan waktu kata). Belum direkam.
+Perkiraan durasi 56 detik (`waktu.py`, dari perkiraan waktu kata). Belum direkam.
 
 **Latar:** teras rumah Dika, sesudah Magrib menjelang Isya, langit biru gelap, lampu teras menyala. Bukan Ramadan.
 **Pesan:** bawang mentah boleh dimakan, tapi hilangkan dulu baunya sebelum ke masjid.
@@ -15,9 +15,10 @@ Perkiraan durasi 53 detik (`waktu.py`, dari perkiraan waktu kata). Belum direkam
 | 6 | n2 | Narator: "Siapa yang makan bawang putih atau bawang merah, hendaklah ia menjauhi kami, atau beliau bersabda: menjauhi masjid kami, dan hendaklah ia duduk di rumahnya." | Enam frasa bergantian. Di bawahnya: Dika menengok ke cobek, meniup telapak tangannya lalu menciumnya sendiri, tersentak, lalu masuk ke rumah. |
 | 7 | n3 | Narator: "Bawangnya halal. Tapi kalau baunya masih ada, hilangkan dulu sebelum ke masjid." | Dari teras, lewat jendela yang terang, terlihat Dika sikat gigi dengan semangat. Rafi menunggu di samping jendela. |
 | 8 | d3 | Dika: "Raf, sekarang gimana?" | Dika keluar dan berdiri di depan Rafi. Rafi condong ke depan pelan-pelan untuk memastikan. |
-| 9 | r3 | Rafi: "Nah, udah nggak bau, Dik." | Rafi mendekat dan menepuk pundak Dika. Keduanya berjalan ke pagar. |
-| 10 | d4 | Dika: "Pulangnya makan sambal lagi, yuk!" | Rafi langsung mundur selangkah lagi, persis seperti di awal. |
-| 11 | n4 | Narator: "Wallahu a'lam bishawab." | Keduanya berjalan keluar pagar berdampingan. Judul besar. |
+| 9 | r3 | Rafi: "Nah, udah nggak bau, Dik." | Rafi mendekat dan menepuk pundak Dika. |
+| 10 | r4 | Rafi: "Ayo, kita lanjut ke masjid!" | Rafi menunjuk ke arah luar pagar. Dika mengangguk, lalu keduanya mulai berjalan ke sana. |
+| 11 | d4 | Dika: "Pulangnya makan sambal lagi, yuk!" | Rafi langsung mundur selangkah lagi, persis seperti di awal. |
+| 12 | n4 | Narator: "Wallahu a'lam bishawab." | Keduanya berjalan keluar pagar berdampingan. Judul besar. |
 
 ## Kartu hadis (penggalan)
 
@@ -40,7 +41,8 @@ Perkiraan durasi 53 detik (`waktu.py`, dari perkiraan waktu kata). Belum direkam
 - Di `lines.json` frasa n2 harus enam, sama dengan tabel kartu hadis.
 
 ## Storyboard
-- 28 Des 2026: 23 gambar diam dirender dan diperiksa. Belum disetujui pemilik. Gerak di antara gambar-gambar itu belum diperiksa.
+- 28 Des 2026, atas permintaan pemilik: ditambah ajakan ke masjid (r4) sebelum "Pulangnya makan sambal lagi, yuk!".
+- 28 Des 2026: 25 gambar diam dirender dan diperiksa. Belum disetujui pemilik. Gerak di antara gambar-gambar itu belum diperiksa.
 - Kartu hadis dipecah menjadi enam frasa supaya teks Arabnya tidak terpotong. Teks, urutan, dan ucapannya tidak berubah.
 - Latar baru ada di `teras.py`. Jendelanya berlubang sungguhan, jadi Dika benar-benar berdiri di dalam rumah saat sikat gigi. Sandalnya ada di keset.
 - `suara/waktu.json` masih perkiraan. Ganti setelah rekaman ada; gambar, balon, dan subtitle ikut bergeser.

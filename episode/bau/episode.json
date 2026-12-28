@@ -260,6 +260,28 @@
     "r3",
     0
    ],
+   "selesai": "berangkat"
+  },
+  {
+   "nama": "r4",
+   "teks": [
+    "Ayo, kita *lanjut*",
+    "ke *masjid!*"
+   ],
+   "pusat": [
+    600,
+    440
+   ],
+   "ujung": [
+    640,
+    640
+   ],
+   "ukuran": 80,
+   "bentuk": 4,
+   "mulai": [
+    "r4",
+    0
+   ],
    "selesai": "lagi"
   },
   {

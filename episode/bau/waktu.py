@@ -23,13 +23,15 @@ S8 = T["n3"] + end("n3") + .5
 T["d3"] = S8 + .7
 S9 = T["d3"] + end("d3") + 1.1                               # Rafi condong pelan-pelan untuk memastikan
 T["r3"] = S9 + .2
-S10 = T["r3"] + end("r3") + .5
+S9B = T["r3"] + end("r3") + .4
+T["r4"] = S9B + .3
+S10 = T["r4"] + end("r4") + .5
 T["d4"] = S10 + .3
 S11 = T["d4"] + end("d4") + 1.0                              # Rafi mundur lagi
 T["n4"] = S11 + .4
 END = T["n4"] + end("n4") + 1.4
 SHOTS = [("bau", 0, 0), ("rafi1", S2, .2), ("maju", S3, .2), ("stop", S4, .2), ("buku", S5, .42), ("nomor", NO, .25), ("rasul", RS, .42), ("hadis", S6, .30),
-         ("sikat", S7, .42), ("gimana", S8, .42), ("lega", S9, .2), ("lagi", S10, .2), ("tutup", S11, .42)]
+         ("sikat", S7, .42), ("gimana", S8, .42), ("lega", S9, .2), ("berangkat", S9B, .2), ("lagi", S10, .2), ("tutup", S11, .42)]
 
 
 def phrases(k):
