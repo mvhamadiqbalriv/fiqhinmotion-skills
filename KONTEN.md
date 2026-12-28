@@ -27,7 +27,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun | Naskah | 28 Des 2026 | `dikit` |
+| "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun, sore | Latar | 28 Des 2026 | `dikit` |
 
 ## Ide yang belum diambil
 
