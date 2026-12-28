@@ -32,7 +32,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | Pilih take suara | 28 Des 2026 | `bau` |
-| "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | Naskah | 28 Des 2026 | `bisik` |
+| "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | Latar | 28 Des 2026 | `bisik` |
 
 ## Ide yang belum diambil
 
