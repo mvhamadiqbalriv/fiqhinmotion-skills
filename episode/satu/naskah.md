@@ -66,4 +66,4 @@ Durasi 43,2 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - [x] Jumlah dan urutan kata di `suara/waktu.json` sama dengan `lines.json`
 - [x] `python buat.py satu waktu` dibaca: 43,2 detik, urutan shot benar
 - [x] Gerak semua shot diperiksa dari render kasar, teks dari pratinjau dan 6 gambar diam di waktu yang baru
-- [ ] Pemilik menyetujui render penuh di Mac miliknya
+- [x] Pemilik menyetujui render penuh di Mac miliknya (28 Des 2026)
