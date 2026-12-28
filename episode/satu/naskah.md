@@ -1,6 +1,6 @@
 # Naskah: "Satu-satu, dong!"
 
-Perkiraan 42 detik, dihitung dari kecepatan bicara episode rukuk. Belum direkam.
+Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 (take A semua, pemilik belum memilih).
 
 **Latar:** balkon rumah, sore biasa, langit mulai jingga. Bukan Ramadan: tidak ada azan, takjil, atau hiasan Ramadan.
 **Pesan:** makanan milik bersama jangan diambil dobel, kecuali temannya mengizinkan.
@@ -37,9 +37,11 @@ Perkiraan 42 detik, dihitung dari kecepatan bicara episode rukuk. Belum direkam.
 - Di `lines.json` frasa n2 harus empat, sama dengan tabel kartu hadis.
 
 ## Storyboard
-- 28 Des 2026: 20 gambar diam dirender dan diperiksa, belum disetujui pemilik. Transisi belum diperiksa.
+- 28 Des 2026: 20 gambar diam dirender, diperiksa, dan disetujui pemilik. Transisi belum diperiksa.
 - Latar baru ada di `balkon.py`: bangku di depan pagar lantai dua, atap tetangga, tembok dan pintu rumah di kanan layar.
-- `suara/waktu.json` masih perkiraan (ditandai `perkiraan`), diganti waktu kata dari rekaman nanti.
+- `suara/waktu.json` berisi waktu kata take A, diganti kalau pemilik memilih take lain.
+- Suara: "رضي الله عنهما" dalam huruf Arab dibaca narator sebagai "'anhu", dengan atau tanpa harakat. Tulis "radhiyallahu anhumaa" dengan huruf Latin supaya "-ma"-nya terucap. Baris n1 disambung dari dua rekaman di jeda setelah "sembilan,".
+- Suara: "Boleh." sendirian terucap dua kali, jadi dipotong. Kedua ucapannya menjadi take A dan B.
 - Letak tiap kurma diatur di `ISI` dalam `adegan.py`. Tangan yang menyentuh sesuatu memakai titik tujuan `W(...)` atau `B(...)`, sikunya dihitung sendiri.
 - Kurma dipegang di atas telapak yang menghadap ke atas. Kalau telapak menghadap badan, kurmanya tertutup jari dan gerak makan terlihat seperti menutup mulut.
 
@@ -53,5 +55,5 @@ Perkiraan 42 detik, dihitung dari kecepatan bicara episode rukuk. Belum direkam.
 - [x] Pertanyaan untuk reviewer ditulis di kartu sumber
 - [ ] Pemilik memutuskan apakah reviewer melihat naskah dulu
 - [x] Pemilik menyetujui naskah ("oke boleh, lanjutkan", 28 Des 2026)
-- [ ] Pemilik menyetujui storyboard
-- [ ] Pemilik menyetujui perkiraan kredit suara, sekitar 680 untuk 22 rekaman (11 baris, dua take)
+- [x] Pemilik menyetujui storyboard ("oke cocok lanjutkan", 28 Des 2026)
+- [x] Pemilik menyetujui perkiraan kredit suara, sekitar 680 untuk 22 rekaman. Terpakai 832 kredit: 723 untuk 22 rekaman, 109 untuk memperbaiki "'anhuma" di n1
