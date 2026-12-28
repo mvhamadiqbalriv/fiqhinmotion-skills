@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 28 Desember 2026
 
-## Selesai dirender (14)
+## Selesai dirender (16)
 
 Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
@@ -23,6 +23,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | 0:57 | `bawa` |
 | "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim lesehan, sore | 0:57 | `lagi` |
 | "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | 0:43 | `rukuk` |
+| "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng, kecuali diizinkan | Sahih al-Bukhari 2489 | Balkon rumah, sore | 0:43 | `satu` |
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun, sore | 1:00 | `dikit` |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472 | Jalan kompleks, pagi | 0:48 | `naruh` |
 
@@ -40,7 +41,6 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
 | "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
-| "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng | Sahih al-Bukhari 2489 dan 2455, Fathul Bari 5/132 |
 | "Belum lima menit!" | Makanan yang jatuh | Sahih Muslim 2033, Syarh Muslim 13/204 |
 | "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290, Syarh Muslim 14/167 |
 
