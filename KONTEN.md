@@ -31,7 +31,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | Rekam | 28 Des 2026 | `bisik` |
+| "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | Cek | 28 Des 2026 | `bisik` |
 
 ## Ide yang belum diambil
 
