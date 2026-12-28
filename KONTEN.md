@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 28 Desember 2026
 
-## Selesai dirender (16)
+## Selesai dirender (17)
 
 Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
@@ -26,6 +26,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng, kecuali diizinkan | Sahih al-Bukhari 2489 | Balkon rumah, sore | 0:43 | `satu` |
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun, sore | 1:00 | `dikit` |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472 | Jalan kompleks, pagi | 0:48 | `naruh` |
+| "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | 0:53 | `bau` |
 
 ## Sedang dikerjakan (1)
 
@@ -39,7 +40,6 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 
 | Ide judul | Pembahasan | Petunjuk sumber |
 |---|---|---|
-| "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
 | "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
 | "Belum lima menit!" | Makanan yang jatuh | Sahih Muslim 2033, Syarh Muslim 13/204 |

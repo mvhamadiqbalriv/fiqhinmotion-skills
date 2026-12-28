@@ -1,0 +1,48 @@
+{
+ "judul": "Bau apaan, nih?",
+ "voices": {
+  "d": {
+   "who": "Dika",
+   "eleven": "Alqis",
+   "id": "XotCjwyXKZut9iYp5lQ8"
+  },
+  "r": {
+   "who": "Rafi",
+   "eleven": "ChrizBe",
+   "id": "xw9TKt9F8gTH9KkstbE9"
+  },
+  "n": {
+   "who": "Narator",
+   "eleven": "Baron",
+   "id": "gQQvBatMocMgEreeSqHb"
+  }
+ },
+ "urutan": [
+  "d1",
+  "r1",
+  "d2",
+  "r2",
+  "n1",
+  "n2",
+  "n3",
+  "d3",
+  "r3",
+  "r4",
+  "d4",
+  "n4"
+ ],
+ "lines": {
+  "d1": "Bau apaan, nih?",
+  "r1": "Habis makan apa, Dik?",
+  "d2": "Sambal bawang mentah. | Yuk Raf, ke masjid!",
+  "r2": "Stop, Dik. | Di situ aja.",
+  "n1": "Dalam Sahih al-Bukhari | nomor delapan ratus lima puluh lima, | Rasulullah shallallahu 'alaihi wasallam bersabda:",
+  "n2": "Siapa yang makan bawang putih | atau bawang merah, | hendaklah ia menjauhi kami, | atau beliau bersabda: | menjauhi masjid kami, | dan hendaklah ia duduk di rumahnya.",
+  "n3": "Bawangnya halal. | Tapi kalau baunya masih ada, | hilangkan dulu sebelum ke masjid.",
+  "d3": "Raf, sekarang gimana?",
+  "r3": "Nah, udah nggak bau, Dik.",
+  "r4": "Ayo, | kita lanjut ke masjid!",
+  "d4": "Pulangnya makan sambal lagi, yuk!",
+  "n4": "Wallahu a'lam bishawab."
+ }
+}
