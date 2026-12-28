@@ -37,13 +37,13 @@ d1 = T.T["d1"]; mundur = T.T["r2"] - SH["ambil"]; takut = T.phrases("d3")[1][1] 
 GERAK = {
  "dika": {
   "sandung": (dict(x=.15, y=.7, yaw=-58, turn=20, nod=2, R="ayun_belakang", L="ayun_depan", ayun=18, irama=1.6),
-              ubah(0, .42, x=1.25) + ubah(.36, .16, ayun=0, lean=27, kL=-34, R="oleng", L="oleng", nod=-10, tilt=8) + ubah(1.1, .4, lean=6, kL=0, R="imbang", L="imbang", nod=8, tilt=0) + ubah(1.55, .4, R="pinggang", L="pinggang", lean=0, nod=15, yaw=-20, turn=16)),
+              ubah(0, .42, x=1.25) + ubah(.32, .26, ayun=0, lean=27, kL=-34, R="oleng", L="oleng", nod=-10, tilt=8) + ubah(1.1, .4, lean=6, kL=0, R="imbang", L="imbang", nod=8, tilt=0) + ubah(1.55, .4, R="pinggang", L="pinggang", lean=0, nod=15, yaw=-20, turn=16)),
   "rafi1": (dict(x=9), []),
   "dika1": (dict(x=X, R="pinggang", L="pinggang", yaw=-8, turn=-34, nod=-2, tilt=-5, lean=3), ubah(.55, .3, turn=36, tilt=6) + ubah(1.15, .3, turn=-20, tilt=-6)),
   "ambil": (dict(x=2.35, y=.35, R="pinggang", L="pinggang", yaw=-42, turn=-34, nod=-3, tilt=-4), ubah(.6, .4, turn=4) + ubah(mundur + 1.2, .5, yaw=20, turn=22, nod=14, tilt=6)),
   "rasul": (dict(x=2.25, y=.2, R="simak_kanan", L="simak_kiri", yaw=26, turn=14, nod=13, tilt=5, lean=3), []),
   "hadis": (dict(x=2.25, y=.2, R="simak_kanan", L="simak_kiri", yaw=26, turn=14, nod=13, tilt=5, lean=3),
-            ubah(f2[1], .5, turn=24, nod=6) + ubah(f2[2], .5, turn=12, nod=15) + ubah(f2[3], .5, nod=2, R="rest", L="rest", lean=0, turn=20) + ubah(f2[4] - .2, .6, yaw=78, turn=34, nod=4, tilt=3) + ubah(f2[5], .5, yaw=8, turn=20, nod=4, tilt=8, R="chest", L="rest")),
+            ubah(f2[1], .5, turn=24, nod=6) + ubah(f2[2], .5, turn=12, nod=15) + ubah(f2[3] - .8, .4, x=2.45, lean=-3) + ubah(f2[3], .5, nod=2, R="rest", L="rest", turn=20) + ubah(f2[4] - .2, .6, lean=0) + ubah(f2[4] - .2, .6, yaw=78, turn=34, nod=4, tilt=3) + ubah(f2[5], .5, yaw=8, turn=20, nod=4, tilt=8, R="chest", L="rest")),
   "lanjut": (dict(x=1.35, y=.7, yaw=-20, turn=14, nod=16, tilt=4), ubah(2.0, .5, yaw=-62, turn=30, nod=0, ayun=16, irama=1.0, L="ayun_depan", R="ayun_belakang") + ubah(2.0, 3.4, x=2.7)),
   "pulang": (dict(x=2.5, y=.9, yaw=58, turn=-12, nod=12, R="imbang", L="imbang", lean=-6), ubah(0, 1.5, x=1.75) + ubah(.15, .5, kR=62) + ubah(1.0, .4, kR=0) + ubah(1.35, .5, kL=66) + ubah(1.9, 9, x=1.55)),
   "jaga": (dict(x=1.6, y=.9, yaw=52, turn=-22, nod=4, tilt=5, R="imbang", L="imbang", lean=-6, kL=66), ubah(takut - .1, .4, nod=-14, turn=6, tilt=-5) + ubah(takut + .9, .4, nod=3, turn=-24, tilt=4)),
@@ -52,12 +52,12 @@ GERAK = {
             + ubah(1.0, .7, x=1.75, y=-1.35) + ubah(1.6, .1, ayun=0) + ubah(1.6, .4, lean=54, nod=-14, z=-.26, kR=24, kL=-20, R=W(RANTING2 + V((.25, .1, .16)), (-.1, -.4, -.9), (0, .4, -.9))) + ubah(2.3, .5, lean=0, nod=4, z=0, kR=0, kL=0, yaw=-335, turn=-12, R="rest"))},
  "rafi": {
   "sandung": (dict(x=-2.75, y=.2, yaw=-52, turn=16, R="ayun_depan", L="ayun_belakang", ayun=15, irama=1.4), ubah(0, .9, x=-1.95) + ubah(.6, .3, ayun=0, R="rest", L="rest") + ubah(.6, .3, nod=6, turn=0, tilt=-5)),
-  "rafi1": (dict(x=-X, L="sekitar", yaw=-6, turn=-16, tilt=-7, nod=-7), ubah(.7, .4, turn=14, nod=2)),
+  "rafi1": (dict(x=-X, L="sekitar", yaw=-6, turn=-16, tilt=-7, nod=-7), ubah(.4, .16, nod=5, lean=5) + ubah(.6, .16, nod=-4, lean=1) + ubah(.8, .16, nod=5, lean=5) + ubah(1.0, .35, nod=-3, lean=0) + ubah(1.75, .4, turn=14, nod=2)),
   "dika1": (dict(x=-9), []),
   "ambil": (dict(x=-2.65, y=.55, yaw=-62, turn=-6, nod=12, tilt=-3), ubah(mundur - .1, .6, R=PEGANG, x=-2.6, **jongkok)),
   "rasul": (dict(x=-2.35, y=.55, yaw=-50, turn=-8, R=SANDAR, nod=11, tilt=-4), []),
   "hadis": (dict(x=-2.35, y=.55, yaw=-50, turn=-8, R=SANDAR, nod=11, tilt=-4),
-            ubah(f2[1], .5, turn=-16, nod=3) + ubah(f2[2], .5, turn=2, nod=15) + ubah(f2[3], .5, R=ANGKAT, nod=2, yaw=-60, turn=12)
+            ubah(f2[1], .5, turn=-16, nod=3) + ubah(f2[2], .5, turn=2, nod=15) + ubah(f2[3] - .45, .5, yaw=-126, turn=42) + ubah(f2[3], .5, R=ANGKAT, nod=2)
             + ubah(f2[4] - .55, .8, x=-2.3, y=-1.35, yaw=-142, turn=0, ayun=16) + ubah(f2[4] + .2, .1, ayun=0) + ubah(f2[4] + .2, .5, R=W(RUMPUT + V((0, 0, .16)), (.2, -.4, -.9), (-.3, .3, -.9)), lean=54, nod=-14, z=-.26, kR=28, kL=-22)
             + ubah(f2[5] - .1, .5, R="rest", lean=0, nod=4, z=0, kR=0, kL=0, yaw=-20, turn=-10, y=-.4, x=-2.2)),
   "lanjut": (dict(x=-2.1, y=.1, yaw=-48, turn=4, nod=5, tilt=-4), ubah(2.0, .5, yaw=-62, turn=16, ayun=16, irama=1.0, R="ayun_depan", L="ayun_belakang") + ubah(2.0, 3.4, x=-1.35)),
@@ -70,7 +70,7 @@ for c in GERAK:                                              # shot buku memakai
 # dahan: [(detik, tempat)]; tempat = (titik pangkal, putar, tegak) | "R" = di tangan Rafi | None = tidak terlihat
 JATUH = (PANGKAL, 3, 0); TARUH = (RUMPUT, 8, 0)
 DAHAN = [(0, JATUH), (SH["buku"], "R"), (hd + f2[4] + .75, TARUH)]
-TEGAK = [(0, 0, 42), (hd + f2[3], .5, -46), (hd + f2[4] + .2, .5, 0)]      # kemiringan dahan di tangan Rafi: positif = ujungnya turun
+TEGAK = [(0, 0, 42), (hd + f2[3] + .08, .5, -46), (hd + f2[4] + .2, .5, 0)]      # kemiringan dahan di tangan Rafi: positif = ujungnya turun
 RT = SH["tutup"]; RANT = [(0, None), (SH["lanjut"], None), (RT, (RANTING, 25, 0)), (RT + .75, "R"), (RT + 2.05, (RANTING2, 10, 0))]
 PINDAH = .15; UKUR = {"rafi": (1.3,) * 3, "dika": (1.6,) * 3}      # dahan dan ranting sedikit dibesarkan supaya terbaca di HP
 

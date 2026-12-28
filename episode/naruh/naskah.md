@@ -1,6 +1,6 @@
 # Naskah: "Siapa yang naruh?"
 
-Durasi 48,1 detik (`waktu.py`) dengan take C untuk baris 2 dan 9, take A untuk sisanya; bisa bergeser sedikit setelah pemilik memilih take.
+Durasi 48,4 detik (`waktu.py`), dari take pilihan pemilik.
 
 **Latar:** jalan kompleks, pagi, setelah semalam angin kencang. Daun berserakan. Bukan Ramadan: mereka berangkat membeli bubur dan pulang membawa bungkusannya.
 **Pesan:** kalau ada yang mengganggu di jalan, singkirkan, walau bukan kita yang menaruh.
@@ -43,7 +43,7 @@ Durasi 48,1 detik (`waktu.py`) dengan take C untuk baris 2 dan 9, take A untuk s
 - Kartu hadis dipecah menjadi enam frasa, karena dua frasa Arab pertama terlalu lebar dan terpotong di kartu. Teks, urutan, dan suaranya tidak berubah.
 - Latar baru ada di `jalan.py`. Dahannya dari pohon bugenvil, supaya durinya masuk akal dan warnanya terbaca.
 - Selama kartu hadis, Rafi berdiri memegang pangkal dahan. Dahan diangkat tepat di frasa "lalu mengambilnya".
-- `suara/waktu.json` berisi waktu kata dari take C (baris 2 dan 9) dan take A (sisanya), sementara sampai pemilik memilih take. Batas kata di dalam nomor hadis diperkirakan dari panjang katanya.
+- `suara/waktu.json` berisi waktu kata dari take pilihan: baris 2 E, baris 9 C, sisanya A. Batas kata di dalam nomor hadis diperkirakan dari panjang katanya.
 
 ## Gerbang 1
 - [x] Setiap klaim punya baris di `kartu-sumber.md`
@@ -57,4 +57,4 @@ Durasi 48,1 detik (`waktu.py`) dengan take C untuk baris 2 dan 9, take A untuk s
 - [x] Pemilik menyetujui naskah ("lanjutt", 28 Des 2026)
 - [x] Pemilik menyetujui storyboard ("lanjut rekam", 28 Des 2026)
 - [x] Pemilik menyetujui perkiraan kredit suara, sekitar 700 untuk 20 rekaman ("lanjut rekam", 28 Des 2026; terpakai 710, lalu 252 untuk rekam ulang baris 2 dan 9)
-- [ ] Pemilik memilih take
+- [x] Pemilik memilih take: 2E, 9C, sisanya A (28 Des 2026)
