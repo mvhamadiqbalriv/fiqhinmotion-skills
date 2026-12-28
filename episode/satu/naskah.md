@@ -72,5 +72,5 @@ Durasi 43,2 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - Blender 5.2.2 di Mac pemilik, 1295 gambar, 1080x1920, 30 fps, 43,15 detik, -15,7 LUFS, tanpa galat saat dibaca ulang.
 - Render kedua hanya detik 37,6-39,85: tangan kiri Rafi menembus lutut di 38,0-39,5, sekarang bertumpu di paha.
 - Dibiarkan: separuh kurma melayang sekitar 3 frame saat berpindah tangan (38,8), kurma menembus bibir piring sekitar 3 frame (27,0), kurma hilang di mulut tanpa gerakan menggigit.
-- [ ] Pemilik menonton dengan suara dan menyetujui video
+- [x] Pemilik menyetujui video ("videonya udah oke, approve", 28 Des 2026)
 - [ ] Review ahli fikih sebelum tayang
