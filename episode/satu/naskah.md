@@ -40,7 +40,7 @@ Durasi 43,2 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - 28 Des 2026: 20 gambar diam dirender, diperiksa, dan disetujui pemilik.
 - Setelah rekaman masuk: seluruh gerak diperiksa dari render kasar 10 gambar per detik. Kurma sekarang berpindah halus selama `PINDAH` detik, dan tangan Rafi di shot 10 didekatkan supaya separuh kurma tidak melompat.
 - Latar baru ada di `balkon.py`: bangku di depan pagar lantai dua, atap tetangga, tembok dan pintu rumah di kanan layar.
-- `suara/waktu.json` berisi waktu kata dari take pilihan (semua A). Rekamannya tidak ada di repo.
+- `suara/waktu.json` berisi waktu kata dari take pilihan (r1 C, sisanya A). Rekamannya tidak ada di repo.
 - Suara: "رضي الله عنهما" dalam huruf Arab dibaca narator sebagai "'anhu", dengan atau tanpa harakat. Tulis "radhiyallahu anhumaa" dengan huruf Latin supaya "-ma"-nya terucap. Baris n1 disambung dari dua rekaman di jeda setelah "sembilan,".
 - 28 Des 2026, atas permintaan pemilik: Dika dan Rafi saling panggil nama ("Raf" di d1 dan d3, "Dik" di r1). Tiga baris itu direkam ulang, 196 kredit. Judul episode tetap "Satu-satu, dong!".
 - Suara: r1 direkam ulang sekali lagi (110 kredit) karena "Dik" terdengar "De". Tanpa koma sebelum "Dik!", huruf k-nya terucap. Balon teksnya tetap memakai koma.
@@ -62,7 +62,7 @@ Durasi 43,2 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - [x] Pemilik menyetujui perkiraan kredit suara, sekitar 680 untuk 22 rekaman. Terpakai 832 kredit: 723 untuk 22 rekaman, 109 untuk memperbaiki "'anhuma" di n1
 
 ## Gerbang 2
-- [ ] Pemilik memilih take: semua A (28 Des 2026), tapi d1, r1, dan d3 direkam ulang sesudahnya dan sementara memakai A
+- [x] Pemilik memilih take (28 Des 2026): r1 memakai C, sisanya A
 - [x] Jumlah dan urutan kata di `suara/waktu.json` sama dengan `lines.json`
 - [x] `python buat.py satu waktu` dibaca: 43,2 detik, urutan shot benar
 - [x] Gerak semua shot diperiksa dari render kasar, teks dari pratinjau dan 6 gambar diam di waktu yang baru
