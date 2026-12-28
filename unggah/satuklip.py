@@ -1,10 +1,10 @@
 """Unggah video ke SatuKlip sebagai draf, lalu jadwalkan. Dokumentasi: https://satuklip.app/docs/api.md
 
   python3 unggah/satuklip.py cek                       kunci, akun, dan isi antrean
-  python3 unggah/satuklip.py draf FOLDER_VIDEO [slug]   unggah sebagai draf, tidak tayang
+  python3 unggah/satuklip.py draf VIDEO COVER [slug]   unggah sebagai draf, tidak tayang
   python3 unggah/satuklip.py jadwal [slug]              jadwalkan draf yang sudah direview
 
-Kunci API dibaca dari SATUKLIP_KEY. Id post disimpan di unggah/terunggah.json.
+VIDEO dan COVER adalah folder. Kunci API dibaca dari SATUKLIP_API_KEY. Id post disimpan di unggah/terunggah.json.
 """
 import hashlib
 import json
@@ -21,7 +21,7 @@ CATATAN = SINI / "terunggah.json"
 
 
 def panggil(metode, jalur, **kw):
-    kepala = {"Authorization": "Bearer " + os.environ.get("SATUKLIP_KEY", "lewat-proxy"), **kw.pop("headers", {})}
+    kepala = {"Authorization": "Bearer " + os.environ["SATUKLIP_API_KEY"], **kw.pop("headers", {})}
     r = requests.request(metode, DASAR + jalur, headers=kepala, timeout=600, **kw)
     if not r.ok:
         sys.exit(f"{metode} {jalur}: {r.status_code} {r.text[:500]}")
@@ -35,45 +35,50 @@ def waktu(teks):
     return w
 
 
-def periksa(slug, v, target):
-    if not target:
-        sys.exit('"target" di jadwal.json masih kosong. Isi dari hasil perintah cek.')
-    if len(v["judul"]) > 100:
-        sys.exit(f"{slug}: judul lebih dari 100 huruf")
-    batas = 500 if any(t["platform"] == "threads" for t in target) else 2200
-    if len(v["caption"]) > batas:
-        sys.exit(f"{slug}: caption lebih dari {batas} huruf")
-    for t in target:
+BATAS = {"instagram": 2200, "tiktok": 2200, "youtube": 5000, "threads": 500}
+
+
+def periksa(slug, v):
+    for t in v["target"]:
+        p, o = t["platform"], t.get("options", {})
+        if len(o.get("title", v["judul"])) > 100:
+            sys.exit(f"{slug}: judul lebih dari 100 huruf")
         if "account_id" not in t:
-            sys.exit(f'{t["platform"]}: account_id wajib diisi supaya tidak salah akun')
-        if t["platform"] == "tiktok":
-            o = t.get("options", {})
-            if "mode" not in o or (o["mode"] == "direct" and "privacy" not in o):
-                sys.exit("tiktok: isi options.mode, dan options.privacy kalau mode-nya direct")
+            sys.exit(f"{slug} {p}: account_id wajib diisi supaya tidak salah akun")
+        panjang = len(t["caption"].encode()) if p == "youtube" else len(t["caption"])
+        if panjang > BATAS.get(p, panjang):
+            sys.exit(f"{slug} {p}: caption lebih dari {BATAS[p]}")
+        if p == "tiktok" and ("mode" not in o or (o["mode"] == "direct" and "privacy" not in o)):
+            sys.exit(f"{slug} tiktok: isi options.mode, dan options.privacy kalau mode-nya direct")
 
 
 def cek():
     print(json.dumps({j: panggil("GET", j) for j in ("/me", "/accounts", "/posts?limit=100")}, indent=1, ensure_ascii=False))
 
 
-def draf(data, slugs, folder, catatan):
+def draf(data, slugs, folder, cover, catatan):
     for s in slugs:
-        periksa(s, data["video"][s], data["target"])
-        if not (folder / data["video"][s]["berkas"]).is_file():
-            sys.exit(f"{s}: video tidak ada di {folder}")
+        periksa(s, data["video"][s])
+        for f in (folder / data["video"][s]["berkas"], cover / data["video"][s]["cover"]):
+            if not f.is_file():
+                sys.exit(f"{f} tidak ada")
     for s in slugs:
         if s in catatan:
             print(f"{s}: sudah ada, post {catatan[s]}")
             continue
         v = data["video"][s]
-        isi = (folder / v["berkas"]).read_bytes()
-        form = {"title": v["judul"], "caption": v["caption"], "draft": "true", "targets": json.dumps(data["target"])}
-        kunci = hashlib.sha256(isi + json.dumps(form, sort_keys=True).encode()).hexdigest()[:40]
-        p = panggil("POST", "/posts", data=form, files={"video": (v["berkas"], isi, "video/mp4")},
+        isi, gambar = (folder / v["berkas"]).read_bytes(), (cover / v["cover"]).read_bytes()
+        form = {"title": v["judul"], "caption": v["caption"], "draft": "true", "targets": json.dumps(v["target"])}
+        kunci = hashlib.sha256(isi + gambar + json.dumps(form, sort_keys=True).encode()).hexdigest()[:40]
+        p = panggil("POST", "/posts", data=form, files={"video": (v["berkas"], isi, "video/mp4"), "cover": (v["cover"], gambar, "image/jpeg")},
                     headers={"Idempotency-Key": f"{s}-{kunci}"})
         catatan[s] = p["id"]
         CATATAN.write_text(json.dumps(catatan, indent=1) + "\n")
-        print(f'{s}: post {p["id"]}, status {p["status"]}, draft {p["draft"]}')
+        # opsi yang tidak dikenal diabaikan server tanpa error, jadi bandingkan dengan yang dikirim
+        balik = {t["platform"]: t for t in p["targets"]}
+        beda = [t["platform"] for t in v["target"] if t["platform"] not in balik or balik[t["platform"]]["account_id"] != t["account_id"]
+                or balik[t["platform"]]["caption"] != t["caption"] or not t["options"].items() <= (balik[t["platform"]]["options"] or {}).items()]
+        print(f'{s}: post {p["id"]}, status {p["status"]}, draft {p["draft"]}, beda dari yang dikirim: {beda or "tidak ada"}')
 
 
 def jadwal(data, slugs, catatan):
@@ -103,9 +108,9 @@ def main():
     catatan = json.loads(CATATAN.read_text()) if CATATAN.exists() else {}
     if perintah == "cek":
         cek()
-    elif perintah == "draf" and arg:
-        folder = Path(arg.pop(0))
-        draf(data, arg or list(data["video"]), folder, catatan)
+    elif perintah == "draf" and len(arg) > 1:
+        folder, cover = Path(arg.pop(0)), Path(arg.pop(0))
+        draf(data, arg or list(data["video"]), folder, cover, catatan)
     elif perintah == "jadwal":
         jadwal(data, arg or list(data["video"]), catatan)
     else:
