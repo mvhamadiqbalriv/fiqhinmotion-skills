@@ -20,7 +20,7 @@ def naik(o): p = blank(); p.alpha_composite(o.crop((0, 20, 1080, 1920)), (0, 0))
 LAY = {"besar": lambda: G.judul_besar(K, Q["judul"]), "kecil": lambda: G.judul_kecil(K, Q["judul_kecil"]), "pil": pil, "tanda": lambda: G.tanda(blank(), Q["tanda"]),
        "kartu": lambda: G.kartu(K, SB["label"], SB["catatan"]), "pita": lambda: Y.pita(SB["pita"], 400, 76), "no": lambda: Y.angka("no.", 178, 130, ESP)}
 for i, c in enumerate(SB["angka"]): LAY[f"n{i}"] = lambda c=c, i=i: Y.angka(c, 372 + i * 172, 330)              # pas untuk empat angka
-for i, h in enumerate(HD): LAY[f"a{i}"] = lambda i=i: naik(Y.frasa_arab(i)); LAY[f"t{i}"] = lambda a=h["arti"]: Y.teks(a, 606, 68 if len(a) == 1 else 50)
+for i, h in enumerate(HD): LAY[f"a{i}"] = lambda i=i: naik(Y.frasa_arab(i)); LAY[f"t{i}"] = lambda a=h["arti"]: Y.teks(a, 606, 68 if len(a) == 1 else 50, 760)
 for i, r in enumerate(Q["pembuka_hadis"]): LAY[f"rs{i}"] = lambda r=r: Y.teks(r["teks"], r["y"], r["ukuran"])
 for b in Q["balon"]: LAY["b_" + b["nama"]] = lambda b=b: G.balon(K, b["teks"], *b["pusat"], b["ujung"], b["ukuran"], b.get("bentuk", 3), b.get("lengkung", 18))
 BAL = [("b_" + b["nama"], kapan(b["mulai"]) - .06, kapan(b["selesai"]) - .03, b["ujung"]) for b in Q["balon"]]
