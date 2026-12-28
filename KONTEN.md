@@ -22,6 +22,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | 0:47 | `diem` |
 | "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | 0:57 | `bawa` |
 | "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim lesehan, sore | 0:57 | `lagi` |
+| "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | 0:43 | `rukuk` |
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun, sore | 1:00 | `dikit` |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472 | Jalan kompleks, pagi | 0:48 | `naruh` |
 
@@ -36,7 +37,6 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 
 | Ide judul | Pembahasan | Petunjuk sumber |
 |---|---|---|
-| "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 |
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
 | "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |

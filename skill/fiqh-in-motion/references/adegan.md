@@ -45,5 +45,7 @@ The Shorts buttons cover the right side and roughly the bottom fifth: keep words
 - Skin turned yellow because red was already full while green kept rising in the highlight.
 - 12 compositing workers ran out of memory on 16 GB and the video was broken. Default is 5, each one writes its own part.
 - 3 Blender processes fill a 4 GB graphics card. Default is 2. Full render there: about 17 minutes, video: about 3.5 minutes.
+- Folded arms with the same mirrored pose on both sides pushed the two hands through each other and nobody could tell the gesture. Give each arm its own
+  pose, one hand in front, the other closer to the body, and look at the hands close up (`sedekap_kanan`, `sedekap_kiri` in `episode/rukuk/adegan.py`).
 - On Windows a path over 260 characters fails. Keep the project folder short.
 - Transitions: direct crossfade of 0.42 s between places, 0.2 s inside a conversation. No wipes, no stuttering zoom.
