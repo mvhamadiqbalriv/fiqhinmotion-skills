@@ -77,8 +77,8 @@
   {
    "nama": "d1",
    "teks": [
-    "Wih, oleh-oleh",
-    "*umrah!*"
+    "Wih Raf,",
+    "oleh-oleh *umrah!*"
    ],
    "pusat": [
     335,
@@ -99,8 +99,8 @@
   {
    "nama": "r1",
    "teks": [
-    "*Satu-satu,*",
-    "dong!"
+    "*Satu-satu*",
+    "dong, Dik!"
    ],
    "pusat": [
     540,
@@ -164,7 +164,7 @@
   {
    "nama": "d3",
    "teks": [
-    "Yang terakhir,",
+    "Raf, yang terakhir",
     "*boleh buat gue?*"
    ],
    "pusat": [
@@ -175,7 +175,7 @@
     290,
     612
    ],
-   "ukuran": 78,
+   "ukuran": 70,
    "bentuk": 6,
    "mulai": [
     "d3",

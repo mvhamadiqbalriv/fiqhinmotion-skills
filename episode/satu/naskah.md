@@ -1,20 +1,20 @@
 # Naskah: "Satu-satu, dong!"
 
-Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik.
+Durasi 43,4 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik.
 
 **Latar:** balkon rumah, sore biasa, langit mulai jingga. Bukan Ramadan: tidak ada azan, takjil, atau hiasan Ramadan.
 **Pesan:** makanan milik bersama jangan diambil dobel, kecuali temannya mengizinkan.
 
 | Shot | Baris | Suara | Gambar |
 |---|---|---|---|
-| 1 | d1 | Dika: "Wih, oleh-oleh umrah!" | Piring berisi tiga kurma di atas kotak oleh-oleh. Tangan kanan Dika langsung menyambar dua. Judul besar. |
-| 2 | r1 | Rafi: "Satu-satu, dong!" | Kamera dekat ke Rafi, telapak tangannya terangkat. |
+| 1 | d1 | Dika: "Wih Raf, oleh-oleh umrah!" | Piring berisi tiga kurma di atas kotak oleh-oleh. Tangan kanan Dika langsung menyambar dua. Judul besar. |
+| 2 | r1 | Rafi: "Satu-satu dong, Dik!" | Kamera dekat ke Rafi, telapak tangannya terangkat. |
 | 3 | d2 | Dika: "Kan kecil-kecil." | Dika memamerkan dua kurma di telapak tangannya. |
 | 4 | r2 | Rafi: "Tapi ini buat berdua." | Rafi melirik piring yang tinggal satu. Dika ikut melihat, lalu mengembalikan satu. |
 | 5 | n1 | Narator: "Dalam Sahih al-Bukhari nomor dua ribu empat ratus delapan puluh sembilan, Ibnu Umar radhiyallahu 'anhuma berkata:" | Angka 2-4-8-9 jatuh satu per satu, lalu kartu hadis. |
 | 6 | n2 | Narator: "Nabi shallallahu 'alaihi wasallam melarang seseorang menggabungkan dua kurma sekaligus, sampai ia meminta izin teman-temannya." | Empat frasa bergantian. Di bawahnya: keduanya menyimak, tangan Dika yang sudah memegang satu kurma melayang ke kurma kedua, Dika menarik tangannya lagi, Dika menoleh ke Rafi. |
 | 7 | n3 | Narator: "Kalau makanannya milik bersama, jangan ambil dobel tanpa izin." | Dika dan Rafi masing-masing makan satu. Di piring tersisa satu. |
-| 8 | d3 | Dika: "Yang terakhir, boleh buat gue?" | Tangan Dika berhenti sebelum menyentuh piring. |
+| 8 | d3 | Dika: "Raf, yang terakhir boleh buat gue?" | Tangan Dika berhenti sebelum menyentuh piring. |
 | 9 | r3 | Rafi: "Boleh." | Rafi mengangguk dan membuka telapak tangannya ke arah piring. |
 | 10 | d4 | Dika: "Kita bagi dua aja, deh." | Dika membelah kurmanya dan memberikan separuh ke Rafi. |
 | 11 | n4 | Narator: "Wallahu a'lam bishawab." | Keduanya makan bagian masing-masing, langit sore di belakang mereka. Judul besar. |
@@ -42,6 +42,7 @@ Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - Latar baru ada di `balkon.py`: bangku di depan pagar lantai dua, atap tetangga, tembok dan pintu rumah di kanan layar.
 - `suara/waktu.json` berisi waktu kata dari take pilihan (semua A). Rekamannya tidak ada di repo.
 - Suara: "رضي الله عنهما" dalam huruf Arab dibaca narator sebagai "'anhu", dengan atau tanpa harakat. Tulis "radhiyallahu anhumaa" dengan huruf Latin supaya "-ma"-nya terucap. Baris n1 disambung dari dua rekaman di jeda setelah "sembilan,".
+- 28 Des 2026, atas permintaan pemilik: Dika dan Rafi saling panggil nama ("Raf" di d1 dan d3, "Dik" di r1). Tiga baris itu direkam ulang, 196 kredit. Judul episode tetap "Satu-satu, dong!".
 - Suara: "Boleh." sendirian terucap dua kali, jadi dipotong. Kedua ucapannya menjadi take A dan B.
 - Letak tiap kurma diatur di `ISI` dalam `adegan.py`. Tangan yang menyentuh sesuatu memakai titik tujuan `W(...)` atau `B(...)`, sikunya dihitung sendiri.
 - Kurma dipegang di atas telapak yang menghadap ke atas. Kalau telapak menghadap badan, kurmanya tertutup jari dan gerak makan terlihat seperti menutup mulut.
@@ -60,8 +61,8 @@ Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - [x] Pemilik menyetujui perkiraan kredit suara, sekitar 680 untuk 22 rekaman. Terpakai 832 kredit: 723 untuk 22 rekaman, 109 untuk memperbaiki "'anhuma" di n1
 
 ## Gerbang 2
-- [x] Pemilik memilih take (28 Des 2026): semua A
+- [ ] Pemilik memilih take: semua A (28 Des 2026), tapi d1, r1, dan d3 direkam ulang sesudahnya dan sementara memakai A
 - [x] Jumlah dan urutan kata di `suara/waktu.json` sama dengan `lines.json`
-- [x] `python buat.py satu waktu` dibaca: 42,6 detik, urutan shot benar
+- [x] `python buat.py satu waktu` dibaca: 43,4 detik, urutan shot benar
 - [x] Gerak semua shot diperiksa dari render kasar, teks dari pratinjau dan 6 gambar diam di waktu yang baru
 - [ ] Pemilik menyetujui render penuh di Mac miliknya
