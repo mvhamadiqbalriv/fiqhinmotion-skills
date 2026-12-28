@@ -33,7 +33,7 @@ diri = dict(R="rest", L="rest", lean=0, kR=0, kL=0)
 AWAL = dict(x=0, y=0, z=0, R="rest", L="rest", lean=0, nod=0, yaw=0, turn=0, tilt=0, ayun=0, irama=1.1, kR=0, kL=0)
 jongkok = dict(lean=62, nod=-22, z=-.32, kR=34, kL=-26)
 def ubah(mulai, lama, **k): return [(mulai, lama, n, v) for n, v in k.items()]
-d1 = T.T["d1"]; mundur = T.T["r2"] - SH["ambil"]
+d1 = T.T["d1"]; mundur = T.T["r2"] - SH["ambil"]; takut = T.phrases("d3")[1][1] - SH["jaga"]
 GERAK = {
  "dika": {
   "sandung": (dict(x=.15, y=.7, yaw=-58, turn=20, nod=2, R="ayun_belakang", L="ayun_depan", ayun=18, irama=1.6),
@@ -46,7 +46,7 @@ GERAK = {
             ubah(f2[1], .5, turn=24, nod=6) + ubah(f2[2], .5, turn=12, nod=15) + ubah(f2[3], .5, nod=2, R="rest", L="rest", lean=0, turn=20) + ubah(f2[4] - .2, .6, yaw=78, turn=34, nod=4, tilt=3) + ubah(f2[5], .5, yaw=8, turn=20, nod=4, tilt=8, R="chest", L="rest")),
   "lanjut": (dict(x=1.35, y=.7, yaw=-20, turn=14, nod=16, tilt=4), ubah(2.0, .5, yaw=-62, turn=30, nod=0, ayun=16, irama=1.0, L="ayun_depan", R="ayun_belakang") + ubah(2.0, 3.4, x=2.7)),
   "pulang": (dict(x=2.5, y=.9, yaw=58, turn=-12, nod=12, R="imbang", L="imbang", lean=-6), ubah(0, 1.5, x=1.75) + ubah(.15, .5, kR=62) + ubah(1.0, .4, kR=0) + ubah(1.35, .5, kL=66) + ubah(1.9, 9, x=1.55)),
-  "jaga": (dict(x=1.6, y=.9, yaw=52, turn=-22, nod=4, tilt=5, R="imbang", L="imbang", lean=-6, kL=66), []),
+  "jaga": (dict(x=1.6, y=.9, yaw=52, turn=-22, nod=4, tilt=5, R="imbang", L="imbang", lean=-6, kL=66), ubah(takut - .1, .4, nod=-14, turn=6, tilt=-5) + ubah(takut + .9, .4, nod=3, turn=-24, tilt=4)),
   "tutup": (dict(x=2.45, y=.25, yaw=-300, nod=14),
             ubah(.2, .5, lean=62, nod=-20, z=-.32, kR=-26, kL=34, R=W(RANTING + V((.25, 0, .14)), (-.3, .2, -.9), (.3, -.3, -.9))) + ubah(.95, .4, lean=8, nod=8, z=0, kR=0, kL=0, yaw=-225, ayun=16, irama=1.6, R=B((.25, 1.2, 3.0), (-.1, .9, -.2), (-1, .1, .2)))
             + ubah(1.0, .7, x=1.75, y=-1.35) + ubah(1.6, .1, ayun=0) + ubah(1.6, .4, lean=54, nod=-14, z=-.26, kR=24, kL=-20, R=W(RANTING2 + V((.25, .1, .16)), (-.1, -.4, -.9), (0, .4, -.9))) + ubah(2.3, .5, lean=0, nod=4, z=0, kR=0, kL=0, yaw=-335, turn=-12, R="rest"))},

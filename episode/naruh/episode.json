@@ -211,6 +211,31 @@
     "d3",
     0
    ],
+   "selesai": [
+    "d3",
+    2
+   ]
+  },
+  {
+   "nama": "d3b",
+   "teks": [
+    "Takut ada *dahan*",
+    "yang *terbang lagi.*"
+   ],
+   "pusat": [
+    540,
+    440
+   ],
+   "ujung": [
+    540,
+    640
+   ],
+   "ukuran": 72,
+   "bentuk": 4,
+   "mulai": [
+    "d3",
+    2
+   ],
    "selesai": "tutup"
   }
  ]

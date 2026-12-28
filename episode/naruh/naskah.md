@@ -1,6 +1,6 @@
 # Naskah: "Siapa yang naruh?"
 
-Durasi 44,8 detik (`waktu.py`) dengan take A semua baris; bisa bergeser sedikit setelah pemilik memilih take.
+Durasi 48,1 detik (`waktu.py`) dengan take C untuk baris 2 dan 9, take A untuk sisanya; bisa bergeser sedikit setelah pemilik memilih take.
 
 **Latar:** jalan kompleks, pagi, setelah semalam angin kencang. Daun berserakan. Bukan Ramadan: mereka berangkat membeli bubur dan pulang membawa bungkusannya.
 **Pesan:** kalau ada yang mengganggu di jalan, singkirkan, walau bukan kita yang menaruh.
@@ -15,7 +15,7 @@ Durasi 44,8 detik (`waktu.py`) dengan take A semua baris; bisa bergeser sedikit 
 | 6 | n2 | Narator: "Ketika seorang lelaki berjalan di sebuah jalan, ia menemukan dahan berduri, lalu mengambilnya. Maka Allah menerima amalnya, lalu mengampuninya." | Enam frasa bergantian. Di bawahnya: Rafi berdiri memegang pangkal dahan, lalu mengangkatnya, Rafi menaruhnya di rumput bawah pohon, jalannya bersih. |
 | 7 | n3 | Narator: "Ada yang mengganggu di jalan? Singkirkan, walau bukan kita yang menaruh." | Dika menengok jalan yang sudah bersih, lalu mereka lanjut berjalan. |
 | 8 | r3 | Rafi: "Dik, dahannya udah nggak ada." | Pulang, arah sebaliknya, Rafi membawa bungkusan bubur. Dika melangkah tinggi sekali di tempat yang tadi, padahal jalannya kosong. |
-| 9 | d3 | Dika: "Jaga-jaga, Raf." | Dika masih mengangkat satu kaki dengan wajah serius. |
+| 9 | d3 | Dika: "Jaga-jaga, Raf. Takut ada dahan yang terbang lagi." | Dika masih mengangkat satu kaki dengan wajah serius, lalu menengadah ke pohon. |
 | 10 | n4 | Narator: "Wallahu a'lam bishawab." | Dika melihat ranting kecil di depan, lalu meminggirkannya sendiri. Rafi menunggu. Judul besar. |
 
 ## Kartu hadis
@@ -43,7 +43,7 @@ Durasi 44,8 detik (`waktu.py`) dengan take A semua baris; bisa bergeser sedikit 
 - Kartu hadis dipecah menjadi enam frasa, karena dua frasa Arab pertama terlalu lebar dan terpotong di kartu. Teks, urutan, dan suaranya tidak berubah.
 - Latar baru ada di `jalan.py`. Dahannya dari pohon bugenvil, supaya durinya masuk akal dan warnanya terbaca.
 - Selama kartu hadis, Rafi berdiri memegang pangkal dahan. Dahan diangkat tepat di frasa "lalu mengambilnya".
-- `suara/waktu.json` berisi waktu kata dari take A semua baris, sementara sampai pemilik memilih take. Batas kata di dalam nomor hadis diperkirakan dari panjang katanya.
+- `suara/waktu.json` berisi waktu kata dari take C (baris 2 dan 9) dan take A (sisanya), sementara sampai pemilik memilih take. Batas kata di dalam nomor hadis diperkirakan dari panjang katanya.
 
 ## Gerbang 1
 - [x] Setiap klaim punya baris di `kartu-sumber.md`
@@ -56,5 +56,5 @@ Durasi 44,8 detik (`waktu.py`) dengan take A semua baris; bisa bergeser sedikit 
 - [ ] Pemilik memutuskan apakah reviewer melihat naskah dulu
 - [x] Pemilik menyetujui naskah ("lanjutt", 28 Des 2026)
 - [x] Pemilik menyetujui storyboard ("lanjut rekam", 28 Des 2026)
-- [x] Pemilik menyetujui perkiraan kredit suara, sekitar 700 untuk 20 rekaman ("lanjut rekam", 28 Des 2026; terpakai 710)
+- [x] Pemilik menyetujui perkiraan kredit suara, sekitar 700 untuk 20 rekaman ("lanjut rekam", 28 Des 2026; terpakai 710, lalu 252 untuk rekam ulang baris 2 dan 9)
 - [ ] Pemilik memilih take
