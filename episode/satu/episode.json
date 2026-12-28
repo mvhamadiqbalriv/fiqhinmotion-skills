@@ -1,0 +1,230 @@
+{
+ "judul": [
+  "Satu-satu,",
+  "*dong!*"
+ ],
+ "judul_kecil": "Satu-satu, *dong!*",
+ "tanda": "@fiqhinmotion",
+ "sumber": {
+  "pita": "Sahih al-Bukhari",
+  "label": "Sahih al-Bukhari no. 2489",
+  "catatan": "Terjemahan kerja",
+  "angka": "2489",
+  "kata_pita": 1,
+  "kata_no": 3,
+  "kata_angka": [
+   4,
+   6,
+   8,
+   10
+  ]
+ },
+ "pembuka_hadis": [
+  {
+   "teks": [
+    "*Ibnu Umar*"
+   ],
+   "y": 440,
+   "ukuran": 104,
+   "kata": 11
+  },
+  {
+   "teks": [
+    "radhiyallahu 'anhuma"
+   ],
+   "y": 545,
+   "ukuran": 62,
+   "kata": 13
+  },
+  {
+   "teks": [
+    "berkata:"
+   ],
+   "y": 634,
+   "ukuran": 70,
+   "kata": 15
+  }
+ ],
+ "hadis": [
+  {
+   "ar": "«<b>نَهَى</b> النَّبِيُّ ﷺ",
+   "arti": [
+    "“Nabi shallallahu 'alaihi",
+    "wasallam *melarang*"
+   ]
+  },
+  {
+   "ar": "أَنْ <b>يَقْرُنَ</b> الرَّجُلُ",
+   "arti": [
+    "seseorang *menggabungkan*"
+   ]
+  },
+  {
+   "ar": "بَيْنَ <b>التَّمْرَتَيْنِ</b> جَمِيعًا",
+   "arti": [
+    "*dua kurma* sekaligus,"
+   ]
+  },
+  {
+   "ar": "حَتَّى <b>يَسْتَأْذِنَ</b> أَصْحَابَهُ.»",
+   "arti": [
+    "sampai ia *meminta izin*",
+    "teman-temannya.”"
+   ]
+  }
+ ],
+ "balon": [
+  {
+   "nama": "d1",
+   "teks": [
+    "Wih, oleh-oleh",
+    "*umrah!*"
+   ],
+   "pusat": [
+    335,
+    622
+   ],
+   "ujung": [
+    330,
+    752
+   ],
+   "ukuran": 60,
+   "bentuk": 6,
+   "mulai": [
+    "d1",
+    0
+   ],
+   "selesai": "rafi1"
+  },
+  {
+   "nama": "r1",
+   "teks": [
+    "*Satu-satu,*",
+    "dong!"
+   ],
+   "pusat": [
+    540,
+    460
+   ],
+   "ujung": [
+    540,
+    682
+   ],
+   "ukuran": 96,
+   "bentuk": 5,
+   "mulai": [
+    "r1",
+    0
+   ],
+   "selesai": "dika1"
+  },
+  {
+   "nama": "d2",
+   "teks": [
+    "Kan *kecil-kecil.*"
+   ],
+   "pusat": [
+    540,
+    480
+   ],
+   "ujung": [
+    540,
+    662
+   ],
+   "ukuran": 84,
+   "bentuk": 3,
+   "mulai": [
+    "d2",
+    0
+   ],
+   "selesai": "dua1"
+  },
+  {
+   "nama": "r2",
+   "teks": [
+    "Tapi ini",
+    "buat *berdua.*"
+   ],
+   "pusat": [
+    640,
+    450
+   ],
+   "ujung": [
+    800,
+    690
+   ],
+   "ukuran": 86,
+   "bentuk": 4,
+   "mulai": [
+    "r2",
+    0
+   ],
+   "selesai": "buku"
+  },
+  {
+   "nama": "d3",
+   "teks": [
+    "Yang terakhir,",
+    "*boleh buat gue?*"
+   ],
+   "pusat": [
+    450,
+    430
+   ],
+   "ujung": [
+    290,
+    612
+   ],
+   "ukuran": 78,
+   "bentuk": 6,
+   "mulai": [
+    "d3",
+    0
+   ],
+   "selesai": "rafi2"
+  },
+  {
+   "nama": "r3",
+   "teks": [
+    "*Boleh.*"
+   ],
+   "pusat": [
+    540,
+    500
+   ],
+   "ujung": [
+    540,
+    682
+   ],
+   "ukuran": 100,
+   "bentuk": 5,
+   "mulai": [
+    "r3",
+    0
+   ],
+   "selesai": "bagi"
+  },
+  {
+   "nama": "d4",
+   "teks": [
+    "Kita *bagi dua*",
+    "aja, deh."
+   ],
+   "pusat": [
+    430,
+    440
+   ],
+   "ujung": [
+    300,
+    650
+   ],
+   "ukuran": 80,
+   "bentuk": 4,
+   "mulai": [
+    "d4",
+    0
+   ],
+   "selesai": "tutup"
+  }
+ ]
+}

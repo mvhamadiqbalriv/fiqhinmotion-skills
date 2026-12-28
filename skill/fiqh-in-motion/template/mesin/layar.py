@@ -28,7 +28,8 @@ def arab(baris, out):
     """Teks Arab asli (harakat, sambungan, RTL) dibentuk peramban, satu baris 900x230 per frasa. <b> = warna aksen."""
     n = os.path.abspath(FONT).replace("\\", "/"); h = out[:-4] + ".html"
     open(h, "w", encoding="utf-8").write(f"""<!DOCTYPE html><meta charset=utf-8><style>@font-face{{font-family:N;src:url('file:///{n.lstrip("/")}/noto-naskh-arabic-arabic-700-normal.woff2')}}*{{margin:0}}body{{background:transparent}}
-div{{width:900px;height:230px;font:700 118px/230px N;direction:rtl;text-align:center;color:{ESP};white-space:nowrap;overflow:hidden}}b{{color:{DEEP}}}</style>""" + "".join(f"<div lang=ar>{a}</div>" for a in baris))
+div{{width:900px;height:230px;font:700 118px/230px N;direction:rtl;text-align:center;color:{ESP};white-space:nowrap;overflow:hidden}}b{{color:{DEEP}}}</style>""" + "".join(f"<div lang=ar><span>{a}</span></div>" for a in baris)
+        + "<script>document.fonts.ready.then(()=>document.querySelectorAll('span').forEach(s=>{for(let z=118;s.offsetWidth>850&&z>60;)s.style.fontSize=--z+'px'}))</script>")      # frasa panjang dikecilkan, jangan terpotong
     if os.path.exists(out): os.remove(out)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         subprocess.run([peramban(), "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--default-background-color=00000000", "--user-data-dir=" + d,
