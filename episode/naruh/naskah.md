@@ -1,6 +1,6 @@
 # Naskah: "Siapa yang naruh?"
 
-Perkiraan durasi 43 detik (`waktu.py`), dihitung dari kecepatan bicara di dua episode terakhir ditambah jeda. Angka pasti baru ada setelah rekaman.
+Durasi 44,8 detik (`waktu.py`) dengan take A semua baris; bisa bergeser sedikit setelah pemilik memilih take.
 
 **Latar:** jalan kompleks, pagi, setelah semalam angin kencang. Daun berserakan. Bukan Ramadan: mereka berangkat membeli bubur dan pulang membawa bungkusannya.
 **Pesan:** kalau ada yang mengganggu di jalan, singkirkan, walau bukan kita yang menaruh.
@@ -43,7 +43,7 @@ Perkiraan durasi 43 detik (`waktu.py`), dihitung dari kecepatan bicara di dua ep
 - Kartu hadis dipecah menjadi enam frasa, karena dua frasa Arab pertama terlalu lebar dan terpotong di kartu. Teks, urutan, dan suaranya tidak berubah.
 - Latar baru ada di `jalan.py`. Dahannya dari pohon bugenvil, supaya durinya masuk akal dan warnanya terbaca.
 - Selama kartu hadis, Rafi berdiri memegang pangkal dahan. Dahan diangkat tepat di frasa "lalu mengambilnya".
-- `suara/waktu.json` masih perkiraan, bukan dari rekaman.
+- `suara/waktu.json` berisi waktu kata dari take A semua baris, sementara sampai pemilik memilih take. Batas kata di dalam nomor hadis diperkirakan dari panjang katanya.
 
 ## Gerbang 1
 - [x] Setiap klaim punya baris di `kartu-sumber.md`
@@ -55,5 +55,6 @@ Perkiraan durasi 43 detik (`waktu.py`), dihitung dari kecepatan bicara di dua ep
 - [x] Pertanyaan untuk reviewer ditulis di kartu sumber
 - [ ] Pemilik memutuskan apakah reviewer melihat naskah dulu
 - [x] Pemilik menyetujui naskah ("lanjutt", 28 Des 2026)
-- [ ] Pemilik menyetujui storyboard
-- [ ] Pemilik menyetujui perkiraan kredit suara, sekitar 700 untuk 20 rekaman (10 baris, dua take)
+- [x] Pemilik menyetujui storyboard ("lanjut rekam", 28 Des 2026)
+- [x] Pemilik menyetujui perkiraan kredit suara, sekitar 700 untuk 20 rekaman ("lanjut rekam", 28 Des 2026; terpakai 710)
+- [ ] Pemilik memilih take
