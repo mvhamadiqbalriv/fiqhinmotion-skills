@@ -1,6 +1,6 @@
 # Naskah: "Buruan, udah rukuk!"
 
-Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa bergeser sedikit kalau pemilik memilih take B.
+Durasi 43 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik.
 
 **Latar:** serambi masjid, menjelang malam, salat Magrib. Jamaah terlihat sebentar saat rukuk (orang biasa, dari samping belakang); imam tidak ditampilkan.
 **Pesan:** datang ke salat dengan tenang; yang tertinggal bisa disempurnakan.
@@ -37,7 +37,7 @@ Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa b
 
 ## Storyboard
 - Revisi 1 (28 Des 2026) atas permintaan pemilik: batas suci diperjelas, ada adegan jamaah rukuk, dan buku di depan Dika dan Rafi dihapus. 18 gambar diam sudah dirender dan diperiksa. Pemilik belum menyetujuinya.
-- `suara/waktu.json` berisi waktu tiap kata dari rekaman take A. Jeda diperiksa lagi dari sinyal suaranya.
+- `suara/waktu.json` berisi waktu tiap kata dari rekaman yang dipilih. Jeda diperiksa lagi dari sinyal suaranya.
 - Batas suci ada di tepi serambi. Di halaman mereka memakai sandal; di serambi harus tanpa alas kaki.
 - Revisi 2 (28 Des 2026) atas permintaan pemilik: arah jalan harus jelas masuk ke masjid. Kalau masjid di belakang gambar, badan mereka membelakangi kamera atau menyamping ke arah pintu. Kalau mereka menghadap kamera, latarnya gerbang dan jalan (`DEPAN` di `adegan.py`, `gerbang()` di `serambi.py`).
 - Revisi 3 dan 4 (28 Des 2026) atas permintaan pemilik: di balik lengkung masjid terlihat jamaah dari kejauhan, bukan pemandangan. Dari arah pintu masuk mereka membelakangi kamera (kiblat di depan), dengan orang, baju, karpet, dan jendela yang sama seperti shot 1b. Mereka rukuk di shot 1-4 dan duduk tahiyat di shot 7 dan 10.
@@ -59,8 +59,8 @@ Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa b
 - [x] Pemilik menyetujui perkiraan kredit suara, sekitar 660. Terpakai 604 kredit untuk 20 rekaman, lalu 45 kredit untuk rekam ulang d1
 
 ## Gerbang 2
-- [ ] Pemilik memilih take tiap baris (rekaman A dipakai sementara)
+- [x] Pemilik memilih take (28 Des 2026): baris 5 (`n1`) memakai B, sisanya A
 - [x] Jumlah dan urutan kata di `suara/waktu.json` sama dengan `lines.json`
-- [x] `python buat.py rukuk waktu` dibaca: 43,3 detik, urutan shot benar
+- [x] `python buat.py rukuk waktu` dibaca: 43,4 detik, urutan shot benar
 - [x] Gambar diam tiap shot dan tiap balon diperiksa di waktu yang baru (37 gambar). Transisi 3D belum diperiksa per gambar
-- [ ] Pemilik melihat pratinjau dan menyetujui render penuh
+- [x] Pemilik melihat pratinjau dan menyetujui render penuh di Mac miliknya (28 Des 2026)
