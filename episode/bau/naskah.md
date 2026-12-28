@@ -1,6 +1,6 @@
 # Naskah: "Bau apaan, nih?"
 
-Perkiraan durasi 56 detik (`waktu.py`, dari perkiraan waktu kata). Belum direkam.
+Durasi 53 detik (`waktu.py`, dari waktu kata rekaman). Sudah direkam 28 Des 2026, 24 take, 904 kredit; pilihan take menunggu pemilik.
 
 **Latar:** teras rumah Dika, sesudah Magrib menjelang Isya, langit biru gelap, lampu teras menyala. Bukan Ramadan.
 **Pesan:** bawang mentah boleh dimakan, tapi hilangkan dulu baunya sebelum ke masjid.
@@ -45,7 +45,7 @@ Perkiraan durasi 56 detik (`waktu.py`, dari perkiraan waktu kata). Belum direkam
 - 28 Des 2026: 25 gambar diam dirender dan diperiksa. Belum disetujui pemilik. Gerak di antara gambar-gambar itu belum diperiksa.
 - Kartu hadis dipecah menjadi enam frasa supaya teks Arabnya tidak terpotong. Teks, urutan, dan ucapannya tidak berubah.
 - Latar baru ada di `teras.py`. Jendelanya berlubang sungguhan, jadi Dika benar-benar berdiri di dalam rumah saat sikat gigi. Sandalnya ada di keset.
-- `suara/waktu.json` masih perkiraan. Ganti setelah rekaman ada; gambar, balon, dan subtitle ikut bergeser.
+- `suara/waktu.json` berisi waktu kata dari take pilihan sementara (A semua, `r1` B). Ganti kalau pemilik memilih take lain; gambar, balon, dan subtitle ikut bergeser.
 
 ## Gerbang 1
 - [x] Setiap klaim punya baris di `kartu-sumber.md`
@@ -57,5 +57,5 @@ Perkiraan durasi 56 detik (`waktu.py`, dari perkiraan waktu kata). Belum direkam
 - [x] Pertanyaan untuk reviewer ditulis di kartu sumber
 - [ ] Pemilik memutuskan apakah reviewer melihat naskah dulu
 - [x] Pemilik menyetujui naskah ("lanjut", 28 Des 2026)
-- [ ] Pemilik menyetujui storyboard
-- [ ] Pemilik menyetujui perkiraan kredit suara
+- [x] Pemilik menyetujui storyboard ("oke udah cocok, lanjut", 28 Des 2026)
+- [x] Pemilik menyetujui perkiraan kredit suara (sekitar 800; terpakai 904)
