@@ -1,6 +1,6 @@
 # Naskah: "Satu-satu, dong!"
 
-Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 (take A semua, pemilik belum memilih).
+Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik.
 
 **Latar:** balkon rumah, sore biasa, langit mulai jingga. Bukan Ramadan: tidak ada azan, takjil, atau hiasan Ramadan.
 **Pesan:** makanan milik bersama jangan diambil dobel, kecuali temannya mengizinkan.
@@ -37,9 +37,10 @@ Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 (take A semua, pemilik belu
 - Di `lines.json` frasa n2 harus empat, sama dengan tabel kartu hadis.
 
 ## Storyboard
-- 28 Des 2026: 20 gambar diam dirender, diperiksa, dan disetujui pemilik. Transisi belum diperiksa.
+- 28 Des 2026: 20 gambar diam dirender, diperiksa, dan disetujui pemilik.
+- Setelah rekaman masuk: seluruh gerak diperiksa dari render kasar 10 gambar per detik. Kurma sekarang berpindah halus selama `PINDAH` detik, dan tangan Rafi di shot 10 didekatkan supaya separuh kurma tidak melompat.
 - Latar baru ada di `balkon.py`: bangku di depan pagar lantai dua, atap tetangga, tembok dan pintu rumah di kanan layar.
-- `suara/waktu.json` berisi waktu kata take A, diganti kalau pemilik memilih take lain.
+- `suara/waktu.json` berisi waktu kata dari take pilihan (semua A). Rekamannya tidak ada di repo.
 - Suara: "رضي الله عنهما" dalam huruf Arab dibaca narator sebagai "'anhu", dengan atau tanpa harakat. Tulis "radhiyallahu anhumaa" dengan huruf Latin supaya "-ma"-nya terucap. Baris n1 disambung dari dua rekaman di jeda setelah "sembilan,".
 - Suara: "Boleh." sendirian terucap dua kali, jadi dipotong. Kedua ucapannya menjadi take A dan B.
 - Letak tiap kurma diatur di `ISI` dalam `adegan.py`. Tangan yang menyentuh sesuatu memakai titik tujuan `W(...)` atau `B(...)`, sikunya dihitung sendiri.
@@ -57,3 +58,10 @@ Durasi 42,6 detik, dihitung dari rekaman 28 Des 2026 (take A semua, pemilik belu
 - [x] Pemilik menyetujui naskah ("oke boleh, lanjutkan", 28 Des 2026)
 - [x] Pemilik menyetujui storyboard ("oke cocok lanjutkan", 28 Des 2026)
 - [x] Pemilik menyetujui perkiraan kredit suara, sekitar 680 untuk 22 rekaman. Terpakai 832 kredit: 723 untuk 22 rekaman, 109 untuk memperbaiki "'anhuma" di n1
+
+## Gerbang 2
+- [x] Pemilik memilih take (28 Des 2026): semua A
+- [x] Jumlah dan urutan kata di `suara/waktu.json` sama dengan `lines.json`
+- [x] `python buat.py satu waktu` dibaca: 42,6 detik, urutan shot benar
+- [x] Gerak semua shot diperiksa dari render kasar, teks dari pratinjau dan 6 gambar diam di waktu yang baru
+- [ ] Pemilik menyetujui render penuh di Mac miliknya

@@ -65,7 +65,7 @@ GERAK = {
   "makan": (dict(x=-X, R=W(k2 + SINI, (.35, .35, -.85)), lean=11, yaw=-22, turn=-6, nod=13), [(.25, .5, "R", PEGANG), (.25, .5, "lean", 2), (.25, .5, "nod", 3), (1.25, .5, "R", MULUT), (1.25, .5, "nod", 8), (2.25, .5, "R", "paha"), (2.25, .5, "nod", 2)]),
   "izin": (dict(x=-X, yaw=-16, turn=-6, nod=3), [(.7, .5, "turn", -18), (.7, .5, "tilt", -5)]),
   "rafi2": (dict(x=-X, R="silakan", yaw=-16, turn=-14, tilt=-6, nod=2), [(T.T["r3"] - SH["rafi2"], .25, "nod", 13), (T.T["r3"] - SH["rafi2"] + .3, .3, "nod", 2)]),
-  "bagi": (dict(x=-X, yaw=-18, turn=-14, nod=5, tilt=-3), [(1.35, .5, "R", W((-.02, 1.22, 2.98), (.75, .45, .05), (0, .1, 1))), (1.35, .5, "lean", 8), (1.35, .5, "yaw", -8), (3.0, .5, "R", PEGANG), (3.0, .5, "lean", 2), (2.95, .3, "nod", 13), (3.3, .3, "nod", 3)]),
+  "bagi": (dict(x=-X, yaw=-18, turn=-14, nod=5, tilt=-3), [(1.35, .5, "R", W((.14, 1.28, 2.98), (.75, .45, .05), (0, .1, 1))), (1.35, .5, "lean", 13), (1.35, .5, "yaw", 2), (3.0, .5, "R", PEGANG), (3.0, .5, "lean", 2), (2.95, .3, "nod", 13), (3.3, .3, "nod", 3)]),
   "tutup": (dict(x=-X, R=PEGANG, yaw=-14, turn=-10, nod=2, tilt=-4), [(.9, .5, "R", MULUT), (.9, .5, "nod", 7), (1.9, .5, "R", "paha"), (1.9, .5, "nod", 2)])}}
 for c in GERAK:                                              # shot buku memakai sikap akhir shot sebelumnya
     for n in ("buku", "nomor"): GERAK[c][n] = GERAK[c]["ibnu"]
@@ -141,6 +141,16 @@ def sikap(nm, t):
     return g
 
 
+PINDAH = .2                                                  # lama kurma berpindah tempat (detik)
+
+
+def letak(di):
+    """Tempat kurma sekarang: di piring atau di tangan (tangannya sudah di posisi waktu itu)."""
+    if isinstance(di, int): return M.LocRotScale(S.KURMA[di], (RZ((-14, 6, 16)[di]) @ RY(90)).to_quaternion(), (S.BESAR,) * 3)
+    s = 1 if di[1] == "R" else -1; (x, y, z), (a, b, c) = LETAK[di[2]]
+    return bpy.data.objects[f"{di[0]}_hand{di[1]}"].matrix_world @ M.LocRotScale(V((s * x, y, z)), (RZ(c) @ RY(s * b) @ RX(a)).to_quaternion(), (S.BESAR,) * 3)
+
+
 def tubuh(t):
     ob = bpy.data.objects
     for nm in ("dika", "rafi"):
@@ -152,12 +162,12 @@ def tubuh(t):
     bpy.context.view_layer.update()
     ob["dika_hat"].matrix_world = ob["dika_skull"].matrix_world @ A.REST
     for n, daftar in ISI.items():
-        o = ob["dika_" + n]; di = [q for a, q in daftar if t >= a - 1e-6][-1]
+        o = ob["dika_" + n]; i = [j for j, (a, _) in enumerate(daftar) if t >= a - 1e-6][-1]; a, di = daftar[i]
         for c in o.children: c.hide_render = di is None
         if di is None: continue
-        if isinstance(di, int): o.matrix_world = M.LocRotScale(S.KURMA[di], (RZ((-14, 6, 16)[di]) @ RY(90)).to_quaternion(), (S.BESAR,) * 3); continue
-        s = 1 if di[1] == "R" else -1; (x, y, z), (a, b, c) = LETAK[di[2]]
-        o.matrix_world = ob[f"{di[0]}_hand{di[1]}"].matrix_world @ M.LocRotScale(V((s * x, y, z)), (RZ(c) @ RY(s * b) @ RX(a)).to_quaternion(), (S.BESAR,) * 3)
+        m = letak(di); dari = daftar[i - 1][1] if i else None; q = (t - a) / PINDAH
+        if dari is not None and q < 1 and a not in SH.values(): m = letak(dari).lerp(m, ease(q))            # berpindah halus, kecuali tepat di awal shot
+        o.matrix_world = m
 
 
 FLIP = [(SH["buku"] + .15, .75), (SH["buku"] + .72, .75), (SH["nomor"] + .25, .8), (SH["ibnu"] - .4, .9)]

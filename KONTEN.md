@@ -28,7 +28,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun | Naskah | 28 Des 2026 | `dikit` |
-| "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng, kecuali diizinkan | Sahih al-Bukhari 2489 | Balkon rumah, sore | Pilih suara | 28 Des 2026 | `satu` |
+| "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng, kecuali diizinkan | Sahih al-Bukhari 2489 | Balkon rumah, sore | Siap render | 28 Des 2026 | `satu` |
 
 ## Ide yang belum diambil
 
