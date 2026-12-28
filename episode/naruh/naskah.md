@@ -58,3 +58,4 @@ Durasi 48,4 detik (`waktu.py`), dari take pilihan pemilik.
 - [x] Pemilik menyetujui storyboard ("lanjut rekam", 28 Des 2026)
 - [x] Pemilik menyetujui perkiraan kredit suara, sekitar 700 untuk 20 rekaman ("lanjut rekam", 28 Des 2026; terpakai 710, lalu 252 untuk rekam ulang baris 2 dan 9)
 - [x] Pemilik memilih take: 2E, 9C, sisanya A (28 Des 2026)
+- [x] Pemilik menyetujui video ("oke so far sudah cocok", 28 Des 2026)
