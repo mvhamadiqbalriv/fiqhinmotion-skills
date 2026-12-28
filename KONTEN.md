@@ -27,10 +27,11 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun, sore | 1:00 | `dikit` |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472 | Jalan kompleks, pagi | 0:48 | `naruh` |
 
-## Sedang dikerjakan (0)
+## Sedang dikerjakan (1)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
+| "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Belum dipilih | Pilih latar dan cerita | 28 Des 2026 | `bau` |
 
 ## Ide yang belum diambil
 
@@ -38,7 +39,6 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 
 | Ide judul | Pembahasan | Petunjuk sumber |
 |---|---|---|
-| "Bau apaan, nih?" | Ke masjid setelah makan bawang | Sahih al-Bukhari 855 |
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
 | "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
 | "Belum lima menit!" | Makanan yang jatuh | Sahih Muslim 2033, Syarh Muslim 13/204 |
