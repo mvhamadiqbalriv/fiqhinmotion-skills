@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 28 Desember 2026
 
-## Selesai dirender (16)
+## Selesai dirender (17)
 
 Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
@@ -26,12 +26,12 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Satu-satu, dong!" | Tidak mengambil dua sekaligus saat makan bareng, kecuali diizinkan | Sahih al-Bukhari 2489 | Balkon rumah, sore | 0:43 | `satu` |
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun, sore | 1:00 | `dikit` |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472 | Jalan kompleks, pagi | 0:48 | `naruh` |
+| "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | 0:53 | `bau` |
 
-## Sedang dikerjakan (2)
+## Sedang dikerjakan (1)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | Render | 28 Des 2026 | `bau` |
 | "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | Cek | 28 Des 2026 | `bisik` |
 
 ## Ide yang belum diambil

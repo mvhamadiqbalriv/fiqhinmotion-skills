@@ -59,3 +59,5 @@ Durasi 53 detik (`waktu.py`, dari waktu kata rekaman). Sudah direkam 28 Des 2026
 - [x] Pemilik menyetujui naskah ("lanjut", 28 Des 2026)
 - [x] Pemilik menyetujui storyboard ("oke udah cocok, lanjut", 28 Des 2026)
 - [x] Pemilik menyetujui perkiraan kredit suara (sekitar 800; terpakai 904)
+- [x] Pemilik memilih take: 2B, sisanya A (28 Des 2026)
+- [x] Pemilik menyetujui video ("oke enough", 28 Des 2026)
