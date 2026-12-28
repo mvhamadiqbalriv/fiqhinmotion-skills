@@ -31,7 +31,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Belum dipilih | Pilih latar dan cerita | 28 Des 2026 | `bau` |
+| "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | Naskah | 28 Des 2026 | `bau` |
 
 ## Ide yang belum diambil
 

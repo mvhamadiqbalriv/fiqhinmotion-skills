@@ -1,0 +1,52 @@
+# Naskah: "Bau apaan, nih?"
+
+Perkiraan durasi 45-50 detik. Belum direkam.
+
+**Latar:** teras rumah Dika, sesudah Magrib menjelang Isya, langit biru gelap, lampu teras menyala. Bukan Ramadan.
+**Pesan:** bawang mentah boleh dimakan, tapi hilangkan dulu baunya sebelum ke masjid.
+
+| Shot | Baris | Suara | Gambar |
+|---|---|---|---|
+| 1 | d1 | Dika: "Bau apaan, nih?" | Dika mengendus kiri kanan. Di meja teras ada cobek sambal dan piring kosong. Rafi, yang baru datang menjemput, sudah menutup hidung. Judul besar. |
+| 2 | r1 | Rafi: "Habis makan apa, Dik?" | Rafi mundur satu langkah. |
+| 3 | d2 | Dika: "Sambal bawang mentah. Yuk Raf, ke masjid!" | Tiap Dika maju selangkah, Rafi mundur selangkah, sampai punggungnya mentok pagar. |
+| 4 | r2 | Rafi: "Stop, Dik. Di situ aja." | Rafi menempel di pagar dengan telapak tangan terangkat. Dika berhenti, bingung. |
+| 5 | n1 | Narator: "Dalam Sahih al-Bukhari nomor delapan ratus lima puluh lima, Rasulullah shallallahu 'alaihi wasallam bersabda:" | Angka 8-5-5 jatuh satu per satu, lalu kartu hadis. Dika dan Rafi menyimak, tetap berjauhan. |
+| 6 | n2 | Narator: "Siapa yang makan bawang putih atau bawang merah, hendaklah ia menjauhi kami, atau beliau bersabda: menjauhi masjid kami, dan hendaklah ia duduk di rumahnya." | Empat frasa bergantian. Di bawahnya: Dika menengok ke cobek, meniup telapak tangannya lalu menciumnya sendiri, tersentak, lalu masuk ke rumah. |
+| 7 | n3 | Narator: "Bawangnya halal. Tapi kalau baunya masih ada, hilangkan dulu sebelum ke masjid." | Dari teras, lewat jendela yang terang, terlihat Dika sikat gigi dengan semangat. Rafi menunggu di kursi teras. |
+| 8 | d3 | Dika: "Raf, sekarang gimana?" | Dika keluar dan berdiri di depan Rafi. Rafi condong ke depan pelan-pelan untuk memastikan. |
+| 9 | r3 | Rafi: "Nah, udah nggak bau, Dik." | Rafi mendekat dan menepuk pundak Dika. Keduanya berjalan ke pagar. |
+| 10 | d4 | Dika: "Pulangnya makan sambal lagi, yuk!" | Rafi langsung mundur selangkah lagi, persis seperti di awal. |
+| 11 | n4 | Narator: "Wallahu a'lam bishawab." | Keduanya berjalan keluar pagar berdampingan. Judul besar. |
+
+## Kartu hadis (penggalan)
+
+| Frasa | Arab | Terjemahan kerja |
+|---|---|---|
+| 1 | «مَنْ أَكَلَ ثُومًا أَوْ بَصَلًا، | Siapa yang makan *bawang putih* atau *bawang merah,* |
+| 2 | فَلْيَعْتَزِلْنَا. | hendaklah ia *menjauhi kami,* |
+| 3 | أَوْ قَالَ: فَلْيَعْتَزِلْ مَسْجِدَنَا، | atau beliau bersabda: menjauhi *masjid kami,* |
+| 4 | وَلْيَقْعُدْ فِي بَيْتِهِ.» | dan hendaklah ia duduk di *rumahnya.* |
+
+## Catatan adegan
+- Frasa 1 dan 3 berisi lima dan empat kata Arab. Cek lebarnya di storyboard; kalau terpotong, pecah frasanya, jangan kecilkan hurufnya.
+- Rafi menjaga jarak tanpa mengejek. Lucunya dari langkah yang selalu berpasangan: satu maju, satu mundur.
+- Masjid tidak terlihat dari teras. Dika tidak keluar pagar sebelum baunya hilang.
+- Belum ada azan Isya, jadi mereka tidak terlambat karena Dika sikat gigi.
+- Teras harus jelas terbaca: pintu rumah, jendela, kursi, meja, lampu, pagar. Jangan mirip balkon di episode `satu`.
+- Bau digambarkan lewat gerak badan, bukan asap hijau.
+- Tidak ada buku di depan Dika dan Rafi. Nabi dan para sahabat tidak digambarkan.
+- Di `lines.json` frasa n2 harus empat, sama dengan tabel kartu hadis.
+
+## Gerbang 1
+- [x] Setiap klaim punya baris di `kartu-sumber.md`
+- [x] Setiap sumber dibuka: edisi, jilid, halaman, dan nomor hadis tertera di halamannya
+- [x] Teks Arab dibandingkan dengan halaman Sulthaniyah 1/170 di Shamela
+- [x] Rujukan Syafi'i memuat klaimnya; kesimpulan ditandai di K3 dan K7
+- [x] Gerakan karakter dicatat (K5, K6)
+- [x] Terjemahan ditandai `terjemahan kerja`
+- [x] Pertanyaan untuk reviewer ditulis di kartu sumber
+- [ ] Pemilik memutuskan apakah reviewer melihat naskah dulu
+- [ ] Pemilik menyetujui naskah
+- [ ] Pemilik menyetujui storyboard
+- [ ] Pemilik menyetujui perkiraan kredit suara
