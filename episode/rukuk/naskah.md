@@ -41,6 +41,7 @@ Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa b
 - Batas suci ada di tepi serambi. Di halaman mereka memakai sandal; di serambi harus tanpa alas kaki.
 - Revisi 2 (28 Des 2026) atas permintaan pemilik: arah jalan harus jelas masuk ke masjid. Kalau masjid di belakang gambar, badan mereka membelakangi kamera atau menyamping ke arah pintu. Kalau mereka menghadap kamera, latarnya gerbang dan jalan (`DEPAN` di `adegan.py`, `gerbang()` di `serambi.py`).
 - Revisi 3 dan 4 (28 Des 2026) atas permintaan pemilik: di balik lengkung masjid terlihat jamaah dari kejauhan, bukan pemandangan. Dari arah pintu masuk mereka membelakangi kamera (kiblat di depan), dengan orang, baju, karpet, dan jendela yang sama seperti shot 1b. Mereka rukuk di shot 1-4 dan duduk tahiyat di shot 7 dan 10.
+- Revisi 5 (28 Des 2026) atas permintaan pemilik: tangan di frasa "Yang kalian dapati, salatlah" dulu saling menembus dan tidak jelas maksudnya. Sekarang sedekap, tangan kanan di atas pergelangan kiri.
 - Beda dari tabel shot: di shot 8 Rafi berdiri di samping Dika, bukan di depan pintu.
 - Latar `serambi.py` dibuat baru karena latar "Sandal gue mana?" tidak ada di repo. Sepatu Dika diganti sandal.
 

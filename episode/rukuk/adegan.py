@@ -18,7 +18,8 @@ P.update(tenang=((.45, .55, -.70), (.25, .80, .50), (.25, .55, .80), (-.2, .8, -
          tahan=((.34, .52, -.70), (.12, .72, .62), (.05, .25, .95), (0, 1, -.15)),              # telapak ke depan: pelan dulu
          tunjuk=((.80, .10, -.45), (.92, .12, .38), (.96, .10, .28), (-.1, .9, .3)),            # menunjuk ke samping
          telinga=((.62, .30, -.40), (.02, .10, 1), (-.35, .0, .9), (-.7, .6, .1)),              # tangan di dekat telinga
-         sedekap=((.36, .36, -.85), (-.72, .52, .10), (-.95, .22, .05), (-.05, -1, .1)),
+         sedekap_kanan=((.50, .32, -.80), (-.70, .70, .06), (-.95, -.05, -.30), (0, -1, 0)),    # sikap berdiri salat: telapak kanan di atas pergelangan kiri
+         sedekap_kiri=((.55, .12, -.83), (-.80, .60, .10), (-.93, -.10, -.36), (0, -1, 0)),     # lebih dekat ke badan, supaya kedua tangan tidak saling menembus
          imbang=((.85, .10, -.30), (.95, .15, .10), (.95, .2, .05), (0, .1, 1)))                # menjaga keseimbangan
 rest = "rest"; HD = SH["hadis"]; f2 = [a - HD for _, a, _ in T.phrases("n2")]; rs = T.T["r1"] - SH["rafi1"]
 AWAL = dict(x=0, y=0, z=0, R=rest, L=rest, lean=0, nod=0, yaw=0, turn=0, tilt=0, ayun=0, irama=1.1)
@@ -36,7 +37,7 @@ GERAK = {
              (f2[1], .3, "L", "langkah"), (f2[1], .3, "R", rest), (f2[1], .3, "yaw", -30), (f2[1], .3, "tilt", 0), (f2[1], .3, "ayun", 16),
              (f2[2], .4, "L", rest), (f2[2], .4, "R", "chest"), (f2[2], .4, "yaw", 8), (f2[2], .4, "ayun", 0), (f2[2], .4, "nod", 6),
              (f2[3] - .1, .3, "R", "depan"), (f2[3] - .1, .3, "L", "belakang"), (f2[3] - .1, .3, "lean", 14), (f2[3] - .1, .3, "yaw", -26), (f2[3] - .1, .3, "nod", -4),
-             (f2[4] - .1, .4, "R", "sedekap"), (f2[4] - .1, .4, "L", "sedekap"), (f2[4] - .1, .4, "lean", 0), (f2[4] - .1, .4, "yaw", 6), (f2[4] - .1, .4, "nod", 13),
+             (f2[4] - .1, .4, "R", "sedekap_kanan"), (f2[4] - .1, .4, "L", "sedekap_kiri"), (f2[4] - .1, .4, "lean", 0), (f2[4] - .1, .4, "yaw", 6), (f2[4] - .1, .4, "nod", 13),
              (f2[5], .4, "R", "open"), (f2[5], .4, "L", rest), (f2[5], .4, "yaw", 26), (f2[5], .4, "nod", 5), (f2[5], .4, "tilt", 7)]),
   "rapi": (dict(x=1.9, y=.6, R=rest, L=rest, yaw=-168, turn=10, nod=2, ayun=17, irama=.9), [(0, 3.6, "y", -.9)]),
   "pelan": (dict(x=1.0, y=1.0, R="imbang", L="imbang", lean=-4, nod=12, yaw=-34, turn=20, tilt=4, ayun=30, irama=.42), []),
@@ -54,7 +55,7 @@ GERAK = {
              (f2[1], .3, "R", rest), (f2[1], .3, "L", "langkah"), (f2[1], .3, "yaw", -36), (f2[1], .3, "turn", 0), (f2[1], .3, "ayun", 14),
              (f2[2], .4, "L", rest), (f2[2], .4, "R", "chest"), (f2[2], .4, "yaw", -8), (f2[2], .4, "ayun", 0), (f2[2], .4, "nod", 6),
              (f2[3] + .1, .3, "R", rest), (f2[3] + .1, .3, "L", "tahan"), (f2[3] + .1, .3, "yaw", -28), (f2[3] + .1, .3, "nod", 2),
-             (f2[4] - .1, .4, "R", "sedekap"), (f2[4] - .1, .4, "L", "sedekap"), (f2[4] - .1, .4, "yaw", -6), (f2[4] - .1, .4, "nod", 13),
+             (f2[4] - .1, .4, "R", "sedekap_kanan"), (f2[4] - .1, .4, "L", "sedekap_kiri"), (f2[4] - .1, .4, "yaw", -6), (f2[4] - .1, .4, "nod", 13),
              (f2[5], .4, "R", rest), (f2[5], .4, "L", "open"), (f2[5], .4, "yaw", -26), (f2[5], .4, "nod", 4)]),
   "rapi": (dict(x=-1.7, y=.5, yaw=-166, turn=-26, nod=2, tilt=-3, ayun=17, irama=.9), [(0, 3.6, "y", -1.0)]),
   "pelan": (dict(x=-X, y=-1.6, R=rest, L=rest, yaw=-20, turn=-16, tilt=-7), []),

@@ -36,5 +36,6 @@ Terjemahan kerja: "Jika kalian mendengar iqamah, berjalanlah menuju salat, henda
 2. Tepatkah "berwibawa" untuk الوقار?
 3. Lelucon penutup, Dika berjalan kelewat lambat lalu ditegur Rafi: masih pantas, atau diganti?
 4. Posisi rukuk jamaah di shot 1b (punggung rata, tangan di lutut, saf rapat): sudah benar untuk ditampilkan? Belum dicek ke kitab. Sama untuk duduk tahiyat jamaah di latar shot 7 dan 10 (dari belakang, letak kakinya disederhanakan).
+5. Sikap sedekap Dika dan Rafi saat "Yang kalian dapati, salatlah" (telapak kanan di atas pergelangan kiri, di atas pusar): sudah benar? Belum dicek ke kitab. Itu isyarat untuk kata "salatlah"; mereka masih di halaman dan memakai sandal.
 
 Keputusan reviewer: ______
