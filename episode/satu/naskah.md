@@ -1,0 +1,49 @@
+# Naskah: "Satu-satu, dong!"
+
+Perkiraan 42 detik, dihitung dari kecepatan bicara episode rukuk. Belum direkam.
+
+**Latar:** balkon rumah, sore biasa, langit mulai jingga. Bukan Ramadan: tidak ada azan, takjil, atau hiasan Ramadan.
+**Pesan:** makanan milik bersama jangan diambil dobel, kecuali temannya mengizinkan.
+
+| Shot | Baris | Suara | Gambar |
+|---|---|---|---|
+| 1 | d1 | Dika: "Wih, oleh-oleh umrah!" | Kotak oleh-oleh terbuka di samping piring berisi tiga kurma. Tangan kanan Dika langsung menyambar dua. Judul besar. |
+| 2 | r1 | Rafi: "Satu-satu, dong!" | Dika berhenti, dua kurma sudah dekat mulutnya. |
+| 3 | d2 | Dika: "Kan kecil-kecil." | Dika memamerkan dua kurma di telapak tangannya. |
+| 4 | r2 | Rafi: "Tapi ini buat berdua." | Rafi melirik piring yang tinggal satu. Dika ikut melihat, lalu mengembalikan satu. |
+| 5 | n1 | Narator: "Dalam Sahih al-Bukhari nomor dua ribu empat ratus delapan puluh sembilan, Ibnu Umar radhiyallahu 'anhuma berkata:" | Angka 2-4-8-9 jatuh satu per satu, lalu kartu hadis. |
+| 6 | n2 | Narator: "Nabi shallallahu 'alaihi wasallam melarang seseorang menggabungkan dua kurma sekaligus, sampai ia meminta izin teman-temannya." | Empat frasa bergantian. Di bawahnya: keduanya menyimak, tangan Dika yang sudah memegang satu kurma melayang ke kurma kedua, Dika menarik tangannya lagi, Dika menoleh ke Rafi. |
+| 7 | n3 | Narator: "Kalau makanannya milik bersama, jangan ambil dobel tanpa izin." | Dika dan Rafi masing-masing makan satu. Di piring tersisa satu. |
+| 8 | d3 | Dika: "Yang terakhir, boleh buat gue?" | Tangan Dika berhenti sebelum menyentuh piring. |
+| 9 | r3 | Rafi: "Boleh." | Rafi mengangguk dan menggeser piringnya. |
+| 10 | d4 | Dika: "Kita bagi dua aja, deh." | Dika membelah kurmanya dan memberikan separuh ke Rafi. |
+| 11 | n4 | Narator: "Wallahu a'lam bishawab." | Keduanya makan sambil melihat langit sore. Judul besar. |
+
+## Kartu hadis
+
+| Frasa | Arab | Terjemahan kerja |
+|---|---|---|
+| 1 | «نَهَى النَّبِيُّ ﷺ | Nabi shallallahu 'alaihi wasallam *melarang* |
+| 2 | أَنْ يَقْرُنَ الرَّجُلُ | seseorang *menggabungkan* |
+| 3 | بَيْنَ التَّمْرَتَيْنِ جَمِيعًا | *dua kurma* sekaligus, |
+| 4 | حَتَّى يَسْتَأْذِنَ أَصْحَابَهُ.» | sampai ia *meminta izin* teman-temannya. |
+
+## Catatan adegan
+- Jumlah kurma harus cocok di setiap gambar: 3, lalu 1 (Dika memegang 2), 2 (satu dikembalikan), 1 (masing-masing sudah makan satu), 0.
+- Dika mengembalikan kurma sebelum menyentuh mulutnya.
+- Makan dan mengambil dengan tangan kanan, dari sisi piring yang dekat. Mereka duduk, tidak bersandar.
+- Tidak ada buku di depan Dika dan Rafi. Ibnu Umar tidak digambarkan.
+- Balkon harus jelas terbaca: pagar, pintu ke dalam rumah, atap rumah tetangga di kejauhan.
+- Di `lines.json` frasa n2 harus empat, sama dengan tabel kartu hadis.
+
+## Gerbang 1
+- [x] Setiap klaim punya baris di `kartu-sumber.md`, termasuk alasan di balik lelucon
+- [x] Setiap sumber dibuka: edisi, jilid, halaman, dan nomor hadis tertera di halamannya
+- [x] Teks Arab dibandingkan dengan halaman Sulthaniyah 3/139 di Shamela
+- [x] Rujukan Syafi'i memuat klaimnya, termasuk syarat dan pengecualian
+- [ ] Gerakan karakter: tangan kanan dan makan dari yang dekat sudah dicek (Sahih al-Bukhari 5376); cara duduk belum
+- [x] Terjemahan ditandai `terjemahan kerja`
+- [x] Pertanyaan untuk reviewer ditulis di kartu sumber
+- [ ] Pemilik memutuskan apakah reviewer melihat naskah dulu
+- [ ] Pemilik menyetujui naskah
+- [ ] Pemilik menyetujui perkiraan kredit suara, sekitar 680 untuk 22 rekaman (11 baris, dua take)
