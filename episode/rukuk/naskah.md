@@ -1,6 +1,6 @@
 # Naskah: "Buruan, udah rukuk!"
 
-Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi pasti baru diketahui setelah rekaman.
+Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa bergeser sedikit kalau pemilik memilih take B.
 
 **Latar:** serambi masjid, menjelang malam, salat Magrib. Jamaah terlihat sebentar saat rukuk (orang biasa, dari samping belakang); imam tidak ditampilkan.
 **Pesan:** datang ke salat dengan tenang; yang tertinggal bisa disempurnakan.
@@ -9,14 +9,14 @@ Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi 
 |---|---|---|---|---|
 | 1 | 0-1 | d1 | Dika: "Buruan, ..." | Dika lari di halaman, satu sandal terlempar. Judul besar. |
 | 1b | 1-3 | d1 | Dika: "... udah rukuk!" (suara dari luar) | Di dalam masjid, satu saf jamaah sedang rukuk. |
-| 2 | 3-4 | r1 | Rafi: "Jalan aja, Dik." | Rafi berjalan santai dari belakang, suaranya pelan. |
-| 3 | 4-6 | d2 | Dika: "Nanti ketinggalan!" | Dika lari di tempat, menunjuk ke dalam masjid. |
-| 4 | 6-9 | r2 | Rafi: "Yang ketinggalan, nanti disempurnain." | Rafi mengangkat telapak tangan. Dika berhenti. |
+| 2 | 3-5 | r1 | Rafi: "Jalan aja, Dik." | Rafi berjalan santai dari belakang, suaranya pelan. |
+| 3 | 5-7 | d2 | Dika: "Nanti ketinggalan!" | Dika lari di tempat, menunjuk ke dalam masjid. |
+| 4 | 7-10 | r2 | Rafi: "Yang ketinggalan, nanti disempurnain." | Rafi mengangkat telapak tangan. Dika berhenti. |
 | 5 | 10-17 | n1 | Narator: "Dalam Sahih al-Bukhari nomor enam ratus tiga puluh enam, Rasulullah shallallahu 'alaihi wasallam bersabda:" | Buku terbuka, angka 6-3-6 jatuh satu per satu, lalu kartu hadis. |
-| 6 | 18-30 | n2 | Narator: "Jika kalian mendengar iqamah, berjalanlah menuju salat, hendaklah tenang dan berwibawa, dan jangan terburu-buru. Yang kalian dapati, salatlah, dan yang terlewat, sempurnakanlah." | Enam frasa bergantian. Di bawahnya: Dika menoleh saat iqamah, keduanya berjalan, Dika merapikan kufi, Dika mau lari lalu menahan diri, keduanya melangkah tenang. |
-| 7 | 30-34 | n3 | Narator: "Datang dengan tenang, sempurnakan yang tertinggal." | Dika merapikan sandalnya, lalu berjalan di samping Rafi. |
+| 6 | 18-31 | n2 | Narator: "Jika kalian mendengar iqamah, berjalanlah menuju salat, hendaklah tenang dan berwibawa, dan jangan terburu-buru. Yang kalian dapati, salatlah, dan yang terlewat, sempurnakanlah." | Enam frasa bergantian. Di bawahnya: Dika menoleh saat iqamah, keduanya berjalan, Dika merapikan kufi, Dika mau lari lalu menahan diri, keduanya melangkah tenang. |
+| 7 | 31-35 | n3 | Narator: "Datang dengan tenang, sempurnakan yang tertinggal." | Dika merapikan sandalnya, lalu berjalan di samping Rafi. |
 | 8 | 35-37 | d3 | Dika: "Begini?" | Dika melangkah sangat pelan dan serius. Rafi sudah di depan pintu. |
-| 9 | 37-39 | r3 | Rafi: "Nggak selambat itu juga." | Rafi menoleh dan menunggu. Dika kembali ke langkah biasa. |
+| 9 | 37-40 | r3 | Rafi: "Nggak selambat itu juga." | Rafi menoleh dan menunggu. Dika kembali ke langkah biasa. |
 | 10 | 40-42 | n4 | Narator: "Wallahu a'lam bishawab." | Keduanya berjalan masuk berdampingan. Judul besar. |
 
 ## Kartu hadis
@@ -37,7 +37,7 @@ Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi 
 
 ## Storyboard
 - Revisi 1 (28 Des 2026) atas permintaan pemilik: batas suci diperjelas, ada adegan jamaah rukuk, dan buku di depan Dika dan Rafi dihapus. 18 gambar diam sudah dirender dan diperiksa. Pemilik belum menyetujuinya.
-- `suara/waktu.json` berisi waktu perkiraan, bukan dari rekaman. Ganti setelah suara direkam.
+- `suara/waktu.json` berisi waktu tiap kata dari rekaman take A. Jeda diperiksa lagi dari sinyal suaranya.
 - Batas suci ada di tepi serambi. Di halaman mereka memakai sandal; di serambi harus tanpa alas kaki.
 - Revisi 2 (28 Des 2026) atas permintaan pemilik: arah jalan harus jelas masuk ke masjid. Kalau masjid di belakang gambar, badan mereka membelakangi kamera atau menyamping ke arah pintu. Kalau mereka menghadap kamera, latarnya gerbang dan jalan (`DEPAN` di `adegan.py`, `gerbang()` di `serambi.py`).
 - Revisi 3 dan 4 (28 Des 2026) atas permintaan pemilik: di balik lengkung masjid terlihat jamaah dari kejauhan, bukan pemandangan. Dari arah pintu masuk mereka membelakangi kamera (kiblat di depan), dengan orang, baju, karpet, dan jendela yang sama seperti shot 1b. Mereka rukuk di shot 1-4 dan duduk tahiyat di shot 7 dan 10.
@@ -52,6 +52,13 @@ Perkiraan durasi 42 detik, dihitung dari kecepatan suara episode contoh. Durasi 
 - [x] Gerakan karakter ikut dicek
 - [x] Terjemahan ditandai `terjemahan kerja`
 - [x] Pertanyaan untuk reviewer ditulis di kartu sumber
-- [ ] Pemilik setuju reviewer melihat naskah dulu, atau lanjut rekam
-- [ ] Pemilik menyetujui naskah
-- [ ] Pemilik menyetujui perkiraan kredit suara: sekitar 660 kredit untuk dua take per baris, dihitung dari biaya episode contoh
+- [x] Pemilik memilih lanjut rekam tanpa menunggu reviewer ("oke approve lanjutkan", 28 Des 2026). Review fikih tetap wajib sebelum tayang
+- [x] Pemilik menyetujui naskah dan storyboard (28 Des 2026)
+- [x] Pemilik menyetujui perkiraan kredit suara, sekitar 660. Terpakai 604 kredit untuk 20 rekaman
+
+## Gerbang 2
+- [ ] Pemilik memilih take tiap baris (rekaman A dipakai sementara)
+- [x] Jumlah dan urutan kata di `suara/waktu.json` sama dengan `lines.json`
+- [x] `python buat.py rukuk waktu` dibaca: 43,3 detik, urutan shot benar
+- [x] Gambar diam tiap shot dan tiap balon diperiksa di waktu yang baru (37 gambar). Transisi 3D belum diperiksa per gambar
+- [ ] Pemilik melihat pratinjau dan menyetujui render penuh

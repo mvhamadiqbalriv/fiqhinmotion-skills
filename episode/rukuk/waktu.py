@@ -1,5 +1,5 @@
 """Garis waktu dari suara: kapan tiap baris, tiap kata, dan tiap shot mulai. Semua jeda diatur di sini.
-suara/waktu.json masih PERKIRAAN dari kecepatan bicara episode contoh; ganti setelah rekaman jadi, sisanya ikut bergeser."""
+suara/waktu.json diambil dari rekaman; kalau take diganti, sisanya ikut bergeser."""
 import json, os, re
 H = os.path.dirname(os.path.abspath(__file__)); DIR = H + "/suara"
 L = json.load(open(H + "/lines.json", encoding="utf-8")); W = json.load(open(DIR + "/waktu.json", encoding="utf-8"))
