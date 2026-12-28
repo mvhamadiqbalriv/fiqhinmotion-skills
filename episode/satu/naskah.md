@@ -67,3 +67,10 @@ Durasi 43,2 detik, dihitung dari rekaman 28 Des 2026 dengan take pilihan pemilik
 - [x] `python buat.py satu waktu` dibaca: 43,2 detik, urutan shot benar
 - [x] Gerak semua shot diperiksa dari render kasar, teks dari pratinjau dan 6 gambar diam di waktu yang baru
 - [x] Pemilik menyetujui render penuh di Mac miliknya (28 Des 2026)
+
+## Hasil render (28 Des 2026)
+- Blender 5.2.2 di Mac pemilik, 1295 gambar, 1080x1920, 30 fps, 43,15 detik, -15,7 LUFS, tanpa galat saat dibaca ulang.
+- Render kedua hanya detik 37,6-39,85: tangan kiri Rafi menembus lutut di 38,0-39,5, sekarang bertumpu di paha.
+- Dibiarkan: separuh kurma melayang sekitar 3 frame saat berpindah tangan (38,8), kurma menembus bibir piring sekitar 3 frame (27,0), kurma hilang di mulut tanpa gerakan menggigit.
+- [ ] Pemilik menonton dengan suara dan menyetujui video
+- [ ] Review ahli fikih sebelum tayang
