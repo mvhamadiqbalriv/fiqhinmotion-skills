@@ -1,0 +1,34 @@
+{
+  "zona": "+07:00",
+  "target": [],
+  "video": {
+    "rukuk": {
+      "berkas": "rukuk.mp4",
+      "tayang": "2027-01-02T20:00:00+07:00",
+      "review_fikih": false,
+      "judul": "Buruan, udah rukuk!",
+      "caption": "Imam udah rukuk, refleks langsung lari? 🏃\n\nDatang ke salat dengan tenang. Yang kalian dapati, salatlah, dan yang terlewat, sempurnakanlah.\n\n📖 Sahih al-Bukhari no. 636 (penggalan, terjemahan kerja)\n\nSiapa temanmu yang suka lari pas imam rukuk?\n\n#fiqhinmotion #fikihseharihari #salatberjamaah #hadis"
+    },
+    "satu": {
+      "berkas": "satu.mp4",
+      "tayang": "2027-01-04T20:00:00+07:00",
+      "review_fikih": false,
+      "judul": "Satu-satu, dong!",
+      "caption": "\"Kan kecil-kecil.\" Terus langsung ambil dua? 👀\n\nKalau makanannya milik bersama, jangan ambil dobel tanpa izin.\n\n📖 Sahih al-Bukhari no. 2489 (terjemahan kerja)\n\nTag teman yang suka ambil dobel.\n\n#fiqhinmotion #fikihseharihari #adabmakan #hadis"
+    },
+    "naruh": {
+      "berkas": "naruh.mp4",
+      "tayang": "2027-01-06T20:00:00+07:00",
+      "review_fikih": false,
+      "judul": "Siapa yang naruh?",
+      "caption": "Ada dahan berduri di tengah jalan. Cari pelakunya, atau pinggirin dulu? 🌿\n\nKalau ada yang mengganggu di jalan, singkirkan, walau bukan kita yang menaruh.\n\n📖 Sahih al-Bukhari no. 2472 (terjemahan kerja)\n\n#fiqhinmotion #fikihseharihari #adab #hadis"
+    },
+    "bau": {
+      "berkas": "bau.mp4",
+      "tayang": "2027-01-08T20:00:00+07:00",
+      "review_fikih": false,
+      "judul": "Bau apaan, nih?",
+      "caption": "Habis makan sambal bawang mentah, langsung ke masjid? 🧅\n\nBawangnya halal. Tapi kalau baunya masih ada, hilangkan dulu sebelum ke masjid.\n\n📖 Sahih al-Bukhari no. 855 (penggalan, terjemahan kerja)\n\n#fiqhinmotion #fikihseharihari #adabmasjid #hadis"
+    }
+  }
+}
