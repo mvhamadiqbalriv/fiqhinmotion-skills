@@ -65,7 +65,7 @@ GERAK = {
   "makan": (dict(x=-X, R=W(k2 + SINI, (.35, .35, -.85)), lean=11, yaw=-22, turn=-6, nod=13), [(.25, .5, "R", PEGANG), (.25, .5, "lean", 2), (.25, .5, "nod", 3), (1.25, .5, "R", MULUT), (1.25, .5, "nod", 8), (2.25, .5, "R", "paha"), (2.25, .5, "nod", 2)]),
   "izin": (dict(x=-X, yaw=-16, turn=-6, nod=3), [(.7, .5, "turn", -18), (.7, .5, "tilt", -5)]),
   "rafi2": (dict(x=-X, R="silakan", yaw=-16, turn=-14, tilt=-6, nod=2), [(T.T["r3"] - SH["rafi2"], .25, "nod", 13), (T.T["r3"] - SH["rafi2"] + .3, .3, "nod", 2)]),
-  "bagi": (dict(x=-X, yaw=-18, turn=-14, nod=5, tilt=-3), [(1.35, .5, "R", W((.14, 1.28, 2.98), (.75, .45, .05), (0, .1, 1))), (1.35, .5, "lean", 13), (1.35, .5, "yaw", 2), (3.0, .5, "R", PEGANG), (3.0, .5, "lean", 2), (2.95, .3, "nod", 13), (3.3, .3, "nod", 3)]),
+  "bagi": (dict(x=-X, yaw=-18, turn=-14, nod=5, tilt=-3), [(1.35, .5, "L", W((-2.12, 1.14, 2.14), (.43, .78, -.46), (-.1, -.47, -.88))), (3.0, .5, "L", "paha"), (1.35, .5, "R", W((.14, 1.28, 2.98), (.75, .45, .05), (0, .1, 1))), (1.35, .5, "lean", 13), (1.35, .5, "yaw", 2), (3.0, .5, "R", PEGANG), (3.0, .5, "lean", 2), (2.95, .3, "nod", 13), (3.3, .3, "nod", 3)]),
   "tutup": (dict(x=-X, R=PEGANG, yaw=-14, turn=-10, nod=2, tilt=-4), [(.9, .5, "R", MULUT), (.9, .5, "nod", 7), (1.9, .5, "R", "paha"), (1.9, .5, "nod", 2)])}}
 for c in GERAK:                                              # shot buku memakai sikap akhir shot sebelumnya
     for n in ("buku", "nomor"): GERAK[c][n] = GERAK[c]["ibnu"]
