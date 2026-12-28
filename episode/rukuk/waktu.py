@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); DIR = H + "/suara"
 L = json.load(open(H + "/lines.json", encoding="utf-8")); W = json.load(open(DIR + "/waktu.json", encoding="utf-8"))
 end = lambda k: W[k]["words"][-1][2]
 T = {"d1": .75}
-RK = T["d1"] + W["d1"]["words"][1][1] - .06                 # "udah rukuk!" terdengar di atas gambar jamaah
+RK = T["d1"] + W["d1"]["words"][2][1] - .06                 # "udah rukuk!" terdengar di atas gambar jamaah
 S2 = T["d1"] + end("d1") + .95
 T["r1"] = S2 + .15
 S3 = T["r1"] + end("r1") + .3

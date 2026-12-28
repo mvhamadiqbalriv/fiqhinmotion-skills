@@ -7,7 +7,7 @@ Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa b
 
 | Shot | Detik | Baris | Suara | Gambar |
 |---|---|---|---|---|
-| 1 | 0-1 | d1 | Dika: "Buruan, ..." | Dika lari di halaman, satu sandal terlempar. Judul besar. |
+| 1 | 0-1 | d1 | Dika: "Buruan Raf, ..." | Dika lari di halaman, satu sandal terlempar. Judul besar. |
 | 1b | 1-3 | d1 | Dika: "... udah rukuk!" (suara dari luar) | Di dalam masjid, satu saf jamaah sedang rukuk. |
 | 2 | 3-5 | r1 | Rafi: "Jalan aja, Dik." | Rafi berjalan santai dari belakang, suaranya pelan. |
 | 3 | 5-7 | d2 | Dika: "Nanti ketinggalan!" | Dika lari di tempat, menunjuk ke dalam masjid. |
@@ -42,6 +42,7 @@ Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa b
 - Revisi 2 (28 Des 2026) atas permintaan pemilik: arah jalan harus jelas masuk ke masjid. Kalau masjid di belakang gambar, badan mereka membelakangi kamera atau menyamping ke arah pintu. Kalau mereka menghadap kamera, latarnya gerbang dan jalan (`DEPAN` di `adegan.py`, `gerbang()` di `serambi.py`).
 - Revisi 3 dan 4 (28 Des 2026) atas permintaan pemilik: di balik lengkung masjid terlihat jamaah dari kejauhan, bukan pemandangan. Dari arah pintu masuk mereka membelakangi kamera (kiblat di depan), dengan orang, baju, karpet, dan jendela yang sama seperti shot 1b. Mereka rukuk di shot 1-4 dan duduk tahiyat di shot 7 dan 10.
 - Revisi 5 (28 Des 2026) atas permintaan pemilik: tangan di frasa "Yang kalian dapati, salatlah" dulu saling menembus dan tidak jelas maksudnya. Sekarang sedekap, tangan kanan di atas pergelangan kiri.
+- 28 Des 2026, atas permintaan pemilik: baris d1 menjadi "Buruan Raf, udah rukuk!" dan direkam ulang (45 kredit). Judul episode tetap "Buruan, udah rukuk!".
 - Beda dari tabel shot: di shot 8 Rafi berdiri di samping Dika, bukan di depan pintu.
 - Latar `serambi.py` dibuat baru karena latar "Sandal gue mana?" tidak ada di repo. Sepatu Dika diganti sandal.
 
@@ -55,7 +56,7 @@ Durasi 43 detik, dihitung dari rekaman 28 Des 2026 (semua take A). Durasi bisa b
 - [x] Pertanyaan untuk reviewer ditulis di kartu sumber
 - [x] Pemilik memilih lanjut rekam tanpa menunggu reviewer ("oke approve lanjutkan", 28 Des 2026). Review fikih tetap wajib sebelum tayang
 - [x] Pemilik menyetujui naskah dan storyboard (28 Des 2026)
-- [x] Pemilik menyetujui perkiraan kredit suara, sekitar 660. Terpakai 604 kredit untuk 20 rekaman
+- [x] Pemilik menyetujui perkiraan kredit suara, sekitar 660. Terpakai 604 kredit untuk 20 rekaman, lalu 45 kredit untuk rekam ulang d1
 
 ## Gerbang 2
 - [ ] Pemilik memilih take tiap baris (rekaman A dipakai sementara)

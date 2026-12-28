@@ -16,8 +16,8 @@ The master document still lists Kallabadi for Rafi. The user replaced it with Ch
 - A sneeze, cough or gasp as spoken text sounds like a word. Generate it as a sound effect, or ask for a real sneeze in the note, and let the user pick.
 - Compare takes at 5-10 kHz: a voice about 6 dB or more below the others there sounds muffled.
 - Keep the delivery note short: it is billed like spoken text. `eleven_v4` cost half a credit per character per take in December 2026 (rukuk: 604 credits for 20 takes).
-- Word times: `creative_transcribe_audio` on each take was free. For a take made in the same flow it returns **your own prompt** with times, not what was
-  really said, so it proves nothing about wrong or missing words. Drop the words of the delivery note. The word starts were right; do not move
+- Word times: `creative_get_flow_run_status` already has them, under `media[].words` of every finished take; no transcription is needed. They are the words
+  of **your own prompt**, not what was really said, so they prove nothing about wrong or missing words. Drop the words of the delivery note. The word starts were right; do not move
   them to the first sound after a pause, because that is often a breath up to 0.3 s before the word.
 - You cannot hear. Give the user a page or a list of files to choose from, and never call a take "good" from numbers alone.
 

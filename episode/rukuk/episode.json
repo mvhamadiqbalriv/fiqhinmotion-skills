@@ -90,7 +90,7 @@
   {
    "nama": "d1",
    "teks": [
-    "*Buruan,*"
+    "*Buruan* Raf,"
    ],
    "pusat": [
     330,
@@ -124,7 +124,7 @@
    "bentuk": 5,
    "mulai": [
     "d1",
-    1
+    2
    ],
    "selesai": "rafi1"
   },
