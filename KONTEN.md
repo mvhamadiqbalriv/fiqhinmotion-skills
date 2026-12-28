@@ -27,7 +27,7 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun, sore | 1:00 | `dikit` |
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472 | Jalan kompleks, pagi | 0:48 | `naruh` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
