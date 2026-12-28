@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 28 Desember 2026
 
-## Selesai dirender (12)
+## Selesai dirender (13)
 
 Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 
@@ -22,12 +22,12 @@ Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
 | "Ssst, diem!" | Berbicara saat khutbah Jumat | Sahih al-Bukhari 934 | Dalam masjid | 0:47 | `diem` |
 | "Boleh bawa temen?" | Tamu yang datang tanpa diundang | Sahih al-Bukhari 5434 | Sate lesehan, malam | 0:57 | `bawa` |
 | "Sekali lagi!" | Menahan marah | Sahih al-Bukhari 6116 | Rental gim lesehan, sore | 0:57 | `lagi` |
+| "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | 0:43 | `rukuk` |
 
-## Sedang dikerjakan (2)
+## Sedang dikerjakan (1)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Buruan, udah rukuk!" | Lari mengejar rukuk | Sahih al-Bukhari 636 | Serambi masjid | Cek | 27 Des 2026 | `rukuk` |
 | "Malu, cuma dikit" | Tidak batal berbagi hanya karena sedikit | Sahih al-Bukhari 2566 | Lorong rusun | Naskah | 28 Des 2026 | `dikit` |
 
 ## Ide yang belum diambil
