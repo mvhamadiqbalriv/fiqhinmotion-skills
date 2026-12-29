@@ -1,0 +1,527 @@
+{
+  "d1": {
+    "words": [
+      [
+        "Raf,",
+        0.16,
+        0.72
+      ],
+      [
+        "itu",
+        0.8,
+        0.96
+      ],
+      [
+        "tempat",
+        1.08,
+        1.28
+      ],
+      [
+        "gue!",
+        1.36,
+        2.32
+      ]
+    ],
+    "take": 2,
+    "voice": "Dika",
+    "text": "Raf, itu tempat gue!",
+    "duration": 2.32
+  },
+  "r1": {
+    "words": [
+      [
+        "Lah,",
+        0.16,
+        0.72
+      ],
+      [
+        "gue",
+        0.88,
+        1.04
+      ],
+      [
+        "kira",
+        1.12,
+        1.36
+      ],
+      [
+        "lo",
+        1.48,
+        1.6
+      ],
+      [
+        "pulang.",
+        1.64,
+        2.56
+      ]
+    ],
+    "take": 2,
+    "voice": "Rafi",
+    "text": "Lah, gue kira lo pulang.",
+    "duration": 2.56
+  },
+  "d2": {
+    "words": [
+      [
+        "Gue",
+        0.16,
+        0.32
+      ],
+      [
+        "cuma",
+        0.36,
+        0.56
+      ],
+      [
+        "wudu",
+        0.6,
+        0.8
+      ],
+      [
+        "bentar.",
+        0.88,
+        1.6
+      ],
+      [
+        "Tadi",
+        1.92,
+        2.24
+      ],
+      [
+        "gue",
+        2.32,
+        2.4
+      ],
+      [
+        "duduk",
+        2.48,
+        2.64
+      ],
+      [
+        "di",
+        2.72,
+        2.8
+      ],
+      [
+        "situ.",
+        2.987,
+        3.52
+      ]
+    ],
+    "take": 2,
+    "voice": "Dika",
+    "text": "Gue cuma wudu bentar. Tadi gue duduk di situ.",
+    "duration": 3.52
+  },
+  "n1": {
+    "words": [
+      [
+        "Dalam",
+        0.08,
+        0.32
+      ],
+      [
+        "Sahih",
+        0.4,
+        0.64
+      ],
+      [
+        "Muslim",
+        0.72,
+        1.2
+      ],
+      [
+        "nomor",
+        1.28,
+        1.52
+      ],
+      [
+        "dua",
+        1.68,
+        1.76
+      ],
+      [
+        "ribu",
+        1.84,
+        2.08
+      ],
+      [
+        "seratus",
+        2.16,
+        2.48
+      ],
+      [
+        "tujuh",
+        2.64,
+        2.827
+      ],
+      [
+        "puluh",
+        2.88,
+        2.96
+      ],
+      [
+        "sembilan,",
+        3.04,
+        3.72
+      ],
+      [
+        "Rasulullah",
+        4.0,
+        4.56
+      ],
+      [
+        "shallallahu",
+        4.64,
+        5.36
+      ],
+      [
+        "'alaihi",
+        5.44,
+        5.68
+      ],
+      [
+        "wasallam",
+        5.76,
+        6.24
+      ],
+      [
+        "bersabda,",
+        6.32,
+        7.2
+      ]
+    ],
+    "take": 1,
+    "voice": "Narator",
+    "text": "Dalam Sahih Muslim nomor dua ribu seratus tujuh puluh sembilan, Rasulullah shallallahu 'alaihi wasallam bersabda,",
+    "duration": 7.2
+  },
+  "n2": {
+    "words": [
+      [
+        "Siapa",
+        0.16,
+        0.56
+      ],
+      [
+        "yang",
+        0.68,
+        0.8
+      ],
+      [
+        "bangkit",
+        0.92,
+        1.2
+      ],
+      [
+        "dari",
+        1.28,
+        1.44
+      ],
+      [
+        "tempat",
+        1.56,
+        1.72
+      ],
+      [
+        "duduknya",
+        1.76,
+        2.32
+      ],
+      [
+        "lalu",
+        2.4,
+        2.64
+      ],
+      [
+        "kembali",
+        2.773,
+        3.04
+      ],
+      [
+        "ke",
+        3.12,
+        3.2
+      ],
+      [
+        "sana,",
+        3.24,
+        3.8
+      ],
+      [
+        "dialah",
+        4.08,
+        4.56
+      ],
+      [
+        "yang",
+        4.64,
+        4.72
+      ],
+      [
+        "lebih",
+        4.76,
+        4.96
+      ],
+      [
+        "berhak",
+        5.08,
+        5.44
+      ],
+      [
+        "atas",
+        5.56,
+        5.68
+      ],
+      [
+        "tempat",
+        5.76,
+        6.0
+      ],
+      [
+        "itu.",
+        6.16,
+        6.48
+      ]
+    ],
+    "take": 1,
+    "voice": "Narator",
+    "text": "Siapa yang bangkit dari tempat duduknya lalu kembali ke sana, dialah yang lebih berhak atas tempat itu.",
+    "duration": 6.48
+  },
+  "n3": {
+    "words": [
+      [
+        "Imam",
+        0.0,
+        0.24
+      ],
+      [
+        "an-Nawawi",
+        0.32,
+        0.88
+      ],
+      [
+        "menjelaskan,",
+        0.96,
+        2.08
+      ],
+      [
+        "kalau",
+        2.16,
+        2.32
+      ],
+      [
+        "kita",
+        2.36,
+        2.56
+      ],
+      [
+        "duduk",
+        2.64,
+        2.96
+      ],
+      [
+        "menunggu",
+        3.04,
+        3.28
+      ],
+      [
+        "salat,",
+        3.36,
+        4.08
+      ],
+      [
+        "lalu",
+        4.12,
+        4.32
+      ],
+      [
+        "pergi",
+        4.4,
+        4.64
+      ],
+      [
+        "sebentar",
+        4.72,
+        5.2
+      ],
+      [
+        "untuk",
+        5.28,
+        5.44
+      ],
+      [
+        "wudu",
+        5.52,
+        5.92
+      ],
+      [
+        "dengan",
+        6.0,
+        6.24
+      ],
+      [
+        "niat",
+        6.32,
+        6.48
+      ],
+      [
+        "kembali,",
+        6.56,
+        7.44
+      ],
+      [
+        "kita",
+        7.52,
+        7.76
+      ],
+      [
+        "lebih",
+        7.8,
+        8.0
+      ],
+      [
+        "berhak",
+        8.12,
+        8.48
+      ],
+      [
+        "atas",
+        8.6,
+        8.72
+      ],
+      [
+        "tempat",
+        8.8,
+        9.04
+      ],
+      [
+        "itu",
+        9.2,
+        9.36
+      ],
+      [
+        "untuk",
+        9.44,
+        9.68
+      ],
+      [
+        "salat",
+        9.8,
+        10.0
+      ],
+      [
+        "itu",
+        10.08,
+        10.24
+      ],
+      [
+        "saja.",
+        10.28,
+        10.8
+      ]
+    ],
+    "take": 2,
+    "voice": "Narator",
+    "text": "Imam an-Nawawi menjelaskan, kalau kita duduk menunggu salat, lalu pergi sebentar untuk wudu dengan niat kembali, kita lebih berhak atas tempat itu untuk salat itu saja.",
+    "duration": 10.8
+  },
+  "r2": {
+    "words": [
+      [
+        "Nih,",
+        0.16,
+        0.6
+      ],
+      [
+        "Dik.",
+        0.72,
+        1.28
+      ]
+    ],
+    "take": 1,
+    "voice": "Rafi",
+    "text": "Nih, Dik.",
+    "duration": 1.28
+  },
+  "d3": {
+    "words": [
+      [
+        "Makasih,",
+        0.16,
+        0.84
+      ],
+      [
+        "Raf.",
+        0.88,
+        1.6
+      ]
+    ],
+    "take": 2,
+    "voice": "Dika",
+    "text": "Makasih, Raf.",
+    "duration": 1.6
+  },
+  "r3": {
+    "words": [
+      [
+        "Iya,",
+        0.24,
+        0.68
+      ],
+      [
+        "Dik.",
+        0.72,
+        1.36
+      ],
+      [
+        "Gue",
+        1.52,
+        1.6
+      ],
+      [
+        "di",
+        1.64,
+        1.68
+      ],
+      [
+        "sebelah",
+        1.76,
+        2.0
+      ],
+      [
+        "aja.",
+        2.08,
+        2.8
+      ]
+    ],
+    "take": 2,
+    "voice": "Rafi",
+    "text": "Iya, Dik. Gue di sebelah aja.",
+    "duration": 2.8
+  },
+  "n4": {
+    "words": [
+      [
+        "Wallahu",
+        0.16,
+        0.88
+      ],
+      [
+        "a'lam",
+        0.96,
+        1.36
+      ],
+      [
+        "bishawab.",
+        1.44,
+        2.48
+      ]
+    ],
+    "take": 1,
+    "voice": "Narator",
+    "text": "Wallahu a'lam bishawab.",
+    "duration": 2.48
+  }
+}
