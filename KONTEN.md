@@ -29,10 +29,12 @@ Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesa
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | 0:53 | `bau` |
 | "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | 0:53 | `bisik` |
 
-## Sedang dikerjakan (0)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
+| "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta | Naskah | 29 Des 2026 | `isra` |
+| "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Naskah | 29 Des 2026 | `mikraj` |
 
 ## Ide yang belum diambil
 
