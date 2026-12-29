@@ -1,0 +1,304 @@
+{
+  "judul": [
+    "Itu tempat",
+    "*gue!*"
+  ],
+  "judul_kecil": "Itu tempat *gue!*",
+  "tanda": "@fiqhinmotion",
+  "sumber": {
+    "pita": "Sahih Muslim",
+    "label": "Sahih Muslim no. 2179",
+    "catatan": "Lafal Abu Awanah · terjemahan kerja",
+    "angka": "2179",
+    "kata_pita": 1,
+    "kata_no": 3,
+    "kata_angka": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "pembuka_hadis": [
+    {
+      "teks": [
+        "*Rasulullah*"
+      ],
+      "y": 440,
+      "ukuran": 104,
+      "kata": 9
+    },
+    {
+      "teks": [
+        "shallallahu 'alaihi wasallam"
+      ],
+      "y": 545,
+      "ukuran": 58,
+      "kata": 10
+    },
+    {
+      "teks": [
+        "bersabda:"
+      ],
+      "y": 634,
+      "ukuran": 70,
+      "kata": 13
+    }
+  ],
+  "hadis": [
+    {
+      "teks": [
+        "“Siapa yang bangkit",
+        "dari tempat duduknya"
+      ],
+      "mulai": [
+        "n2",
+        0
+      ]
+    },
+    {
+      "teks": [
+        "lalu kembali ke sana,"
+      ],
+      "mulai": [
+        "n2",
+        1
+      ]
+    },
+    {
+      "teks": [
+        "dialah yang lebih berhak",
+        "atas tempat itu.”"
+      ],
+      "mulai": [
+        "n2",
+        2
+      ]
+    }
+  ],
+  "balon": [
+    {
+      "nama": "d1",
+      "teks": [
+        "*Bau apaan,* nih?"
+      ],
+      "pusat": [
+        370,
+        640
+      ],
+      "ujung": [
+        310,
+        790
+      ],
+      "ukuran": 62,
+      "bentuk": 4,
+      "mulai": [
+        "d1",
+        0
+      ],
+      "selesai": "rafi1"
+    },
+    {
+      "nama": "r1",
+      "teks": [
+        "Habis makan",
+        "*apa,* Dik?"
+      ],
+      "pusat": [
+        540,
+        455
+      ],
+      "ujung": [
+        540,
+        650
+      ],
+      "ukuran": 84,
+      "bentuk": 4,
+      "mulai": [
+        "r1",
+        0
+      ],
+      "selesai": "maju"
+    },
+    {
+      "nama": "d2",
+      "teks": [
+        "*Sambal bawang*",
+        "mentah."
+      ],
+      "pusat": [
+        400,
+        450
+      ],
+      "ujung": [
+        360,
+        650
+      ],
+      "ukuran": 76,
+      "bentuk": 4,
+      "mulai": [
+        "d2",
+        0
+      ],
+      "selesai": [
+        "d2",
+        3
+      ]
+    },
+    {
+      "nama": "d2b",
+      "teks": [
+        "Yuk Raf,",
+        "ke *masjid!*"
+      ],
+      "pusat": [
+        420,
+        450
+      ],
+      "ujung": [
+        440,
+        650
+      ],
+      "ukuran": 80,
+      "bentuk": 4,
+      "mulai": [
+        "d2",
+        3
+      ],
+      "selesai": "stop"
+    },
+    {
+      "nama": "r2",
+      "teks": [
+        "*Stop,* Dik."
+      ],
+      "pusat": [
+        640,
+        440
+      ],
+      "ujung": [
+        760,
+        620
+      ],
+      "ukuran": 88,
+      "bentuk": 4,
+      "mulai": [
+        "r2",
+        0
+      ],
+      "selesai": [
+        "r2",
+        2
+      ]
+    },
+    {
+      "nama": "r2b",
+      "teks": [
+        "Di situ *aja.*"
+      ],
+      "pusat": [
+        640,
+        440
+      ],
+      "ujung": [
+        760,
+        620
+      ],
+      "ukuran": 84,
+      "bentuk": 4,
+      "mulai": [
+        "r2",
+        2
+      ],
+      "selesai": "buku"
+    },
+    {
+      "nama": "d3",
+      "teks": [
+        "Raf, sekarang",
+        "*gimana?*"
+      ],
+      "pusat": [
+        400,
+        450
+      ],
+      "ujung": [
+        350,
+        640
+      ],
+      "ukuran": 78,
+      "bentuk": 4,
+      "mulai": [
+        "d3",
+        0
+      ],
+      "selesai": "lega"
+    },
+    {
+      "nama": "r3",
+      "teks": [
+        "Nah, udah",
+        "*nggak bau,* Dik."
+      ],
+      "pusat": [
+        620,
+        430
+      ],
+      "ujung": [
+        750,
+        610
+      ],
+      "ukuran": 76,
+      "bentuk": 4,
+      "mulai": [
+        "r3",
+        0
+      ],
+      "selesai": "berangkat"
+    },
+    {
+      "nama": "r4",
+      "teks": [
+        "Ayo, kita *lanjut*",
+        "ke *masjid!*"
+      ],
+      "pusat": [
+        600,
+        440
+      ],
+      "ujung": [
+        640,
+        640
+      ],
+      "ukuran": 80,
+      "bentuk": 4,
+      "mulai": [
+        "r4",
+        0
+      ],
+      "selesai": "lagi"
+    },
+    {
+      "nama": "d4",
+      "teks": [
+        "Pulangnya makan",
+        "*sambal lagi,* yuk!"
+      ],
+      "pusat": [
+        440,
+        440
+      ],
+      "ujung": [
+        360,
+        640
+      ],
+      "ukuran": 72,
+      "bentuk": 4,
+      "mulai": [
+        "d4",
+        0
+      ],
+      "selesai": "tutup"
+    }
+  ]
+}
