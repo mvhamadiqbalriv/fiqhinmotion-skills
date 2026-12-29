@@ -29,12 +29,13 @@ Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesa
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | 0:53 | `bau` |
 | "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | 0:53 | `bisik` |
 
-## Sedang dikerjakan (2)
+## Sedang dikerjakan (3)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta | Latar | 29 Des 2026 | `isra` |
 | "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Latar | 29 Des 2026 | `mikraj` |
+| "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar | Sahih Muslim 2179 | Ruang tunggu, sore | Naskah | 29 Des 2026 | `tempat` |
 
 ## Ide yang belum diambil
 
@@ -43,7 +44,6 @@ Sumbernya baru petunjuk awal dan **wajib dicek lagi** sebelum menulis naskah.
 | Ide judul | Pembahasan | Petunjuk sumber |
 |---|---|---|
 | "Kata grup sebelah" | Menyebarkan semua yang didengar | Sahih Muslim 5 |
-| "Itu tempat gue!" | Kembali ke tempat duduk yang ditinggal sebentar. An-Nawawi membatasinya untuk tempat salat dan selama salat itu saja | Sahih Muslim 2179, Syarh Muslim 14/161-162 |
 | "Belum lima menit!" | Makanan yang jatuh | Sahih Muslim 2033, Syarh Muslim 13/204 |
 
 ## Aturan supaya tidak bentrok
