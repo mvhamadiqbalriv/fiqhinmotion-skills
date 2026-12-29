@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 30 Desember 2026
 
-## Selesai dirender (19)
+## Selesai dirender (20)
 
 Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesai oleh pemilik proyek, 29 Desember 2026. Video baru tetap harus direview ahli fikih dulu sebelum diunggah.
 
@@ -29,13 +29,13 @@ Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesa
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | 0:53 | `bau` |
 | "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | 0:53 | `bisik` |
 | "Itu tempat gue!" | Kembali setelah wudu untuk salat yang sama | Sahih Muslim 2179, Syarh Muslim 14/161–162 | Masjid, sebelum Asar | 0:45 | `tempat` |
+| "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta, malam | 1:00 | `isra` |
 
-## Sedang dikerjakan (2)
+## Sedang dikerjakan (1)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta | Cek | 29 Des 2026 | `isra` |
-| "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Latar | 29 Des 2026 | `mikraj` |
+| "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Rekam | 29 Des 2026 | `mikraj` |
 
 ## Ide yang belum diambil
 
