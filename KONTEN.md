@@ -2,9 +2,9 @@
 
 Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya tidak ada episode yang dikerjakan dua kali.
 
-Terakhir diperbarui: 28 Desember 2026
+Terakhir diperbarui: 30 Desember 2026
 
-## Selesai dirender (18)
+## Selesai dirender (19)
 
 Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesai oleh pemilik proyek, 29 Desember 2026. Video baru tetap harus direview ahli fikih dulu sebelum diunggah.
 
@@ -28,14 +28,14 @@ Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesa
 | "Siapa yang naruh?" | Menyingkirkan gangguan dari jalan | Sahih al-Bukhari 2472 | Jalan kompleks, pagi | 0:48 | `naruh` |
 | "Bau apaan, nih?" | Ke masjid setelah makan bawang mentah | Sahih al-Bukhari 855 | Teras rumah, menjelang Isya | 0:53 | `bau` |
 | "Ngomongin apa, sih?" | Berbisik berdua di depan teman ketiga | Sahih al-Bukhari 6290 | Kemah di bukit, senja | 0:53 | `bisik` |
+| "Itu tempat gue!" | Kembali setelah wudu untuk salat yang sama | Sahih Muslim 2179, Syarh Muslim 14/161–162 | Masjid, sebelum Asar | 0:45 | `tempat` |
 
-## Sedang dikerjakan (3)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta | Cek | 29 Des 2026 | `isra` |
 | "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Latar | 29 Des 2026 | `mikraj` |
-| "Itu tempat gue!" | Kembali setelah wudu untuk salat yang sama | Sahih Muslim 2179, Syarh Muslim 14/161–162 | Masjid, sebelum Asar | Naskah | 29 Des 2026 | `tempat` |
 
 ## Ide yang belum diambil
 

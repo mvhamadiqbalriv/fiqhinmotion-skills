@@ -50,6 +50,22 @@ python buat.py contoh-bersin cek 0.7,1.5,12.2,20.3
 
 Hasilnya `contoh-bersin/hasil/cek/lembar.png`. Untuk video penuh jalankan `render`, lalu `video` (sekitar 20 menit di komputer di atas).
 
+## Validasi otomatis
+
+Sebelum merekam atau merender, jalankan validator ringan dari root repo. Validator
+ini tidak menggantikan review sumber fikih. Ia memeriksa struktur episode, jumlah
+kata terhadap `suara/waktu.json`, urutan timestamp, syntax Python, dan durasi
+timeline.
+
+```bash
+python3 tools/validate_episode.py skill/fiqh-in-motion/template/contoh-bersin episode/*
+python3 tools/validate_episode.py --json episode/bau > hasil-validasi.json
+```
+
+Status `OK` berarti berkas konsisten secara teknis. Peringatan tentang review
+fikih, suara, atau durasi tetap harus diselesaikan di gate yang dijelaskan di
+`skill/fiqh-in-motion/references/cek-sebelum-render.md`.
+
 ## Aturan utama: cek dulu, baru eksekusi
 
 Semua harus dipastikan sesuai sebelum rekam suara atau render:
