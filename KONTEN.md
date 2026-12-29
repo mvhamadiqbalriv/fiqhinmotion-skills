@@ -6,7 +6,7 @@ Terakhir diperbarui: 28 Desember 2026
 
 ## Selesai dirender (18)
 
-Semuanya **belum direview ahli fikih**, jadi belum boleh diunggah.
+Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesai oleh pemilik proyek, 29 Desember 2026. Video baru tetap harus direview ahli fikih dulu sebelum diunggah.
 
 | Judul | Pembahasan | Sumber utama | Latar | Durasi | Folder |
 |---|---|---|---|---|---|
