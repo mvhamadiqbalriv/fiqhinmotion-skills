@@ -33,8 +33,8 @@ Review fikih 18 video yang dijadwalkan di `unggah/jadwal.json` dinyatakan selesa
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
-| "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta | Naskah | 29 Des 2026 | `isra` |
-| "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Naskah | 29 Des 2026 | `mikraj` |
+| "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta | Latar | 29 Des 2026 | `isra` |
+| "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Latar | 29 Des 2026 | `mikraj` |
 
 ## Ide yang belum diambil
 
