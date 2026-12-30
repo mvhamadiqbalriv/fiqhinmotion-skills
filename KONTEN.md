@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 31 Desember 2026
 
-## Selesai dirender (22)
+## Selesai dirender (23)
 
 Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah persetujuan pemilik proyek. Video baru tetap harus direview sebelum diunggah.
 
@@ -32,13 +32,13 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta, malam | 1:00 | `isra` |
 | "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | 0:57 | `mikraj` |
 | "Kok baru qadha sekarang?" | Mengqadha puasa Ramadan di bulan Sya’ban | Sahih al-Bukhari 1950, Sahih Muslim 1146 | Rumah, menjelang Ramadan | 0:44 | `qadha-syaban` |
+| "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465, Syarh Sahih Muslim 6/71 | Toko buku | 1:10 | `besok` |
 
-## Sedang dikerjakan (2)
+## Sedang dikerjakan (1)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Kok Rasulullah sering puasa di Sya’ban?" | Memperbanyak puasa sunnah di bulan Sya’ban | Sahih al-Bukhari 1969, Sahih Muslim 1156 | Rumah, persiapan Ramadan | Naskah | 30 Des 2026 | `puasa-syaban` |
-| "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465 | Toko buku | Cek sebelum render | 30 Des 2026 | `besok` |
 
 ## Ide yang belum diambil
 
