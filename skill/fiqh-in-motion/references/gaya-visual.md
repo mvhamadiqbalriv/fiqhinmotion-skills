@@ -5,7 +5,8 @@
 - Characters are chibi without eyes, nose or mouth. Emotion comes from head, hands, posture and timing.
   - **Dika**: camel overshirt, knitted taupe kufi, olive trousers. Spontaneous, usually starts the situation. Left on screen.
   - **Rafi**: espresso peci, sage koko shirt. Firm but friendly, reminds him. Right on screen.
-  - **Nayla**: terracotta hijab, linen clothes, small book. No model and no approved voice yet.
+  - **Nayla**: terracotta hijab, linen clothes, small book. No approved voice yet.
+  - Everybody else (friends, mosque elder, street sellers, cat), profiles and how to place them: `karakter.md`.
 - Palette: Espresso `#5B4732`, Linen `#EAE0CD`, Sage `#8C9583`, Olive `#66695E`, Terracotta `#C8896F`, Sand `#C5AD95`. A guide, not a limit per pixel.
 - The narrator has no bubble and no "Narator" label.
 - The logo and the brand font are not final in the master document.
