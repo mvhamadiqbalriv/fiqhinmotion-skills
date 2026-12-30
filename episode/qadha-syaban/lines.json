@@ -15,6 +15,11 @@
       "who": "Narator",
       "eleven": "Baron",
       "id": "gQQvBatMocMgEreeSqHb"
+    },
+    "d5": {
+      "who": "Dika",
+      "eleven": "Alqis",
+      "id": "XotCjwyXKZut9iYp5lQ8"
     }
   },
   "urutan": [
@@ -22,6 +27,7 @@
     "r1",
     "d2",
     "r2",
+    "d5",
     "n1",
     "n2",
     "n3",
@@ -31,7 +37,7 @@
     "n4"
   ],
   "lines": {
-    "d1": "Waduh, tinggal beberapa hari lagi!",
+    "d1": "Ramadan tinggal beberapa hari lagi!",
     "r1": "Kenapa panik?",
     "d2": "Iya. Waktu itu badan gue drop, lupa sampai sekarang belum sempat qadha.",
     "r2": "Oh, yang waktu lo sakit itu?",
@@ -41,6 +47,7 @@
     "d3": "Oh, berarti masih sempat gue cicil sekarang.",
     "r3": "Iya, mumpung masih ada waktu. Ramadan nanti lu jaga badan biar nggak drop lagi, ya.",
     "n4": "Wallahu a'lam bishawab.",
-    "d4": "Siap. Lu juga, saling ingetin, ya."
+    "d4": "Siap. Lu juga, saling ingetin, ya.",
+    "d5": "Iya."
   }
 }

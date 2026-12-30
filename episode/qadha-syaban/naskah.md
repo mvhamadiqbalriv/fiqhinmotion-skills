@@ -3,7 +3,7 @@ Draf 2 · 44 detik perkiraan · Rumah menjelang Ramadan · Suara pelan
 
 | Detik | Suara | Dialog | Gerak dan kamera |
 |---|---|---|---|
-| 0–3 | Dika | Waduh, tinggal beberapa hari lagi! | Dika melihat kalender Ramadan di dinding dan membuka catatan kecil. |
+| 0–3 | Dika | Ramadan tinggal beberapa hari lagi! | Dika melihat kalender Ramadan di dinding dan membuka catatan kecil. |
 | 3–6 | Rafi | Kenapa panik? | Rafi masuk membawa gelas air, lalu duduk. |
 | 6–10 | Dika | Iya. Waktu itu badan gue drop, lupa sampai sekarang belum sempat qadha. | Dika menunjuk catatan “qadha Ramadan”. |
 | 10–15 | Rafi | Oh, yang waktu lo sakit itu? | Rafi mengingat, lalu mengangguk. |
