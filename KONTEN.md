@@ -38,7 +38,7 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Kok Rasulullah sering puasa di Sya’ban?" | Memperbanyak puasa sunnah di bulan Sya’ban | Sahih al-Bukhari 1969, Sahih Muslim 1156 | Rumah, persiapan Ramadan | Naskah | 30 Des 2026 | `puasa-syaban` |
-| "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465 | Toko buku | Naskah | 30 Des 2026 | `besok` |
+| "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465 | Toko buku | Latar | 30 Des 2026 | `besok` |
 
 ## Ide yang belum diambil
 
