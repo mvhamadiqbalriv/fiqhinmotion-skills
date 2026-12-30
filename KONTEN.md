@@ -33,7 +33,9 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 
 | "Kok baru qadha sekarang?" | Mengqadha puasa Ramadan di bulan Sya’ban | Sahih al-Bukhari 1950, Sahih Muslim 1146 | Rumah, menjelang Ramadan | 0:44 | `qadha-syaban` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (2)
+
+| "Kok Rasulullah sering puasa di Sya’ban?" | Memperbanyak puasa sunnah di bulan Sya’ban | Sahih al-Bukhari 1969, Sahih Muslim 1156 | Rumah, persiapan Ramadan | Naskah | 30 Des 2026 | `puasa-syaban` |
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
