@@ -29,29 +29,45 @@ After the person says yes, record it: `python buat.py <episode> setuju naskah "N
 0. **Check the shared content list** before proposing or starting a topic: read `KONTEN.md` in https://github.com/mvhamadiqbalriv/fiqhinmotion-skills
    (the newest version on `main`, not a local copy). Do not repeat a topic or hadith that is finished or in progress. Once the user picks a topic, add it to
    *Sedang dikerjakan* and push before writing the script; if you cannot push, ask the user to. Update the stage as you go and move the row when the video is done.
-1. **Topic and source card.** Fill `kartu-sumber.md` from opened sources, before writing the final script. `references/fikih.md`.
-2. **Script.** Dialogue, narrator lines, one line per shot, 35-45 s. Show it with the result of **gate 1** and stop: no voices and no render before the user's yes.
-3. **Voices.** Two takes per line, let the user choose. Say the credit estimate first. `references/suara.md`. Then write `suara/waktu.json`.
-4. **New episode folder.** Copy `template/` into the project once. For each episode copy `contoh-bersin/` to a new name next to it and change, in this order:
-   `lines.json`, `suara/`, `waktu.py` (pauses and shots), `episode.json` (all text on screen), `adegan.py` (movement and camera), `susun.py` (only the effects).
-5. **Stills.** `python buat.py <episode> cek semua`: every shot, every bubble and the middle of every transition. For one spot: `cek 0.7,1.5`. Open `hasil/cek/lembar.png`, go through the
-   checklist in `references/adegan.md`, then show the user the stills with the result of **gate 2** and stop.
+1. **Topic, setting, folder.** Offer a few ideas, then a few settings, and wait for the choice (`references/selera.md`). Then `python buat.py baru <episode> <base>`.
+   It puts the folder in `episode/`. Pick the base whose movement is closest; the scene file is replaced or changed for the new place:
+
+   | Base | Good for | Scene file |
+   |---|---|---|
+   | `bau` | standing, stepping, holding things; the newest code | `teras.py`, house terrace |
+   | `naruh` | walking there and back, picking up from the ground | `jalan.py`, residential street |
+   | `satu` | sitting next to each other, eating, passing things | `balkon.py`, balcony |
+   | `rukuk` | running, mosque, congregation | `serambi.py`, mosque terrace |
+   | `contoh-bersin` | a sneeze or another shock, burst bubbles | the living room in `ruang.py` |
+
+   Do not start from `tempat`: it has its own render code and does not work with `buat.py`.
+2. **Source card and script.** Fill `kartu-sumber.md` from opened sources, then `naskah.md` (one row per shot) and `lines.json`. `references/fikih.md`.
+   Show the script with the result of **gate 1** and stop. After the yes: `setuju naskah`.
+3. **Storyboard.** `python buat.py <episode> taksir` writes estimated word times. Then change, in this order: `waktu.py` (pauses and shots), `episode.json` (all text
+   on screen), the scene file, `adegan.py` (movement and camera), `susun.py` (only the effects). `cek semua`, read the sheet with the checklist in
+   `references/adegan.md`, show it and wait for a yes.
+4. **Voices.** Say the credit estimate first and wait. Two takes per line, the user chooses, then `pasang`. `references/suara.md`.
+5. **Real timing.** Read `python buat.py <episode> waktu` again. `gerak` shows the movement between the stills: look for jumps and for hands or heads that touch.
+   Then `cek semua` once more: every shot, every bubble and the middle of every transition. For one spot: `cek 0.7,1.5`. Show the stills with the result
+   of **gate 2** and stop. After the yes: `setuju gambar`.
 6. **Render and video**, only after the yes at gate 2. `python buat.py <episode> render` in the background, then `video`. After a fix: `cek` again, a new yes, then render only that part: `render 16.1-26.3`.
 7. **Check.** Full decode, length, contact sheet of one picture per second, a close look at every transition with the hadith card.
 8. **Hand over.** Links to the MP4 and SRT, what changed, what is unchecked. You cannot hear: say so and ask the user to listen.
 
-Afterwards add every new lesson to the right file in `references/`.
+Afterwards add every new lesson to the right file in `references/`, and push the episode folder: a lesson or a source card that stays on one computer is lost for the team.
 
 ## Files in `template/`
 | File | What it is |
 |---|---|
-| `buat.py` | the one command: `periksa`, `waktu`, `lapisan`, `cek`, `setuju`, `render`, `video` |
+| `buat.py` | the one command, run it without arguments for the list |
 | `mesin/periksa.py` | compares script, voices, screen text and source card; keeps the approvals |
 | `mesin/karakter.py` | Dika and Rafi, materials, outlines |
 | `mesin/ruang.py` | room, table, book with turning pages, arm poses `P`, `track`, `ease` |
 | `mesin/gaya.py` | textures, window light, rim light, blurred background, `cam()` |
 | `mesin/teks.py` | title, bubbles, burst, shock lines, hadith card |
+| `mesin/suara.py`, `mesin/gerak.py` | estimated times, recording and takes; rough movement preview |
+| `kosong/` | empty source card and script, copied by `baru` |
 | `mesin/layar.py` | text motion, narrator subtitle, colour, sound mix, SRT, video |
 | `contoh-bersin/` | the example episode; voice recordings are not included, so it plays silent |
 
-More: `references/gaya-visual.md` (look and brand), `references/adegan.md` (staging, camera, mistakes that already happened).
+More: `references/selera.md` (what the owner likes), `references/gaya-visual.md` (look and brand), `references/adegan.md` (staging, camera, mistakes that already happened).

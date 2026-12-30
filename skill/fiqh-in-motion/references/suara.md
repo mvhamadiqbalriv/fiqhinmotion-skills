@@ -10,6 +10,12 @@
 The master document still lists Kallabadi for Rafi. The user replaced it with ChrizBe because Kallabadi sounded muffled.
 
 ## Recording
+Two ways, same result: `suara/take/<line>_<a, b>.mp3` plus a `.json` with the word times, then `python buat.py <episode> pasang d1=a r1=b ...`.
+- **Any agent, with an API key:** `python buat.py <episode> rekam 2` prints the estimate; add `ya` after the user accepts it. The key is read from `ELEVENLABS_API_KEY`.
+  The account must have the voices of the table above. One line again: `rekam 2 r1 ya`.
+- **ElevenLabs connector (Claude):** record there, save the files in `suara/take/` in the same form.
+- Text for the voice that differs from the subtitle goes in `"ucapan"` in `lines.json`: notes in square brackets, other spelling as `{subtitle|spoken}`, for example
+  `"n1": "[warmly] Dalam Sahih al-Bukhari ... Rasulullah {shallallahu 'alaihi wasallam|صلى الله عليه وسلم} bersabda:"`. Word times are matched to the subtitle by itself.
 - With the ElevenLabs connector no key is needed: model `eleven_v4`, `language_code` `id`, delivery notes in brackets such as `[warmly]`, `[Indonesian accent]`.
 - Two takes per line. The whole example cost about 630 credits; give an estimate before recording and re-record single lines only.
 - Write Arabic phrases in Arabic script in the text for the voice. The subtitle keeps the Latin spelling from `lines.json`.

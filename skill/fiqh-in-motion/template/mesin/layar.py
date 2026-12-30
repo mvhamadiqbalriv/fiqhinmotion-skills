@@ -32,7 +32,7 @@ div{{width:900px;height:230px;font:700 118px/230px N;direction:rtl;text-align:ce
         + "<script>document.fonts.ready.then(()=>document.querySelectorAll('span').forEach(s=>{for(let z=118;s.offsetWidth>850&&z>60;)s.style.fontSize=--z+'px'}))</script>")      # frasa panjang dikecilkan, jangan terpotong
     if os.path.exists(out): os.remove(out)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        subprocess.run([peramban(), "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--default-background-color=00000000", "--user-data-dir=" + d,
+        subprocess.run([peramban(), *(["--no-sandbox"] if getattr(os, "geteuid", lambda: 1)() == 0 else []), "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--default-background-color=00000000", "--user-data-dir=" + d,
                         f"--window-size=900,{230 * len(baris)}", "--screenshot=" + out, "file:///" + h.replace("\\", "/").lstrip("/")], capture_output=True, timeout=60)
     if not os.path.exists(out): sys.exit("Gambar teks Arab tidak jadi; cek peramban di variabel PERAMBAN.")
     a = np.asarray(Image.open(out).convert("RGBA"))[..., 3]

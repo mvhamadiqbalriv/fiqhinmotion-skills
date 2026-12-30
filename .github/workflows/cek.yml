@@ -19,8 +19,12 @@ jobs:
       - name: Periksa semua episode
         shell: bash
         run: python tools/validate_episode.py episode/* skill/fiqh-in-motion/template/contoh-bersin
-      - name: Uji pemeriksa dan gerbang
-        run: python -m unittest discover tests
+      - name: Uji pemeriksa, gerbang, dan alur
+        shell: bash
+        run: |
+          pip install -q -r requirements.txt
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          python -m unittest discover tests
   gambar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -30,13 +34,16 @@ jobs:
         with: {python-version: "3.13"}
       - name: Pasang Blender sebagai modul Python
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri ffmpeg
           pip install -q bpy==5.3.0 pillow numpy
           printf '#!/bin/bash\nshift 4\nexec python "$@"\n' > "$RUNNER_TEMP/blender" && chmod +x "$RUNNER_TEMP/blender"
       - name: Gambar diam episode contoh
         working-directory: skill/fiqh-in-motion/template
         env: {SAMPEL: "1", BLENDER_JUMLAH: "1"}
-        run: BLENDER="$RUNNER_TEMP/blender" python buat.py contoh-bersin cek 0.7,20.3
+        run: |
+          export BLENDER="$RUNNER_TEMP/blender"
+          python buat.py siap
+          python buat.py contoh-bersin cek 0.7,20.3
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: lembar-cek, path: skill/fiqh-in-motion/template/contoh-bersin/hasil/cek/lembar.png}
