@@ -5,7 +5,7 @@ Draf 2 · 44 detik perkiraan · Rumah menjelang Ramadan · Suara pelan
 |---|---|---|---|
 | 0–3 | Dika | Waduh, tinggal beberapa hari lagi! | Dika melihat kalender Ramadan di dinding dan membuka catatan kecil. |
 | 3–6 | Rafi | Kenapa panik? | Rafi masuk membawa gelas air, lalu duduk. |
-| 6–10 | Dika | Gue masih punya qadha Ramadan. Ramadan lalu gue sempat sakit. | Dika menunjuk catatan “qadha 3 hari”. |
+| 6–10 | Dika | Gue masih punya qadha Ramadan. Ramadan lalu gue sempat sakit. | Dika menunjuk catatan “qadha Ramadan”. |
 | 10–15 | Rafi | Oh, yang waktu lo sakit itu? | Rafi mengingat, lalu mengangguk. |
 | 15–22 | Narator | Aisyah radhiyallahu ‘anha berkata, | Buku hadis terbuka dan kartu sumber muncul. |
 | 22–28 | Narator | “Dulu aku punya tanggungan puasa Ramadan. Aku baru bisa mengqadhanya pada bulan Sya’ban.” | Dua frasa Arab dan terjemahan kerja tampil bergantian. |
