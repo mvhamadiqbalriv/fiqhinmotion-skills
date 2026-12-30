@@ -7,7 +7,7 @@
 - Codec: H.264 + AAC
 - Audio: sekitar -16,5 LUFS, tanpa musik dan efek suara
 - Subtitle: `tempat.srt`
-- Status fikih: menunggu review ahli
+- Status fikih: disetujui setelah review fikih dan review video oleh pemilik proyek, 30 Desember 2026
 
 Render memakai 20 acuan storyboard V4. Blender merender gerakan 3D pada 15 fps dan FFmpeg menggandakan frame untuk ekspor 30 fps. Mihrab dibuat menjorok ke dalam, sajadah imam diperbesar dan dikosongkan, jam dinding menunjukkan sekitar 14.55, dan blok cerita digeser dua petak ke kanan dari garis imam.
 

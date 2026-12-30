@@ -26,4 +26,4 @@ Disalin langsung beserta harakat dan tanda kutip dari M. Riwayat lain di halaman
 ## Untuk reviewer
 Apakah terjemahan “lebih berhak” dan batas “untuk salat itu saja” sudah cukup jelas? Apakah cara meminta tempat kembali sesuai adab masjid?
 
-Keputusan reviewer: ______
+Keputusan reviewer: Disetujui setelah review fikih dan review video oleh pemilik proyek, 30 Desember 2026.
