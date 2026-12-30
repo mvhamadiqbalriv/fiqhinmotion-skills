@@ -34,7 +34,10 @@ div{{width:900px;height:230px;font:700 118px/230px N;direction:rtl;text-align:ce
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         subprocess.run([peramban(), "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--default-background-color=00000000", "--user-data-dir=" + d,
                         f"--window-size=900,{230 * len(baris)}", "--screenshot=" + out, "file:///" + h.replace("\\", "/").lstrip("/")], capture_output=True, timeout=60)
-    assert os.path.exists(out), "gambar teks Arab tidak jadi"
+    if not os.path.exists(out): sys.exit("Gambar teks Arab tidak jadi; cek peramban di variabel PERAMBAN.")
+    a = np.asarray(Image.open(out).convert("RGBA"))[..., 3]
+    for i in range(len(baris)):
+        if a[230 * i:230 * i + 230, [0, 1, 2, -3, -2, -1]].any(): os.remove(out); sys.exit(f"Teks Arab frasa {i + 1} terlalu panjang dan terpotong; pecah jadi dua frasa di lines.json (n2) dan episode.json.")
 
 
 def frasa_arab(i): o = blank(); o.alpha_composite(Image.open(L + "/_arab.png").convert("RGBA").crop((0, 230 * i, 900, 230 * i + 230)), (90, 362)); return o
@@ -62,7 +65,12 @@ def angka(s, x, size, col=DEEP):
     d.text((x, y + size * DY), s, font=f, fill=CREAM, anchor="mm", stroke_width=15, stroke_fill=CREAM); d.text((x, y + size * DY), s, font=f, fill=col, anchor="mm"); return bayang(o, 8, 12, .4, 4)
 
 
-def buat(n): LAY[n]().save(f"{L}/{n}.png", compress_level=1); return n
+def buat(n):
+    o = LAY[n]()
+    if n.startswith("b_"):
+        a = np.asarray(o)[..., 3]
+        if a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any(): raise ValueError(f"balon {n[2:]} keluar dari layar; geser pusatnya atau kecilkan ukurannya di episode.json")
+    o.save(f"{L}/{n}.png", compress_level=1); return n
 
 
 _c = {}
@@ -197,7 +205,14 @@ def potong(a):
                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "15360", f], stdin=subprocess.PIPE)
     for i in range(i0, i1): o.stdin.write(raw(i))
     o.stdin.close(); assert o.wait() == 0; return i1 - i0
-def satu(a): p, t = a; return TEKS(suasana(Image.open(p).convert("RGB").resize((W, HH), Image.LANCZOS), t), t).resize((432, 768), Image.LANCZOS)
+def satu(a):
+    """Satu gambar diam + teks. Di dalam transisi, gambar terakhir shot sebelumnya ikut dicampur seperti di video."""
+    p, t = a; buka = lambda f: Image.open(f).convert("RGB").resize((W, HH), Image.LANCZOS); im = buka(p)
+    i = [j for j, s in enumerate(T.SHOTS) if t >= s[1] - 1e-6][-1]; _, t0, x = T.SHOTS[i]
+    if i and t - t0 < x:
+        lalu = [f for f in glob.glob(os.path.dirname(p) + "/s*.png") if T.SHOTS[i - 1][1] - 1e-6 <= float(os.path.basename(f)[1:-4]) < t0]
+        if lalu: im = Image.blend(buka(max(lalu, key=lambda f: float(os.path.basename(f)[1:-4]))), im, (t - t0) / x)
+    o = TEKS(suasana(im, t), t).resize((432, 768), Image.LANCZOS); d = ImageDraw.Draw(o); d.rectangle((0, 742, 78, 768), fill=ESP); d.text((39, 755), f"{t:.2f}", font=J(20), fill=LINEN, anchor="mm"); return o
 
 
 def utama(baris_arab, awal=None, srt_ganti=()):

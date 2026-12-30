@@ -13,6 +13,9 @@ Talk to the user in casual Indonesian. The brand owner's master document wins ov
 ## Check first, then execute
 Make sure everything is right before recording or rendering. Two gates in `references/cek-sebelum-render.md`: **gate 1** before voices (sources, script, adab),
 **gate 2** before the full render (voices, timing, text, stills). Show the user the result of each gate and wait for their yes.
+`buat.py` guards this: it stops on content errors, and `render` and `video` refuse to run until both approvals are recorded in `persetujuan.json`.
+After the person says yes, record it: `python buat.py <episode> setuju naskah "Name"` (gate 1), `setuju gambar` (gate 2), `setuju fikih` (reviewer, before publishing).
+**Never record an approval nobody gave, never edit `persetujuan.json` by hand.** Changed content needs a new yes. If `buat.py` stops you, fix the cause; do not go around it.
 
 ## Never
 - Never record voices or start a full render while a gate has an open box the user has not accepted.
@@ -31,9 +34,9 @@ Make sure everything is right before recording or rendering. Two gates in `refer
 3. **Voices.** Two takes per line, let the user choose. Say the credit estimate first. `references/suara.md`. Then write `suara/waktu.json`.
 4. **New episode folder.** Copy `template/` into the project once. For each episode copy `contoh-bersin/` to a new name next to it and change, in this order:
    `lines.json`, `suara/`, `waktu.py` (pauses and shots), `episode.json` (all text on screen), `adegan.py` (movement and camera), `susun.py` (only the effects).
-5. **Stills.** `python buat.py <episode> cek 0.7,1.5,...`: at least one time in every shot and every bubble. Open `hasil/cek/lembar.png`, go through the
+5. **Stills.** `python buat.py <episode> cek semua`: every shot, every bubble and the middle of every transition. For one spot: `cek 0.7,1.5`. Open `hasil/cek/lembar.png`, go through the
    checklist in `references/adegan.md`, then show the user the stills with the result of **gate 2** and stop.
-6. **Render and video**, only after the yes at gate 2. `python buat.py <episode> render` in the background, then `video`. After a fix, render only that part: `render 16.1-26.3`.
+6. **Render and video**, only after the yes at gate 2. `python buat.py <episode> render` in the background, then `video`. After a fix: `cek` again, a new yes, then render only that part: `render 16.1-26.3`.
 7. **Check.** Full decode, length, contact sheet of one picture per second, a close look at every transition with the hadith card.
 8. **Hand over.** Links to the MP4 and SRT, what changed, what is unchecked. You cannot hear: say so and ask the user to listen.
 
@@ -42,7 +45,8 @@ Afterwards add every new lesson to the right file in `references/`.
 ## Files in `template/`
 | File | What it is |
 |---|---|
-| `buat.py` | the one command: `waktu`, `lapisan`, `cek`, `render`, `video` |
+| `buat.py` | the one command: `periksa`, `waktu`, `lapisan`, `cek`, `setuju`, `render`, `video` |
+| `mesin/periksa.py` | compares script, voices, screen text and source card; keeps the approvals |
 | `mesin/karakter.py` | Dika and Rafi, materials, outlines |
 | `mesin/ruang.py` | room, table, book with turning pages, arm poses `P`, `track`, `ease` |
 | `mesin/gaya.py` | textures, window light, rim light, blurred background, `cam()` |

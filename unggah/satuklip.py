@@ -15,9 +15,13 @@ from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skill/fiqh-in-motion/template/mesin"))
+import periksa as gerbang
+
 DASAR = "https://satuklip.app/api/v1"
 SINI = Path(__file__).resolve().parent
 CATATAN = SINI / "terunggah.json"
+CONTOH = {"bersin": SINI.parent / "skill/fiqh-in-motion/template/contoh-bersin"}
 
 
 def panggil(metode, jalur, **kw):
@@ -73,7 +77,7 @@ def draf(data, slugs, folder, cover, catatan):
         p = panggil("POST", "/posts", data=form, files={"video": (v["berkas"], isi, "video/mp4"), "cover": (v["cover"], gambar, "image/jpeg")},
                     headers={"Idempotency-Key": f"{s}-{kunci}"})
         catatan[s] = p["id"]
-        CATATAN.write_text(json.dumps(catatan, indent=1) + "\n")
+        CATATAN.write_text(json.dumps(catatan, indent=1) + "\n", encoding="utf-8")
         # opsi yang tidak dikenal diabaikan server tanpa error, jadi bandingkan dengan yang dikirim
         balik = {t["platform"]: t for t in p["targets"]}
         beda = [t["platform"] for t in v["target"] if t["platform"] not in balik or balik[t["platform"]]["account_id"] != t["account_id"]
@@ -88,6 +92,11 @@ def jadwal(data, slugs, catatan):
             sys.exit(f"{s}: belum diunggah sebagai draf")
         if v["review_fikih"] is not True:
             sys.exit(f"{s}: review fikih belum selesai, jadi tidak dijadwalkan")
+        folder = CONTOH.get(s, SINI.parent / "episode" / s)
+        if not (folder / "episode.json").is_file():
+            print(f"{s}: PERINGATAN, folder episodenya tidak ada di repo, jadi persetujuan fikihnya tidak bisa dicocokkan")
+        elif masalah := gerbang.status(folder, "fikih"):
+            sys.exit(f"{s}: tidak dijadwalkan, {masalah}")
         if waktu(v["tayang"]) <= datetime.now(timezone.utc):
             sys.exit(f'{s}: {v["tayang"]} sudah lewat')
     for s in slugs:
@@ -104,8 +113,8 @@ def jadwal(data, slugs, catatan):
 def main():
     arg = sys.argv[1:]
     perintah = arg.pop(0) if arg else ""
-    data = json.loads((SINI / "jadwal.json").read_text())
-    catatan = json.loads(CATATAN.read_text()) if CATATAN.exists() else {}
+    data = json.loads((SINI / "jadwal.json").read_text(encoding="utf-8"))
+    catatan = json.loads(CATATAN.read_text(encoding="utf-8")) if CATATAN.exists() else {}
     if perintah == "cek":
         cek()
     elif perintah == "draf" and len(arg) > 1:

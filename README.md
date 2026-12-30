@@ -46,25 +46,33 @@ Dari folder `skill/fiqh-in-motion/template`:
 
 ```powershell
 python buat.py contoh-bersin cek 0.7,1.5,12.2,20.3
+python buat.py contoh-bersin cek semua
 ```
 
-Hasilnya `contoh-bersin/hasil/cek/lembar.png`. Untuk video penuh jalankan `render`, lalu `video` (sekitar 20 menit di komputer di atas).
+Hasilnya `contoh-bersin/hasil/cek/lembar.png`. `cek semua` menggambar tiap shot, balon, dan transisi, jadi lebih lama. Untuk video penuh jalankan `render`, lalu `video` (sekitar 20 menit di komputer di atas).
 
-## Validasi otomatis
+## Pemeriksa dan gerbang
 
-Sebelum merekam atau merender, jalankan validator ringan dari root repo. Validator
-ini tidak menggantikan review sumber fikih. Ia memeriksa struktur episode, jumlah
-kata terhadap `suara/waktu.json`, urutan timestamp, syntax Python, dan durasi
-timeline.
+`buat.py` memeriksa isi episode sebelum `lapisan`, `cek`, `render`, dan `video`, lalu berhenti kalau ada yang salah: teks Arab dan nomor hadis
+dibandingkan dengan `kartu-sumber.md`, frasa dan artinya dengan naskah, balon dengan dialog, dan kata dengan `suara/waktu.json`.
+Pemeriksa ini tidak menggantikan review fikih.
+
+`render` dan `video` juga butuh persetujuan yang tercatat di `persetujuan.json`. Catat hanya setelah orangnya bilang ya:
 
 ```bash
-python3 tools/validate_episode.py skill/fiqh-in-motion/template/contoh-bersin episode/*
-python3 tools/validate_episode.py --json episode/bau > hasil-validasi.json
+python buat.py nama-episode setuju naskah "Nama"    # gerbang 1, sebelum rekam suara
+python buat.py nama-episode setuju gambar "Nama"    # gerbang 2, setelah melihat lembar cek
+python buat.py nama-episode setuju fikih "Nama"     # reviewer fikih, sebelum tayang
 ```
 
-Status `OK` berarti berkas konsisten secara teknis. Peringatan tentang review
-fikih, suara, atau durasi tetap harus diselesaikan di gate yang dijelaskan di
-`skill/fiqh-in-motion/references/cek-sebelum-render.md`.
+Kalau isinya berubah setelah disetujui, persetujuan itu gugur dan harus diminta lagi. `unggah/satuklip.py jadwal` menolak episode yang persetujuan fikihnya gugur.
+
+Untuk memeriksa semua episode tanpa Blender, dari akar repo (dijalankan otomatis di tiap pull request):
+
+```bash
+python3 tools/validate_episode.py episode/* skill/fiqh-in-motion/template/contoh-bersin
+python3 -m unittest discover tests
+```
 
 ## Aturan utama: cek dulu, baru eksekusi
 
