@@ -19,8 +19,9 @@ Lafal disalin dari hasil Turath yang menampilkan bagian hadis dan nama Aisyah. T
 |---|---|---|---|
 | K1 | Aisyah memiliki tanggungan puasa Ramadan dan mengqadhanya di bulan Sya’ban | B, no. 1950 | Lafal inti cocok |
 | K2 | Qadha Ramadan boleh dilakukan sebelum Ramadan berikutnya selama waktunya tersedia | Belum dicantumkan dalam hadis ini saja | Belum dicek untuk narasi umum, perlu review |
-| K3 | Dika baru ingat qadha ketika Sya’ban | Pementasan | Pilihan kreatif, bukan klaim sejarah |
+| K3 | Dika memiliki qadha karena sakit saat Ramadan sebelumnya | Pementasan | Pilihan kreatif untuk menjelaskan sebab, bukan klaim sejarah |
 | K4 | Rafi mengingatkan tanpa menuduh Dika sengaja menunda | Pementasan | Pilihan adab, perlu review |
+| K5 | Keduanya saling mengingatkan menjaga kesehatan dan tidak memaksakan badan | Pementasan | Penutup kreatif, bukan hukum medis |
 
 ## Batas naskah
 
@@ -28,6 +29,6 @@ Episode ini tidak menyimpulkan hukum fidyah, tidak membahas orang yang sengaja m
 
 ## Untuk reviewer
 
-Apakah terjemahan “tanggungan puasa Ramadan” dan kalimat penjelasan tentang qadha sebelum Ramadan berikutnya sudah tepat? Apakah dialog pengingatnya sesuai adab?
+Apakah terjemahan “tanggungan puasa Ramadan” dan kalimat penjelasan tentang qadha sebelum Ramadan berikutnya sudah tepat? Apakah dialog pengingatnya sesuai adab? Apakah kalimat tentang mulai qadha setelah badan fit perlu dibuat lebih spesifik atau cukup sebagai dialog umum?
 
 Keputusan reviewer: ______
