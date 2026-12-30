@@ -71,4 +71,4 @@ Afterwards add every new lesson to the right file in `references/`, and push the
 | `mesin/layar.py` | text motion, narrator subtitle, colour, sound mix, SRT, video |
 | `contoh-bersin/` | the example episode; voice recordings are not included, so it plays silent |
 
-More: `references/selera.md` (what the owner likes), `references/gaya-visual.md` (look and brand), `references/adegan.md` (staging, camera, mistakes that already happened).
+More: `references/selera.md` (what the owner likes), `references/karakter.md` (every character, with reference pictures), `references/gaya-visual.md` (look and brand), `references/adegan.md` (staging, camera, mistakes that already happened).
