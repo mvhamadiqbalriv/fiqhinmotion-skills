@@ -1,0 +1,21 @@
+{
+  "judul": "Kok baru qadha sekarang?",
+  "voices": {
+    "d": {"who": "Dika", "eleven": "Alqis", "id": "XotCjwyXKZut9iYp5lQ8"},
+    "r": {"who": "Rafi", "eleven": "ChrizBe", "id": "xw9TKt9F8gTH9KkstbE9"},
+    "n": {"who": "Narator", "eleven": "Baron", "id": "gQQvBatMocMgEreeSqHb"}
+  },
+  "urutan": ["d1","r1","d2","r2","n1","n2","n3","d3","r3","n4"],
+  "lines": {
+    "d1": "Waduh, tinggal beberapa hari lagi!",
+    "r1": "Kenapa panik?",
+    "d2": "Gue masih punya qadha Ramadan.",
+    "r2": "Baru ingat sekarang?",
+    "n1": "Aisyah radhiyallahu 'anha berkata,",
+    "n2": "Dulu aku punya tanggungan puasa Ramadan. Aku baru bisa mengqadhanya pada bulan Sya'ban.",
+    "n3": "Hadis Sahih al-Bukhari ini menunjukkan bahwa qadha Ramadan bisa dilakukan di bulan Sya'ban, sebelum Ramadan berikutnya.",
+    "d3": "Jadi gue mulai besok.",
+    "r3": "Catat, jangan cuma niat.",
+    "n4": "Wallahu a'lam bishawab."
+  }
+}
