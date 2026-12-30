@@ -1,21 +1,21 @@
 # Kok Rasulullah sering puasa di Sya'ban?
 
-Draft Gate 1 · belum direkam
+Draft Gate 1 · revisi dialog pengguna
 
-**Dika:** Ramadan tinggal sebentar. Gue mau mulai puasa sunnah, tapi Sya'ban kenapa penting banget sih?
+**Dika:** Fi, kok akhir-akhir ini banyak orang yang puasa, ya?
 
-**Rafi:** Karena Rasulullah ﷺ memang banyak berpuasa di bulan Sya'ban.
+**Rafi:** Iya banyak. Rasulullah ﷺ juga dikenal memperbanyak puasa di bulan ini.
 
-**Dika:** Oh, jadi kayak pemanasan sebelum Ramadan?
+**Dika:** Oh, emang banyak orang sengaja puasa di bulan Sya'ban?
 
 **Narator:** Aisyah radhiyallahu 'anha berkata,
 
 **Narator:** Aku tidak pernah melihat Nabi berpuasa sebulan penuh kecuali Ramadan. Dan aku tidak pernah melihat beliau paling banyak berpuasa dalam satu bulan selain Sya'ban.
 
-**Narator:** Hadis ini menunjukkan bahwa Sya'ban punya tempat khusus untuk memperbanyak puasa sunnah, sambil tetap memperhatikan kemampuan tubuh dan aturan puasa menjelang Ramadan.
+**Narator:** Hadis ini menunjukkan bahwa Sya'ban menjadi waktu yang baik untuk memperbanyak puasa sunnah sebelum Ramadan, sesuai kemampuan masing-masing.
 
-**Dika:** Berarti mulai dari yang sanggup dulu, ya.
+**Dika:** Pantes banyak yang mulai puasa dari sekarang.
 
-**Rafi:** Iya. Biar Ramadan datang, kita nggak mulai dari nol.
+**Rafi:** Iya. Biar pas Ramadan datang, kita sudah terbiasa.
 
 **Narator:** Wallahu a'lam bishawab.
