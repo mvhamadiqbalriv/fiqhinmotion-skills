@@ -10,9 +10,9 @@ Draf 2 · 44 detik perkiraan · Rumah menjelang Ramadan · Suara pelan
 | 15–22 | Narator | Aisyah radhiyallahu ‘anha berkata, | Buku hadis terbuka dan kartu sumber muncul. |
 | 22–28 | Narator | “Dulu aku punya tanggungan puasa Ramadan. Aku baru bisa mengqadhanya pada bulan Sya’ban.” | Dua frasa Arab dan terjemahan kerja tampil bergantian. |
 | 28–34 | Narator | Hadis Sahih al-Bukhari ini menunjukkan bahwa qadha Ramadan bisa dilakukan di bulan Sya’ban, sebelum Ramadan berikutnya. | Kalender bergeser dari Sya’ban menuju Ramadan, tanpa angka hukum tambahan. |
-| 34–37 | Dika | Jadi gue mulai qadha setelah badan fit. | Dika menulis rencana dengan tenang. |
-| 37–40 | Rafi | Iya. Ramadan nanti kita jaga kesehatan juga, ya. | Rafi mengangkat gelas air. |
-| 40–43 | Dika | Siap. Saling ingetin, jangan maksain badan. | Dika mengangguk dan ikut mengangkat gelas. |
+| 34–37 | Dika | Oh, berarti masih sempat gue cicil sekarang. | Dika langsung menulis rencana qadha. |
+| 37–40 | Rafi | Iya. Ramadan nanti kita jaga badan, jangan sampai kejadian lagi. | Rafi mengangkat gelas air. |
+| 40–43 | Dika | Siap. Saling ingetin, ya. | Dika mengangguk dan ikut mengangkat gelas. |
 | 43–44 | Narator | Wallahu a’lam bishawab. | Keduanya menutup catatan. Penutup hanya lewat suara. |
 
 Tanpa musik atau efek suara. Sumber, terjemahan kerja, dan batas klaim menunggu Gate 1.
