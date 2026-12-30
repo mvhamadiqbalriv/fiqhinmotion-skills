@@ -31,10 +31,11 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | "Itu tempat gue!" | Kembali setelah wudu untuk salat yang sama | Sahih Muslim 2179, Syarh Muslim 14/161–162 | Masjid, sebelum Asar | 0:45 | `tempat` |
 | "Masa sehari?" (spesial Isra Mikraj 1) | Isra: Quraisy tidak percaya, lalu Baitul Maqdis diperlihatkan | Sahih al-Bukhari 3886 | Stasiun kereta, malam | 1:00 | `isra` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
+| "Kok baru qadha sekarang?" | Mengqadha puasa Ramadan di bulan Sya’ban | Sahih al-Bukhari 1950, Sahih Muslim 1146 | Rumah, menjelang Ramadan | Naskah | 30 Des 2026 | `qadha-syaban` |
 | "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | Cek | 29 Des 2026 | `mikraj` |
 
 ## Ide yang belum diambil
