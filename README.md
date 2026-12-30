@@ -54,17 +54,17 @@ Hasilnya `contoh-bersin/hasil/cek/lembar.png`. `cek semua` menggambar tiap shot,
 
 `buat.py` memeriksa isi episode sebelum `lapisan`, `cek`, `render`, dan `video`, lalu berhenti kalau ada yang salah: teks Arab dan nomor hadis
 dibandingkan dengan `kartu-sumber.md`, frasa dan artinya dengan naskah, balon dengan dialog, dan kata dengan `suara/waktu.json`.
-Pemeriksa ini tidak menggantikan review fikih.
+Pemeriksa ini tidak menilai hukumnya. Review ahli fikih opsional: kalau kosong, render, jadwal, dan unggah tetap jalan.
 
 `render` dan `video` juga butuh persetujuan yang tercatat di `persetujuan.json`. Catat hanya setelah orangnya bilang ya:
 
 ```bash
 python buat.py nama-episode setuju naskah "Nama"    # gerbang 1, sebelum rekam suara
 python buat.py nama-episode setuju gambar "Nama"    # gerbang 2, setelah melihat lembar cek
-python buat.py nama-episode setuju fikih "Nama"     # reviewer fikih, sebelum tayang
+python buat.py nama-episode setuju fikih "Nama"     # opsional, kalau ada reviewer fikih
 ```
 
-Kalau isinya berubah setelah disetujui, persetujuan itu gugur dan harus diminta lagi. `unggah/satuklip.py jadwal` menolak episode yang persetujuan fikihnya gugur.
+Kalau isinya berubah setelah disetujui, persetujuan itu gugur dan harus diminta lagi. `unggah/satuklip.py jadwal` menolak episode yang isinya salah atau yang persetujuan naskah atau gambarnya gugur.
 
 Untuk memeriksa semua episode tanpa Blender, dari akar repo (dijalankan otomatis di tiap pull request):
 

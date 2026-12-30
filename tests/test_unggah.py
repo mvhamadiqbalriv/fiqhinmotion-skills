@@ -1,4 +1,4 @@
-"""Uji jadwal unggah tanpa jaringan: video dengan isi yang berubah sejak review fikih tidak boleh dijadwalkan."""
+"""Uji jadwal unggah tanpa jaringan: isi yang salah atau berubah sejak disetujui menahan jadwal, review fikih yang kosong tidak."""
 import json
 import shutil
 import sys
@@ -27,14 +27,19 @@ class Jadwal(unittest.TestCase):
     def test_tanpa_folder(self): self.jadwal("siapa"); self.assertEqual(self.kirim, ["PATCH", "GET"])
 
     def test_isi_berubah(self):
-        p = self.akar / "episode/satu/episode.json"; q = json.loads(p.read_text(encoding="utf-8")); q["sumber"]["label"] = "Sahih al-Bukhari no. 1"; p.write_text(json.dumps(q), encoding="utf-8")
+        p = self.akar / "episode/satu/episode.json"; q = json.loads(p.read_text(encoding="utf-8")); q["balon"][0]["pusat"] = [341, 621]; p.write_text(json.dumps(q), encoding="utf-8")
         with self.assertRaises(SystemExit) as x: self.jadwal("satu")
-        self.assertIn("fikih: isinya berubah", str(x.exception)); self.assertEqual(self.kirim, [])
+        self.assertIn("gambar: isinya berubah", str(x.exception)); self.assertEqual(self.kirim, [])
 
-    def test_belum_review(self):
-        self.v["review_fikih"] = False
-        with self.assertRaises(SystemExit): self.jadwal("satu")
+    def test_isi_salah(self):
+        p = self.akar / "episode/satu/episode.json"; q = json.loads(p.read_text(encoding="utf-8")); q["sumber"]["label"] = "Sahih al-Bukhari no. 1"; p.write_text(json.dumps(q), encoding="utf-8")
+        with mock.patch.object(S.gerbang, "status", return_value=None), self.assertRaises(SystemExit): self.jadwal("satu")
         self.assertEqual(self.kirim, [])
+
+    def test_review_opsional(self):
+        p = self.akar / "episode/satu/persetujuan.json"; q = json.loads(p.read_text(encoding="utf-8")); q.pop("fikih"); p.write_text(json.dumps(q), encoding="utf-8")
+        self.v["review_fikih"] = False; self.jadwal("satu"); self.jadwal("siapa"); self.assertEqual(self.kirim, ["PATCH", "GET"] * 2)
+        r = S.gerbang.periksa(self.akar / "episode/satu"); self.assertFalse(any("disetujui" in x for x in r["warnings"])); self.assertIn("review fikih (opsional): belum disetujui", r["info"])
 
 
 if __name__ == "__main__": unittest.main()

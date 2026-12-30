@@ -25,7 +25,8 @@ Semua perintah lewat `skill/fiqh-in-motion/template/buat.py`. Jalankan tanpa arg
 | Pasang take, periksa gerak dan gambar | `pasang d1=a ...`, `gerak`, `cek semua` | |
 | Persetujuan gambar | `python buat.py nama setuju gambar "Nama"` | **ya**, sebelum perintah ini |
 | Render | `render`, lalu `video` | |
-| Review ahli fikih, sebelum tayang | `python buat.py nama setuju fikih "Nama reviewer"` | **ya** |
+| Opsional: review ahli fikih | `python buat.py nama setuju fikih "Nama reviewer"` | tidak, lanjut saja kalau kosong |
+| Unggah sebagai draf, lalu jadwalkan | `python unggah/satuklip.py` (tanpa argumen: daftar perintah) | **ya**, sebelum menjadwalkan |
 
 ## Aturan keras
 - **Jangan mencatat persetujuan yang tidak pernah diucapkan orangnya.** Jangan menyunting `persetujuan.json` dengan tangan.

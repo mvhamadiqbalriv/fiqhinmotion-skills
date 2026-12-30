@@ -2,7 +2,7 @@
 
   python3 unggah/satuklip.py cek                       kunci, akun, dan isi antrean
   python3 unggah/satuklip.py draf VIDEO COVER [slug]   unggah sebagai draf, tidak tayang
-  python3 unggah/satuklip.py jadwal [slug]              jadwalkan draf yang sudah direview
+  python3 unggah/satuklip.py jadwal [slug]              jadwalkan draf; review fikih opsional
 
 VIDEO dan COVER adalah folder. Kunci API dibaca dari SATUKLIP_API_KEY. Id post disimpan di unggah/terunggah.json.
 """
@@ -90,13 +90,16 @@ def jadwal(data, slugs, catatan):
         v = data["video"][s]
         if s not in catatan:
             sys.exit(f"{s}: belum diunggah sebagai draf")
-        if v["review_fikih"] is not True:
-            sys.exit(f"{s}: review fikih belum selesai, jadi tidak dijadwalkan")
         folder = CONTOH.get(s, SINI.parent / "episode" / s)
         if not (folder / "episode.json").is_file():
-            print(f"{s}: PERINGATAN, folder episodenya tidak ada di repo, jadi persetujuan fikihnya tidak bisa dicocokkan")
-        elif masalah := gerbang.status(folder, "fikih"):
-            sys.exit(f"{s}: tidak dijadwalkan, {masalah}")
+            print(f"{s}: PERINGATAN, folder episodenya tidak ada di repo, jadi isi dan persetujuannya tidak bisa diperiksa")
+            fikih = None if v.get("review_fikih") is True else "belum direview"
+        else:
+            if masalah := gerbang.periksa(folder)["errors"] + [m for t in gerbang.WAJIB_SETUJU if (m := gerbang.status(folder, t))]:
+                sys.exit(f"{s}: tidak dijadwalkan, " + "; ".join(masalah))
+            fikih = gerbang.status(folder, "fikih")
+        if fikih:
+            print(f"{s}: catatan, review fikih (opsional) kosong atau sudah gugur: {fikih}")
         if waktu(v["tayang"]) <= datetime.now(timezone.utc):
             sys.exit(f'{s}: {v["tayang"]} sudah lewat')
     for s in slugs:

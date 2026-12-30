@@ -12,7 +12,7 @@
   python buat.py contoh-bersin cek semua             gambar diam tiap shot, balon, dan transisi -> hasil/cek/lembar.png
   python buat.py contoh-bersin cek 0.7,transisi      detik pilihan; "transisi" = tengah semua transisi
   python buat.py contoh-bersin gerak 4 10-16         gerak kasar 4 gambar per detik, seluruhnya atau detik 10-16 -> hasil/gerak/
-  python buat.py contoh-bersin setuju naskah "Nama"  catat persetujuan: naskah, gambar, atau fikih. Hanya setelah orangnya bilang ya
+  python buat.py contoh-bersin setuju naskah "Nama"  catat persetujuan: naskah, gambar, atau fikih (opsional). Hanya setelah orangnya bilang ya
   python buat.py contoh-bersin setuju naskah "Nama" K2,K6   sama, dan klaim yang belum dicek itu diterima
   python buat.py contoh-bersin render                semua gambar 3D (lama; bisa dilanjutkan kalau terputus)
   python buat.py contoh-bersin render 16.1-26.3      hapus lalu render ulang bagian itu saja

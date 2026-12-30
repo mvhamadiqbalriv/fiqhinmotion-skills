@@ -1,6 +1,6 @@
 """Pemeriksa isi episode dan penjaga gerbang. Hanya pustaka bawaan Python, jadi bisa jalan tanpa Blender. Dipakai buat.py, tools/validate_episode.py, dan unggah/satuklip.py.
 
-persetujuan.json per episode mencatat siapa menyetujui apa: naskah (gerbang 1), gambar (gerbang 2), fikih (sebelum tayang). Tiap persetujuan menyimpan
+persetujuan.json per episode mencatat siapa menyetujui apa: naskah (gerbang 1), gambar (gerbang 2), fikih (opsional, tidak menahan apa pun). Tiap persetujuan menyimpan
 sidik isi yang disetujui; kalau isinya berubah sesudahnya, persetujuan itu tidak berlaku lagi."""
 import ast
 import hashlib
@@ -17,6 +17,7 @@ from pathlib import Path
 WAJIB = ("lines.json", "episode.json", "waktu.py", "adegan.py", "susun.py", "kartu-sumber.md", "suara/waktu.json")
 SUARA = Path(__file__).resolve().parents[2] / "references/suara.md"
 TAHAP = ("naskah", "gambar", "fikih")
+WAJIB_SETUJU = ("naskah", "gambar")      # review fikih opsional: keputusan pemilik, 30 Des 2026
 KHUSUS = {"tempat"}                                          # dibuat sebelum ada pemeriksa ini, dengan alur sendiri; jangan ditambah
 KATA = re.compile(r"[\w'-]+", re.UNICODE)
 SATUAN = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
@@ -199,8 +200,9 @@ def periksa(akar):
     except (KeyError, TypeError, AttributeError, IndexError) as x: err.append(f"isi JSON tidak lengkap atau salah bentuk: {type(x).__name__} {x}")
     buka = klaim_terbuka(kartu)
     if buka: warn.append("klaim belum dicek: " + ", ".join(buka))
-    kosong = [t for t in TAHAP if status(akar, t)]
+    kosong = [t for t in WAJIB_SETUJU if status(akar, t)]
     if kosong: warn.append("belum disetujui: " + ", ".join(kosong))
+    info.append("review fikih (opsional): " + ((status(akar, "fikih") or "sudah").removeprefix("fikih: ")))
     r["ok"] = not err; return r
 
 

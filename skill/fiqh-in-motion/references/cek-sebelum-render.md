@@ -18,7 +18,7 @@ voice IDs. It cannot tell whether the card itself is right, or whether a gesture
 - [ ] The Shafi'i reference really says what the claim says, including its conditions
 - [ ] What the characters **do** is checked too, not only what they say (example: an-Nawawi mentions covering the mouth when sneezing)
 - [ ] The translation leaves nothing out that changes the meaning, and is marked `terjemahan kerja`
-- [ ] Open questions for the fikih reviewer are written down; the user decides whether the reviewer looks at the script first
+- [ ] Open fikih questions are written on the card and shown to the user. A review by a fikih expert is optional and holds nothing
 - [ ] The user approved the final script and the credit estimate; recorded with `setuju naskah`
 
 ## Gate 2: before the full render

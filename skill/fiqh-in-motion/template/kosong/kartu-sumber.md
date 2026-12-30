@@ -1,4 +1,4 @@
-# Kartu sumber: "JUDUL" (menunggu review fikih)
+# Kartu sumber: "JUDUL" (review fikih opsional)
 
 Dicek TANGGAL oleh NAMA dengan membuka SUMBER. Belum dibandingkan dengan buku fisik.
 

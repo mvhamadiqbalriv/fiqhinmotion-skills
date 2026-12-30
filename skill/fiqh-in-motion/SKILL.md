@@ -14,13 +14,14 @@ Talk to the user in casual Indonesian. The brand owner's master document wins ov
 Make sure everything is right before recording or rendering. Two gates in `references/cek-sebelum-render.md`: **gate 1** before voices (sources, script, adab),
 **gate 2** before the full render (voices, timing, text, stills). Show the user the result of each gate and wait for their yes.
 `buat.py` guards this: it stops on content errors, and `render` and `video` refuse to run until both approvals are recorded in `persetujuan.json`.
-After the person says yes, record it: `python buat.py <episode> setuju naskah "Name"` (gate 1), `setuju gambar` (gate 2), `setuju fikih` (reviewer, before publishing).
+After the person says yes, record it: `python buat.py <episode> setuju naskah "Name"` (gate 1), `setuju gambar` (gate 2), `setuju fikih` (optional, only when a reviewer looked).
 **Never record an approval nobody gave, never edit `persetujuan.json` by hand.** Changed content needs a new yes. If `buat.py` stops you, fix the cause; do not go around it.
 
 ## Never
 - Never record voices or start a full render while a gate has an open box the user has not accepted.
 - Never draw the Prophet or his companions. During a source, Dika and Rafi act out the content instead.
-- Never publish, or call an episode ready to publish, before a qualified reviewer has checked the fikih. Creative approval is not fikih approval.
+- Never say the fikih was reviewed when it was not. The review by a qualified person is **optional** (owner, 30 Dec 2026): do not wait for it or let it hold rendering,
+  scheduling or upload. The checks of the sources themselves stay required.
 - Never write a hadith text, number, grading or ruling from memory. Check it, write down where, and mark what is unchecked (`references/fikih.md`).
 - Never change a voice, add music, or add sound effects without the user's yes for that episode.
 - Never ask for an API key in chat, and never commit keys, recordings or signed download links.
