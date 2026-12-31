@@ -1,7 +1,9 @@
 """Satu pintu untuk satu episode. Jalankan dari folder ini:
 
   python buat.py siap                                cek Blender, peramban, FFmpeg, dan pustaka di komputer ini
-  python buat.py baru nama-episode bau               folder baru dari salinan episode "bau" (bawaan: contoh-bersin)
+  python buat.py baru nama-episode                   folder baru dari dasar/, latar ruang tamu; gerak dan kameranya sudah jalan
+  python buat.py baru nama-episode dasar teras       sama, latar lain: teras (malam) atau jalan (pagi)
+  python buat.py baru nama-episode bau               dari salinan episode lain; geraknya harus ditulis ulang
 
   python buat.py contoh-bersin periksa               cocokkan naskah, suara, teks di layar, dan kartu sumber
   python buat.py contoh-bersin taksir                waktu kata perkiraan, untuk storyboard sebelum rekam suara
@@ -61,7 +63,7 @@ def catat(f, s=None):
 def lapisan(e):
     """Buat ulang semua lapisan teks kalau isi episode atau mesin teksnya berubah sejak terakhir dibuat."""
     d = e + "/hasil/lapisan"; os.makedirs(d, exist_ok=True)
-    s = P.sidik_berkas([*(e + "/" + n for n in ("lines.json", "episode.json", "suara/waktu.json", "waktu.py", "susun.py")), H + "/mesin/teks.py", H + "/mesin/layar.py"])
+    s = P.sidik_berkas([*(e + "/" + n for n in ("lines.json", "episode.json", "suara/waktu.json", "waktu.py", "susun.py")), *(f"{H}/mesin/{n}.py" for n in ("teks", "layar", "susunan", "alur"))])
     if catat(d + "/sidik.txt") == s: return
     for f in glob.glob(d + "/*.png") + glob.glob(d + "/sidik.txt"): os.remove(f)
     py(e, "susun.py", "lapisan"); catat(d + "/sidik.txt", s)
@@ -70,7 +72,7 @@ def lapisan(e):
 def gambar(e, a):
     """Siapkan hasil/gambar: gambar dari versi adegan lain tidak boleh diam-diam tercampur."""
     d = e + "/hasil/gambar"; os.makedirs(d, exist_ok=True); ada = glob.glob(d + "/*.png"); f = d + "/sidik.txt"
-    s = P.sidik_berkas([*(x for x in sorted(glob.glob(e + "/*.py")) if not x.endswith("susun.py")), e + "/lines.json", e + "/suara/waktu.json", *(f"{H}/mesin/{n}.py" for n in ("karakter", "ruang", "gaya"))])
+    s = P.sidik_berkas([*(x for x in sorted(glob.glob(e + "/*.py")) if not x.endswith("susun.py")), e + "/lines.json", e + "/suara/waktu.json", *(f"{H}/mesin/{n}.py" for n in ("karakter", "ruang", "gaya", "panggung", "alur"))])
     if a == ["ulang"]: [os.remove(x) for x in ada]
     elif a:
         for r in a: x, y = map(float, r.split("-")); [os.remove(g) for k in range(int(x * 30), int(y * 30) + 2) if os.path.exists(g := f"{d}/{k:04d}.png")]
@@ -97,24 +99,30 @@ def siap():
     if kurang: sys.exit("Belum siap: " + ", ".join(kurang))
 
 
-def baru(nama, dari="contoh-bersin"):
+TEMPAT = {"teras": "bau", "jalan": "naruh"}                 # latar yang bisa dipakai episode dari dasar/, dan episode asalnya
+
+
+def baru(nama, dari="dasar", latar=None):
     """Folder episode baru dari salinan episode lain, tanpa hasil, rekaman, persetujuan, dan kartu sumber lamanya."""
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nama): sys.exit("Nama folder: huruf kecil, angka, dan tanda hubung saja.")
     asal = folder(dari); repo = os.path.normpath(H + "/../../../episode"); e = os.path.join(repo if os.path.isdir(repo) else H, nama)
     if not os.path.exists(asal + "/adegan.py") or os.path.basename(asal) in P.KHUSUS: sys.exit(f"{dari} tidak bisa dijadikan dasar episode baru.")
     if os.path.exists(e + "/adegan.py"): sys.exit("Sudah ada: " + e)
+    if latar and (dari != "dasar" or latar not in TEMPAT): sys.exit("Latar hanya untuk dasar. Pilihan: " + ", ".join(TEMPAT) + "; kosongkan untuk ruang tamu.")
     shutil.copytree(asal, e, dirs_exist_ok=True, ignore=lambda d, isi: [n for n in isi if n in ("hasil", "suara", "persetujuan.json", "__pycache__", "render.md") or n.endswith(".md") or os.path.exists(os.path.join(e, os.path.relpath(d, asal), n)) and not os.path.isdir(os.path.join(d, n))])
+    if latar: shutil.copy(folder(TEMPAT[latar]) + f"/{latar}.py", e)
     for n in ("adegan.py", "susun.py"):
         s = open(f"{e}/{n}", encoding="utf-8").read(); lama = 'sys.path[:0] = [H, os.path.join(H, "..", "mesin")]'
         s = s.replace(lama, 'MESIN = next(p for p in (H + "/../mesin", H + "/../../skill/fiqh-in-motion/template/mesin") if os.path.isdir(p)); sys.path[:0] = [H, MESIN]'); open(f"{e}/{n}", "w", encoding="utf-8", newline="\n").write(s)
     for n in ("kartu-sumber.md", "naskah.md"):
         if not os.path.exists(f"{e}/{n}"): shutil.copy(f"{H}/kosong/{n}", f"{e}/{n}")
-    print(f"{e}\nSemua dialog, teks, dan gerak di folder ini masih milik {os.path.basename(asal)}. Ganti berurutan: kartu-sumber.md, naskah.md, lines.json, lalu jalankan taksir, waktu.py, episode.json, adegan.py, susun.py.")
+    print(f"{e}\nDialog dan teks di folder ini masih contoh dari {os.path.basename(asal)}. Urutannya: kartu-sumber.md, naskah.md, lines.json, taksir, waktu.py, episode.json, periksa, lalu tunjukkan naskahnya ke pemilik."
+          + (" Sesudah disetujui: cek semua, lalu adegan.py untuk gerak khusus cerita ini." if dari == "dasar" else " Sesudah disetujui: berkas latar, adegan.py, dan susun.py, karena geraknya masih milik episode asal."))
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["siap"]: siap(); sys.exit(0)
-    if sys.argv[1:2] == ["baru"] and len(sys.argv) in (3, 4): baru(*sys.argv[2:]); sys.exit(0)
+    if sys.argv[1:2] == ["baru"] and len(sys.argv) in (3, 4, 5): baru(*sys.argv[2:]); sys.exit(0)
     if len(sys.argv) < 3: sys.exit(__doc__)
     e, c, a = folder(sys.argv[1]), sys.argv[2], sys.argv[3:]; n = int(os.environ.get("BLENDER_JUMLAH", 2)); t0 = time.time()
     if not os.path.isdir(e): sys.exit("Folder episode tidak ditemukan: " + e)

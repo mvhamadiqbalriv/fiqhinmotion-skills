@@ -12,6 +12,13 @@ where it was checked, status. Leave the reviewer's decision empty; the review is
 - "Checked" means you opened a source and compared the text letter by letter. Say which. A copy on a website is not the printed book.
 - Anything from memory is **Belum dicek**. That also counts for the reason behind a joke: in the example, Rafi not answering Dika is itself a claim.
 
+## Finding the page on shamela.ws
+- Use the editions of the earlier episodes, so numbers stay the same across the series: Sahih al-Bukhari as-Sulthaniyah (`book/1681`), Fathul Bari (`book/1673`),
+  Sahih Muslim, Muhammad Fuad Abdul Baqi (`book/1727`), Syarh Shahih Muslim an-Nawawi (`book/1711`). Another edition can give another number: the hadith about sandals is 5855 in Sulthaniyah and 5857 in at-Ta'shil.
+- The search page gives no results to `curl`. Open `https://shamela.ws/book/1681` for the chapter list, go to the chapter, then read page by page: the last part of
+  the address is the page. Remove harakat before searching in the text. Read politely, a few pages at a time.
+- One page often holds several hadiths. Take the number that stands in front of the text you use, and link that page in the card.
+
 ## On screen
 - Arabic as real text with harakat, copied from the checked source, never retyped from memory. In `episode.json` keep every character, also the
   quotation marks and dashes; only `<b>` may be added for colour.

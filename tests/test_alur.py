@@ -24,13 +24,23 @@ class Alur(unittest.TestCase):
     def buat(self, *a): return subprocess.run([sys.executable, "buat.py", *a], cwd=self.t, capture_output=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
 
     def test_baru_dari_semua_dasar(self):
-        for d in ("contoh-bersin", "bau", "naruh", "satu", "rukuk"):
+        for d in ("dasar", "contoh-bersin", "bau", "naruh", "satu", "rukuk"):
             with self.subTest(d):
                 r = self.buat("baru", "uji-" + d, d); self.assertEqual(r.returncode, 0, r.stderr); e = self.akar / "episode" / ("uji-" + d)
                 self.assertFalse((e / "persetujuan.json").exists()); self.assertIn("Belum dicek", P.baca(e / "kartu-sumber.md"))
                 self.assertEqual(self.buat("uji-" + d, "taksir").returncode, 0); err = P.periksa(e)["errors"]
                 self.assertTrue(err); self.assertTrue(all("Arab" in x or "tidak ada di kartu" in x for x in err), err)      # hanya kartu sumbernya yang masih kosong
                 self.assertIn("MESIN", P.baca(e / "adegan.py"))
+
+    def test_dasar(self):
+        """Episode dari dasar/: ALUR yang salah ditolak dengan alasan, dan nomor atau jumlah frasa lain tetap jalan."""
+        self.assertEqual(self.buat("baru", "uji", "dasar", "teras").returncode, 0); e = self.akar / "episode/uji"; self.assertTrue((e / "teras.py").is_file()); self.assertNotEqual(self.buat("baru", "uji2", "dasar", "bulan").returncode, 0)
+        shutil.copy(self.t / "contoh-bersin/kartu-sumber.md", e); self.assertEqual(self.buat("uji", "taksir").returncode, 0); self.assertEqual(P.periksa(e)["errors"], [])
+        self.assertIn("gerak bawaan", " ".join(P.periksa(e)["warnings"])); a = e / "adegan.py"; a.write_text(P.baca(a).replace("GERAK = {", 'GERAK = {"hadis": {},', 1), encoding="utf-8"); self.assertNotIn("gerak bawaan", " ".join(P.periksa(e)["warnings"]))
+        g = P.garis_waktu(e); self.assertEqual([n for n, _, _ in g["SHOTS"]], ["dua1", "rafi1", "buku", "nomor", "rasul", "hadis", "dua2", "dika1", "rafi2", "dua3"]); self.assertTrue(all(a[1] < b[1] for a, b in zip(g["SHOTS"], g["SHOTS"][1:])))
+        w = P.baca(e / "waktu.py")
+        for lama, baru, kata in (('("dua1", ["d1"])', '("dua1", [])', "berurutan"), ('"rafi1"', '"kafe"', "diawali"), ('"rafi2"', '"rafi1"', "berbeda"), ('"d2": .4', '"d9": .4', "JEDA")):
+            with self.subTest(kata): (e / "waktu.py").write_text(w.replace(lama, baru), encoding="utf-8"); self.assertIn(kata, " ".join(P.periksa(e)["errors"]))
 
     def test_baru_menolak(self):
         self.assertNotEqual(self.buat("baru", "satu").returncode, 0); self.assertNotEqual(self.buat("baru", "Nama Salah").returncode, 0); self.assertNotEqual(self.buat("baru", "x", "tempat").returncode, 0)

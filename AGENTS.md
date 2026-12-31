@@ -19,9 +19,10 @@ Semua perintah lewat `skill/fiqh-in-motion/template/buat.py`. Jalankan tanpa arg
 |---|---|---|
 | Cek komputer | `python buat.py siap` | |
 | Cek topik di `KONTEN.md` versi terbaru di `main`, tawarkan beberapa ide, lalu latar dan cerita | | **ya** |
-| Folder baru | `python buat.py baru nama bau` | |
-| Kartu sumber, naskah, `lines.json` | `python buat.py nama setuju naskah "Nama"` | **ya**, sebelum perintah ini |
-| Storyboard dengan waktu taksiran | `taksir`, `cek semua` | **ya** |
+| Folder baru | `python buat.py baru nama` (ruang tamu), atau `baru nama dasar teras` | |
+| Kartu sumber, naskah, `lines.json`, lalu `taksir`, `waktu.py`, `episode.json` | `python buat.py nama periksa` sampai `[OK]` | |
+| Persetujuan naskah | `python buat.py nama setuju naskah "Nama"` | **ya**, sebelum perintah ini |
+| Storyboard dengan waktu taksiran; gerak khusus di `adegan.py` | `cek semua` | **ya** |
 | Rekam 2 take per baris | `rekam 2`, setelah biaya disetujui | **ya**, pemilik memilih take |
 | Pasang take, periksa gerak dan gambar | `pasang d1=a ...`, `gerak`, `cek semua` | |
 | Persetujuan gambar | `python buat.py nama setuju gambar "Nama"` | **ya**, sebelum perintah ini |
