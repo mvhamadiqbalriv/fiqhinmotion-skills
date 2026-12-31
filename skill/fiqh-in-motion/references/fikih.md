@@ -1,6 +1,6 @@
 # Sources and script
 
-- Start from the Shafi'i school. Keep the evidence apart from the conclusion drawn from it. No "wajib" or "haram" without a reference and a review.
+- Start from the Shafi'i school. Keep the evidence apart from the conclusion drawn from it. No "wajib" or "haram" without a reference that says so.
 - Pick light topics that do not need a long discussion of differences between schools.
 - Use an authentic hadith when a relevant one exists; do not force one in.
 - Shape: situation, dialogue, narrator opens with the source, the quotation, meaning, conclusion, closing by voice only.
@@ -8,7 +8,7 @@
 
 ## Source card: `kartu-sumber.md`
 One row per claim: ID, the claim and its limits, Shafi'i reference (title, edition, chapter or page), evidence (original text, book, number, grading),
-where it was checked, status. Leave the reviewer's decision empty for the reviewer.
+where it was checked, status. Leave the reviewer's decision empty; the review is optional and only the reviewer fills it in.
 - "Checked" means you opened a source and compared the text letter by letter. Say which. A copy on a website is not the printed book.
 - Anything from memory is **Belum dicek**. That also counts for the reason behind a joke: in the example, Rafi not answering Dika is itself a claim.
 

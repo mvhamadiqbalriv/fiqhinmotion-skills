@@ -7,6 +7,10 @@ number, and the open question about the sneeze would have cost nothing before th
 At each gate show the user a short list in Indonesian: what is right, what is still open, what you recommend. Go on after their yes.
 A box you could not check stays open and is named. Never tick a box from memory or from a search summary.
 
+`python buat.py <episode> periksa` checks what a script can check: Arabic letter by letter against the card, hadith number, phrases, translation, bubbles, word times,
+voice IDs. It cannot tell whether the card itself is right, or whether a gesture fits. A claim row that still says `Belum dicek` blocks `setuju naskah` and
+`setuju fikih` unless the person accepts that ID by name: `setuju naskah "Name" K6`.
+
 ## Gate 1: before recording voices
 - [ ] Every claim has a row in `kartu-sumber.md`, also the reason behind a joke
 - [ ] Every source was opened: book, edition, volume, page and hadith number stand on the page you read
@@ -14,8 +18,8 @@ A box you could not check stays open and is named. Never tick a box from memory 
 - [ ] The Shafi'i reference really says what the claim says, including its conditions
 - [ ] What the characters **do** is checked too, not only what they say (example: an-Nawawi mentions covering the mouth when sneezing)
 - [ ] The translation leaves nothing out that changes the meaning, and is marked `terjemahan kerja`
-- [ ] Open questions for the fikih reviewer are written down; the user decides whether the reviewer looks at the script first
-- [ ] The user approved the final script and the credit estimate
+- [ ] Open fikih questions are written on the card and shown to the user. A review by a fikih expert is optional and holds nothing
+- [ ] The user approved the final script and the credit estimate; recorded with `setuju naskah`
 
 ## Gate 2: before the full render
 - [ ] The user approved every voice; words in `suara/waktu.json` match `lines.json`
@@ -23,7 +27,7 @@ A box you could not check stays open and is named. Never tick a box from memory 
 - [ ] Text on screen matches the script and the source card: names, number, Arabic, translation
 - [ ] Stills of every shot, every bubble and the middle of every transition were looked at, with the checklist in `adegan.md`
 - [ ] Gestures fit the words and the adab from gate 1
-- [ ] The user saw the stills and said yes
+- [ ] The user saw the stills and said yes; recorded with `setuju gambar`
 
 If something changes after a gate, check that part again before rendering it.
 

@@ -1,6 +1,6 @@
 # fiqhinmotion-skills
 
-Skill Claude Code **fiqh-in-motion**: bikin Shorts *Fikih Sehari-hari* 35-45 detik dengan Dika dan Rafi versi 3D, dari naskah sampai MP4 dan SRT,
+Skill **fiqh-in-motion** untuk agen AI apa pun: bikin Shorts *Fikih Sehari-hari* 35-45 detik dengan Dika dan Rafi versi 3D, dari naskah sampai MP4 dan SRT,
 dirender lewat Blender di komputermu.
 
 > **Isi fikih di episode contoh belum direview.** Contoh ini ada untuk gaya dan cara kerja, bukan rujukan hukum. Status tiap klaim ada di
@@ -12,7 +12,7 @@ dirender lewat Blender di komputermu.
 
 | Folder | Isinya |
 |---|---|
-| `skill/fiqh-in-motion/SKILL.md` | Alur kerja dan batasan buat Claude |
+| `skill/fiqh-in-motion/SKILL.md` | Alur kerja dan batasan buat agen AI |
 | `skill/fiqh-in-motion/references/` | Gaya visual, sumber dan naskah, suara, adegan, daftar kesalahan yang pernah kejadian |
 | `skill/fiqh-in-motion/template/mesin/` | Karakter, ruangan, tekstur, cahaya, balon, kartu hadis, penyusun video |
 | `skill/fiqh-in-motion/template/contoh-bersin/` | Episode contoh "Kok nggak didoain?" |
@@ -22,23 +22,22 @@ Tidak disertakan: rekaman suara, video jadi, dokumen induk brand, dan kunci API.
 
 ## Yang dibutuhkan
 
-Claude Code, Blender 5.3, Python 3.12, FFmpeg, dan Edge atau Chrome (untuk teks Arab). Dites di Windows 11 dengan RAM 16 GB dan GPU 4 GB;
-versi lain, macOS, dan Linux belum dites. Untuk suara: ElevenLabs.
+Agen AI yang bisa menjalankan perintah dan melihat gambar (Claude Code, Codex, Cursor, Gemini CLI, atau lainnya), Blender 5.2 atau 5.3, Python 3.12, FFmpeg,
+dan Edge atau Chrome (untuk teks Arab). Untuk suara: akun ElevenLabs. Sudah dipakai di Windows 11 (RAM 16 GB, GPU 4 GB) dan Mac M4 Pro; di Linux baru gambar diam yang dites.
 
 ## Pasang
 
-Salin folder skill ke folder skill Claude Code, lalu mulai sesi baru.
-
-Windows (PowerShell):
-
-```powershell
+```bash
 git clone https://github.com/mvhamadiqbalriv/fiqhinmotion-skills
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse fiqhinmotion-skills\skill\fiqh-in-motion "$HOME\.claude\skills\"
-python -m pip install pillow numpy
+cd fiqhinmotion-skills
+python -m pip install -r requirements.txt
+cd skill/fiqh-in-motion/template
+python buat.py siap
 ```
 
-Setelah itu cukup bilang ke Claude: *"bikin episode Fikih Sehari-hari tentang ..."*
+`siap` menyebut apa yang masih kurang. Setelah itu buka folder repo ini di agenmu dan bilang: *"bikin episode Fikih Sehari-hari tentang ..."*
+Petunjuk untuk semua agen ada di [`AGENTS.md`](AGENTS.md); `CLAUDE.md` dan `GEMINI.md` hanya menunjuk ke sana. Skill dipakai langsung dari repo, jadi cukup `git pull`
+untuk mendapat versi terbaru. Kalau dulu pernah menyalin skill ini ke `~/.claude/skills`, hapus salinan itu supaya tidak terpakai yang lama.
 
 ## Coba dulu tanpa suara
 
@@ -46,25 +45,33 @@ Dari folder `skill/fiqh-in-motion/template`:
 
 ```powershell
 python buat.py contoh-bersin cek 0.7,1.5,12.2,20.3
+python buat.py contoh-bersin cek semua
 ```
 
-Hasilnya `contoh-bersin/hasil/cek/lembar.png`. Untuk video penuh jalankan `render`, lalu `video` (sekitar 20 menit di komputer di atas).
+Hasilnya `contoh-bersin/hasil/cek/lembar.png`. `cek semua` menggambar tiap shot, balon, dan transisi, jadi lebih lama. Untuk video penuh jalankan `render`, lalu `video` (sekitar 20 menit di komputer di atas).
 
-## Validasi otomatis
+## Pemeriksa dan gerbang
 
-Sebelum merekam atau merender, jalankan validator ringan dari root repo. Validator
-ini tidak menggantikan review sumber fikih. Ia memeriksa struktur episode, jumlah
-kata terhadap `suara/waktu.json`, urutan timestamp, syntax Python, dan durasi
-timeline.
+`buat.py` memeriksa isi episode sebelum `lapisan`, `cek`, `render`, dan `video`, lalu berhenti kalau ada yang salah: teks Arab dan nomor hadis
+dibandingkan dengan `kartu-sumber.md`, frasa dan artinya dengan naskah, balon dengan dialog, dan kata dengan `suara/waktu.json`.
+Pemeriksa ini tidak menilai hukumnya. Review ahli fikih opsional: kalau kosong, render, jadwal, dan unggah tetap jalan.
+
+`render` dan `video` juga butuh persetujuan yang tercatat di `persetujuan.json`. Catat hanya setelah orangnya bilang ya:
 
 ```bash
-python3 tools/validate_episode.py skill/fiqh-in-motion/template/contoh-bersin episode/*
-python3 tools/validate_episode.py --json episode/bau > hasil-validasi.json
+python buat.py nama-episode setuju naskah "Nama"    # gerbang 1, sebelum rekam suara
+python buat.py nama-episode setuju gambar "Nama"    # gerbang 2, setelah melihat lembar cek
+python buat.py nama-episode setuju fikih "Nama"     # opsional, kalau ada reviewer fikih
 ```
 
-Status `OK` berarti berkas konsisten secara teknis. Peringatan tentang review
-fikih, suara, atau durasi tetap harus diselesaikan di gate yang dijelaskan di
-`skill/fiqh-in-motion/references/cek-sebelum-render.md`.
+Kalau isinya berubah setelah disetujui, persetujuan itu gugur dan harus diminta lagi. `unggah/satuklip.py jadwal` menolak episode yang isinya salah atau yang persetujuan naskah atau gambarnya gugur.
+
+Untuk memeriksa semua episode tanpa Blender, dari akar repo (dijalankan otomatis di tiap pull request):
+
+```bash
+python3 tools/validate_episode.py episode/* skill/fiqh-in-motion/template/contoh-bersin
+python3 -m unittest discover tests
+```
 
 ## Aturan utama: cek dulu, baru eksekusi
 
@@ -77,12 +84,8 @@ Daftar lengkapnya ada di [`cek-sebelum-render.md`](skill/fiqh-in-motion/referenc
 
 ## Bikin episode baru
 
-Salin `contoh-bersin` jadi folder baru di sebelahnya, lalu ubah berurutan:
+```bash
+python buat.py baru nama-episode bau
+```
 
-1. `kartu-sumber.md`: klaim, rujukan, status
-2. `lines.json`: dialog dan narasi
-3. `suara/`: rekaman per baris dan `waktu.json`
-4. `waktu.py`: jeda dan urutan shot
-5. `episode.json`: semua teks di layar, termasuk Arab dan balon
-6. `adegan.py`: gerak tubuh dan kamera
-7. `susun.py`: efek khusus cerita itu
+Folder baru muncul di `episode/`, disalin dari episode yang geraknya paling mirip. Urutan pengerjaan dan titik persetujuannya ada di [`AGENTS.md`](AGENTS.md).

@@ -19,7 +19,7 @@ from layar import suasana
 TURUN = 135  # judul_besar berpusat di y 330
 
 slug, gambar, detik, keluar = sys.argv[1:]
-judul = json.loads((AKAR / "episode" / slug / "episode.json").read_text())["judul"]
+judul = json.loads((AKAR / "episode" / slug / "episode.json").read_text(encoding="utf-8"))["judul"]
 im = suasana(Image.open(gambar).convert("RGB").resize((G.W, G.HH), Image.LANCZOS), float(detik)).convert("RGBA")
 lapis = G.blank()
 lapis.alpha_composite(G.judul_besar("A", judul).crop((0, 0, G.W, G.HH - TURUN)), (0, TURUN))
