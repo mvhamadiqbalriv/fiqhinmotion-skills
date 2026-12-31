@@ -34,6 +34,8 @@ class Isi(Dasar):
 
     def test_nomor_label(self): self.ubah("episode.json", lambda q: q["sumber"].update(label="Sahih al-Bukhari no. 9999")); self.gagal("nomor di label")
     def test_nomor_semua(self): self.ubah("episode.json", lambda q: q["sumber"].update(label="Sahih al-Bukhari no. 9999", angka="9999")); self.gagal("9999 tidak ada di kartu")
+    def test_kata_n1(self): self.ubah("episode.json", lambda q: q["pembuka_hadis"][2].update(kata=40)); self.gagal("n1 cuma 16 kata"); self.gagal("diucapkan di kata 15")
+    def test_kata_angka(self): self.ubah("episode.json", lambda q: q["sumber"].update(kata_no=16)); self.gagal("sumber.kata_no = 16")
     def test_kitab(self): self.ubah("episode.json", lambda q: q["sumber"].update(label="Sahih Muslim no. 2489", pita="Sahih Muslim")); self.gagal("tidak menyebut")
     def test_arab_lain(self): self.ubah("episode.json", lambda q: q["hadis"][0].update(ar="هذا نص غلط")); self.gagal("teks Arab frasa 1")
     def test_satu_harakat(self): self.ubah("episode.json", lambda q: q["hadis"][1].update(ar=q["hadis"][1]["ar"].replace("يَقْرُنَ", "يَقْرِنَ"))); self.gagal("teks Arab frasa 2")
@@ -79,12 +81,13 @@ class Cocok(Dasar):
 
     def test_benda(self):
         self.assertEqual(C.benda("3 pisang goreng, piring; 2x gelas"), [(3, ["pisang", "goreng"]), (None, ["piring"]), (2, ["gelas"])]); self.assertEqual(C.benda("-"), [])
+        self.assertEqual(C.benda("1 pisang di lantai, lalu 1 pisang di tangan Dika")[1], (1, ["pisang", "di", "tangan", "dika"]))
         for n in ("pisang0", "pisang_goreng", "pisang_jatuh"): self.assertTrue(C.cocok(["pisang", "goreng", "di", "tangan"], n))
         self.assertFalse(C.cocok(["piring"], "pisang0"))
 
     def test_pelaku(self):
         for teks, mau in (("Dika dan Rafi makan kembali dengan tenang.", {("dika", "makan"), ("rafi", "makan")}), ("Dika meraih, mengelap permukaannya, lalu memegangnya.", {("dika", "ambil"), ("dika", "usap"), ("dika", "pegang")}),
-                          ("Dika dan Rafi berhenti makan.", set()), ("Rafi mempersilakan Dika mengambilnya.", set()), ("Dika mengangkat pisang yang sudah dibersihkan.", set()), ("Pisang diambil oleh Rafi.", {("rafi", "ambil")})):
+                          ("Dika bersiap mengambilnya.", set()), ("Dika dan Rafi berhenti makan.", set()), ("Rafi mempersilakan Dika mengambilnya.", set()), ("Dika mengangkat pisang yang sudah dibersihkan.", set()), ("Pisang diambil oleh Rafi.", {("rafi", "ambil")})):
             with self.subTest(teks): self.assertEqual(C.pelaku(teks), mau)
 
     def test_beda_dan_isi(self):

@@ -47,8 +47,11 @@ def suap(mulai, tangan="R", lama=1.0):
     return ubah(mulai, .5, **{tangan: MULUT, "nod": 8}) + ubah(mulai + lama, .5, **{tangan: "rest", "nod": 2})
 
 
-def pungut(mulai, titik, tangan="R", lean=17, yaw=38):
-    """Tangan menuju titik di ruangan, mengambil, lalu kembali ke depan dada. Bendanya di LETAK pindah ke tangan di mulai + 0,6."""
+def pungut(mulai, titik, tangan="R", lean=None, yaw=None):
+    """Tangan menuju titik di ruangan, mengambil, lalu kembali ke depan dada. Bendanya di LETAK pindah ke tangan di mulai + 0,6.
+    lean dan yaw dikosongkan: badan membungkuk, berputar, dan (kalau berdiri) menekuk lutut secukupnya sampai tangannya sampai."""
+    if lean is None: return [(mulai, .5, "jangkau", (tuple(titik), tangan, yaw)), *ubah(mulai, .5, **{tangan: RUANG(titik, (-.3, .3, -.9))}), *ubah(mulai + .75, .55, **{tangan: PEGANG})]
+    if yaw is None: yaw = 38
     return ubah(mulai, .5, **{tangan: RUANG(titik, (-.3, .3, -.9)), "lean": lean, "yaw": yaw}) + ubah(mulai + .75, .55, **{tangan: PEGANG, "lean": 0, "yaw": 14})
 
 
@@ -56,6 +59,26 @@ def bersihkan(mulai, lama=1.6):
     """Benda di tangan kanan diusap tangan kiri di depan dada, bolak-balik, sambil menunduk melihatnya."""
     a, b = (BADAN((-.18 + x, 1.22, 3.78), (-.80, .45, -.10), (0, .1, -1)) for x in (-.16, .22)); n = max(2, round(lama / .4))
     return ubah(mulai, .35, R=PEGANG, L=a, nod=17) + [k for i in range(n) for k in ubah(mulai + .35 + i * .3, .28, L=b if i % 2 == 0 else a)] + ubah(mulai + .4 + n * .3, .4, L="rest", nod=4)
+
+
+def kurang(nm, tangan, titik, at, lean, yaw):
+    """Sisa jarak (satuan) antara tangan yang sudah lurus dan titiknya; 0 kalau sampai. at = letak badan (x, y, z)."""
+    s = 1 if tangan == "R" else -1; hip = V((0, 0, 2.3)); m = RX(-lean); k = .45 if TURUN else 1
+    if TURUN: m = RZ(yaw * (1 - k)) @ m
+    badan = M.Translation((at[0], at[1], at[2] - TURUN)) @ RZ(yaw * k).to_4x4() @ (M.Translation(hip) @ m.to_4x4() @ M.Translation(-hip)); h = V((-.3, .3, -.9)).normalized()
+    ke = badan.inverted(); q = K.aim((ke.to_3x3() @ h).normalized(), (ke.to_3x3() @ V((0, 0, -1))).normalized()); w = ke @ V(titik) - q @ V((s * GRIP.x, GRIP.y, GRIP.z))
+    return max(0, (w - V((s * .60, 0, 3.98))).length - (.71 + (.77 if nm == "dika" else .93)))
+
+
+def bungkuk(nm, a, r):
+    """Ganti tiap 'jangkau' dari pungut() dengan lean, yaw, dan tekuk lutut yang paling kecil tapi sampai."""
+    hasil = [x for x in r if x[2] != "jangkau"]
+    for mulai, lama, _n, (titik, tangan, yaw) in [x for x in r if x[2] == "jangkau"]:
+        kini = lambda k: track(mulai, [(0, 0, float(a.get(k, AWAL[k])))] + sorted((p, d, float(v)) for p, d, n, v in hasil if n == k)); at = [kini(k) for k in "xyz"]; dari = kini("yaw")
+        coba = [(kurang(nm, tangan, titik, (*at[:2], at[2] + z), l, y) > .1, z, l + .25 * abs(y - dari), l, y) for z in ((0,) if TURUN else (0, -.32)) for l in range(0, 87, 3) if z == 0 and (TURUN or l <= 45) or z and l >= 40 for y in ([yaw] if yaw is not None else [dari, *range(-60, 61, 10)])]
+        _k, z, _b, l, y = min(coba) if not all(c[0] for c in coba) else min(coba, key=lambda c: kurang(nm, tangan, titik, (*at[:2], at[2] + c[1]), c[3], c[4])); turun = dict(z=at[2] + z, **(dict(kR=-26, kL=34) if tangan == "R" else dict(kR=34, kL=-26))) if z else {}
+        hasil += ubah(mulai, lama, lean=l, yaw=y, nod=-18 if l > 40 else 12, **turun) + ubah(mulai + .75, .55, lean=0, yaw=dari, nod=6, **({"z": at[2], "kR": 0, "kL": 0} if z else {}))
+    return hasil
 
 
 def frasa(i): return T.phrases("n2")[i][1] - SH["hadis"]
@@ -83,7 +106,7 @@ def otomatis(s, nm):
         if s == "hadis":
             for j, (_f, a, z) in enumerate(T.phrases("n2")):       # tiap frasa satu orang membuka tangan, yang lain menoleh dan mengangguk
                 a -= mulai; z -= mulai; giliran = (j % 2 == 0) == (q > 0); dalam = "L" if q > 0 else "R"; diam = TANGAN_L() if q > 0 else TANGAN_R()
-                if giliran: r += ubah(a, .45, **{dalam: ("open", "ajak")[j // 2 % 2]}, turn=q * 15, tilt=q * 7, nod=2, yaw=q * 22, lean=5) + ubah(max(a + 1.0, z - .1), .45, **{dalam: diam}, nod=8, lean=2)
+                if giliran: r += ubah(a, .45, **{dalam: ("open", "ajak")[j // 2 % 2]}, turn=q * 15, tilt=q * 7, nod=2, yaw=q * 22, lean=5) + ubah(max(a + 1.0, z - .1), .45, **{dalam: diam}, nod=8, lean=2) + ([] if q > 0 or TURUN else ubah(a, .45, L="rest") + ubah(max(a + 1.0, z - .1), .45, L=TANGAN_L()))
                 else: r += ubah(a + .1, .45, turn=q * 20, tilt=q * 3, yaw=q * 12) + ubah(a + .6, .25, nod=17) + ubah(a + .95, .3, nod=7) + ubah(max(a + 1.6, z - .5), .25, nod=15) + ubah(max(a + 1.9, z - .2), .3, nod=8)
         return dict(x=q * X, R=TANGAN_R(), L=TANGAN_L(), yaw=q * 14, turn=q * 4, nod=9, tilt=q * 3, lean=3), r
     a, r = dict(x=q * X, yaw=q * (10 if dekat else 24), turn=q * (4 if dekat else 6), nod=1, tilt=q * 3), []
@@ -108,7 +131,7 @@ def siap(LATAR, GERAK, KAMERA, LETAK, benda=None):
     for s in SH:
         for nm in ("dika", "rafi"):
             a, r = otomatis(s, nm); g = GERAK.get(s, {}).get(nm)
-            if g: a, r = {**a, **g[0]}, g[1]
+            if g: a, r = {**a, **g[0]}, bungkuk(nm, {**a, **g[0]}, g[1])
             if TURUN: a = {k: "paha" if v == "rest" else v for k, v in a.items()}; r = [(*x[:3], "paha" if x[3] == "rest" else x[3]) for x in r]
             for k in {*a, *(x[2] for x in r)} - set(AWAL): sys.exit(f"GERAK {s} {nm}: tidak mengenal {k}. Pilihan: {', '.join(AWAL)}")
             for v in [a.get("R"), a.get("L"), *(x[3] for x in r if x[2] in "RL")]:

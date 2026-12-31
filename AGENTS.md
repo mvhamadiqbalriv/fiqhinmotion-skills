@@ -39,7 +39,7 @@ Semua perintah lewat `skill/fiqh-in-motion/template/buat.py`. Jalankan tanpa arg
 - **`cocok.md` diisi dari gambarnya, bukan dari naskah atau kode.** Tulis siapa melakukan apa. `tidak` itu jawaban yang berguna; `ya` yang salah membuat pemilik menyetujui gambar yang keliru.
 - **Jangan mencatat persetujuan yang tidak pernah diucapkan orangnya.** Jangan menyunting `persetujuan.json` dengan tangan.
 - Kalau `buat.py` berhenti, perbaiki penyebabnya. Jangan membuat skrip render sendiri, mengubah pemeriksa supaya lolos, atau menambah nama ke `KHUSUS`.
-- `[OK]` dari `periksa` hanya soal naskah, teks, dan sumber. Gerak dinilai lewat `cek semua`: lihat gambarnya, lalu baca catatan `PENGAWAS GERAK` di akhirnya. Catatan yang tidak diperbaiki **disebutkan ke pemilik**, jangan didiamkan.
+- `[OK]` dari `periksa` hanya soal naskah, teks, dan sumber. Gerak dinilai lewat `cek semua`: lihat gambarnya, lalu bereskan daftar `HARUS DIBERESKAN` di akhirnya, baik yang diawali `gerak` maupun `naskah`. Catatan yang tidak diperbaiki **disebutkan ke pemilik**, jangan didiamkan.
 - Teks hadis, nomor, dan derajat **disalin dari halaman yang benar-benar dibuka**, tidak pernah dari ingatan. Yang belum dibuka ditulis `Belum dicek`.
 - Nabi dan para sahabat tidak pernah digambarkan.
 - Jangan commit kunci API, rekaman, atau video.

@@ -199,6 +199,18 @@ def cek_hadis(q, baris, kartu, err, warn):
         if f != kata(" ".join(h["arti"])): err.append(f"arti di kartu hadis frasa {i} beda dari yang dibacakan narator (n2)")
 
 
+def cek_kata_n1(q, baris, err, warn):
+    """Nomor kata di sumber dan pembuka_hadis menunjuk kata n1 yang memang ada, dan tulisannya sama dengan ucapannya."""
+    n1 = [kata(w) for w in baris.get("n1", "").replace("|", " ").split()]; s = q["sumber"]
+    for apa, i in [(f"sumber.{k}", i) for k in ("kata_pita", "kata_no", "kata_angka") if k in s for i in (s[k] if isinstance(s[k], list) else [s[k]])]:
+        if not 0 <= i < len(n1): err.append(f"{apa} = {i}, padahal n1 cuma {len(n1)} kata (0 sampai {len(n1) - 1}); hitung ulang dari 0")
+    for p in q["pembuka_hadis"]:
+        if "kata" not in p: continue
+        i, teks = p["kata"], kata(" ".join(p["teks"])); ada = next((j for j, w in enumerate(n1) if teks and w == teks[:len(w)] and w), None); saran = f'; "{" ".join(p["teks"])}" diucapkan di kata {ada}' if ada is not None else ""
+        if not 0 <= i < len(n1): err.append(f"pembuka_hadis.kata = {i}, padahal n1 cuma {len(n1)} kata (0 sampai {len(n1) - 1}){saran}")
+        elif n1[i] != teks[:len(n1[i])]: warn.append(f'pembuka_hadis.kata = {i} menunjuk "{" ".join(n1[i])}", bukan "{" ".join(p["teks"])}"{saran}')
+
+
 def cek_balon(q, baris, timing, g, khusus, err):
     shot = {n for n, _, _ in (g or {}).get("SHOTS") or []}
     for b in q["balon"]:
@@ -296,7 +308,7 @@ def periksa(akar):
         except RuntimeError as x: err.append(f"waktu.py gagal dijalankan: {x}")
         if kata(" ".join(q["judul"])) != kata(q["judul_kecil"]): err.append("judul dan judul_kecil berbeda")
         if q["tanda"] != "@fiqhinmotion": err.append("tanda air harus @fiqhinmotion")
-        q["pembuka_hadis"]; cek_hadis(q, baris, kartu, err, warn); cek_kartu_naskah(akar, q, err); cek_balon(q, baris, timing, g, khusus, err)
+        cek_kata_n1(q, baris, err, warn); cek_hadis(q, baris, kartu, err, warn); cek_kartu_naskah(akar, q, err); cek_balon(q, baris, timing, g, khusus, err)
         if not khusus: cek_balon_muat(q, err)
     except (KeyError, TypeError, AttributeError, IndexError) as x: err.append(f"isi JSON tidak lengkap atau salah bentuk: {type(x).__name__} {x}")
     buka = klaim_terbuka(kartu)

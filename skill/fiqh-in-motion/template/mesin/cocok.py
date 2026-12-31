@@ -11,7 +11,7 @@ ANGKA = {"sebuah": 1, "sebutir": 1, "sepotong": 1, "selembar": 1, "sepiring": 1,
 TOKOH = ("dika", "rafi")
 AKSI = {"makan": r"(?:di|me)?makan(?:nya)?|menyantap\w*|menggigit\w*|menyuap\w*|(?:di|me)?minum(?:nya)?", "ambil": r"mengambil\w*|diambil\w*|memungut\w*|dipungut\w*|meraih\w*",
         "pegang": r"memegang\w*|dipegang\w*|menggenggam\w*|membawa\w*", "usap": r"mengusap\w*|diusap\w*|mengelap\w*|dilap\w*|membersihkan\w*|dibersihkan\w*"}
-BUKAN = re.compile(r"\b(tidak|tak|belum|jangan|nggak|enggak|mau|ingin|hendak|akan|sebelum|tanpa|batal|hampir|menyuruh|mengajak|melarang|mempersilakan|meminta|berhenti|selesai|sesudah|setelah|sudah|telah)\b")
+BUKAN = re.compile(r"\b(tidak|tak|belum|jangan|nggak|enggak|mau|ingin|hendak|akan|sebelum|tanpa|batal|hampir|menyuruh|mengajak|melarang|mempersilakan|meminta|berhenti|selesai|sesudah|setelah|sudah|telah|bersiap|siap|bersiap-siap)\b")
 
 
 def benda(isi):
@@ -19,6 +19,7 @@ def benda(isi):
     r = []
     for x in re.split(r"[,;]|\bdan\b", re.sub(r"\([^)]*\)", " ", isi.casefold())):
         k = [w for w in re.findall(r"[^\W_]+", x) if w not in ("buah", "butir", "potong", "lembar")]; n = None
+        while k and k[0] in ("lalu", "kemudian", "terus", "sisa", "tetap", "masih", "tinggal"): k.pop(0)
         for w in list(k):
             if w in ANGKA or re.fullmatch(r"x?\d+x?", w): n = ANGKA.get(w) or int(w.strip("x")); k.remove(w); break
         if k: r.append((n, k))
