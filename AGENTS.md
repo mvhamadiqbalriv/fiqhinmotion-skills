@@ -7,7 +7,7 @@ Repo ini membuat Shorts *Fikih Sehari-hari* (@fiqhinmotion): Dika dan Rafi versi
 Sebelum mengerjakan episode, baca **seluruhnya**, berurutan:
 1. `skill/fiqh-in-motion/SKILL.md`: alur kerja dan larangan
 2. `skill/fiqh-in-motion/references/selera.md`: yang disukai dan pernah ditolak pemilik
-3. `skill/fiqh-in-motion/references/karakter.md`: penampilan, sifat, dan gambar acuan tiap tokoh. Hanya Dika dan Rafi yang sudah tetap; tokoh lain dipakai setelah pemilik setuju
+3. `skill/fiqh-in-motion/references/karakter.md`: penampilan, sifat, dan gambar acuan tiap tokoh. Semua tokoh di sana boleh dipakai; tokoh di luar daftar perlu persetujuan pemilik
 4. Berkas `references/` lain saat sampai di langkahnya (SKILL.md menyebut yang mana)
 
 Pakai skill langsung dari repo ini. Jangan memakai salinan lama di folder skill komputer.

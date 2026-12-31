@@ -8,6 +8,7 @@ WOOD = ("#B98357", "#A06C45", "#7A4F33", "#C79A70", "#C99A6E", "#C39367")
 KAIN = {"#C99760": "twill", "#9BA383": "garis", "#6F6C55": "twill", "#CFAE8C": "twill", "#F1E4CC": "halus", "#B49A84": "rajut", "#97806C": "rajut", "#94705A": "halus", "#5A4133": "beludru", "#F3E6CF": "garis"}
 LUAR = ("#F6F0D2", "#A9B98A", "#93A877", "#BCC99B")                 # langit dan pohon di jendela tetap menyala
 SUN = V((.52, -.95, -.40))                                  # cahaya utama datang dari sisi jendela (kanan layar)
+TOKOH = ("dika", "rafi")                                    # awalan nama yang mendapat bahan karakter; pemeran.py menambah isinya
 RIM = V((-.72, -.42, .55)).normalized()
 
 
@@ -121,13 +122,13 @@ def build():
     A.room, r0 = (lambda: (r0(), extras())), A.room
     A.build()
     who = lambda o: (o.name if not o.parent else who(o.parent))
+    tokoh = lambda o: who(o).startswith(TOKOH) and not o.name.endswith("_bayang")      # bayangan di lantai ikut bahan ruangan
     char, room = set(), set()
     for o in bpy.data.objects:
         if o.type != "MESH": continue
-        w = who(o)
-        for m in o.data.materials: (char if w.startswith(("dika", "rafi")) else room).add(m)
+        for m in o.data.materials: (char if tokoh(o) else room).add(m)
     # kayu dipisah menurut arah serat
-    for o in [o for o in bpy.data.objects if o.type == "MESH" and not who(o).startswith(("dika", "rafi"))]:
+    for o in [o for o in bpy.data.objects if o.type == "MESH" and not tokoh(o)]:
         m = o.data.materials[0]
         if any(m.name.startswith(p + c) for c in WOOD for p in ("", "flat")):
             d = [max(v.co[i] for v in o.data.vertices) - min(v.co[i] for v in o.data.vertices) for i in range(3)]; ax = "XYZ"[d.index(max(d))]
