@@ -101,7 +101,7 @@ The Shorts buttons cover the right side and roughly the bottom fifth: keep words
 - [ ] The thing the line talks about is really in the picture: the sandal, the hand, the door
 - [ ] Bubble tail ends at the right head and covers no face, hands or hat
 - [ ] Who eats or drinks really holds something, and nothing moves by itself between two pictures
-- [ ] `cocok.md` is filled for every line, from the pictures and not from the code
+- [ ] `cocok.md` is filled for every line, from the pictures and not from the code: who does what, one by one. "Both eat" is wrong when one of them only sits there
 - [ ] Nobody cut off at the edge, no empty wall without a reason
 - [ ] Hands: number and direction of fingers, no arm through the body
 - [ ] Hat on the right head in every shot

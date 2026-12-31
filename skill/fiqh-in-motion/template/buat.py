@@ -162,8 +162,11 @@ if __name__ == "__main__":
     if c == "setuju":
         if len(a) < 2: sys.exit(__doc__)
         if a[0] == "gambar" and catat(e + "/hasil/cek/sidik.txt") != P.sidik(e, "gambar"): sys.exit("Belum ada lembar cek untuk isi yang sekarang. Jalankan 'cek semua', tunjukkan lembarnya, baru catat persetujuan.")
+        if a[0] == "naskah":
+            r = P.periksa(e)
+            if not r["ok"]: P.cetak(r); sys.exit("DITAHAN: perbaiki error di atas, lalu tunjukkan naskah yang benar ke pemilik.")
         if a[0] == "gambar":
-            x, beda = C.periksa(e)
+            P.jaga(e, ("naskah",)); x, beda = C.periksa(e)
             if x: sys.exit("DITAHAN: " + x)
             if beda: print("Yang ditulis tidak cocok dengan naskah; pastikan pemilik tahu sebelum menyetujui:"); [print("  - " + b) for b in beda]
         P.setujui(e, a[0], a[1], a[2].split(",") if len(a) > 2 else ()); print(f"Tercatat: {a[0]} disetujui {a[1]}."); sys.exit(0)
@@ -184,10 +187,14 @@ if __name__ == "__main__":
     elif c == "cek":
         lapisan(e); d = e + "/hasil/cek"; os.makedirs(d, exist_ok=True); ts = ["%.2f" % t for t in P.waktu_cek(e, a[0] if a else "semua")]; print(len(ts), "gambar diam:", ",".join(ts))
         [os.remove(f) for f in glob.glob(d + "/s*.png") + glob.glob(d + "/sidik.txt")]
-        diam = [[d, "still", ",".join(ts[i::n])] for i in range(n) if ts[i::n]]; f = awas(e, diam) if not a or "semua" in a[0] else jalan(e, diam, 50); py(e, "susun.py", "cek", d, d + "/lembar.png"); catat(d + "/sidik.txt", P.sidik(e, "gambar")); print(d + "/lembar.png")
+        bagi = lambda w: [[d, "still", ",".join(w[i::n])] for i in range(n) if w[i::n]]; f = awas(e, bagi(ts)) if not a or "semua" in a[0] else jalan(e, bagi(ts), 50)
+        if f and (lagi := C.momen(e, [float(t) for t in ts])): print("momen penting yang belum terpotret:", ",".join(lagi)); jalan(e, bagi(lagi), 50); ts = sorted(ts + lagi, key=float)
+        py(e, "susun.py", "cek", d, d + "/lembar.png"); catat(d + "/sidik.txt", P.sidik(e, "gambar")); print(d + "/lembar.png")
         if f:
             cetak_awas(f); beda = C.lembar(e, [float(t) for t in ts])
-            if P.tabel_naskah(e): print(f"NASKAH DAN GAMBAR: {len(beda)} benda tidak cocok"); [print("  - " + b) for b in beda]; print(f"Sekarang buka lembar.png dan isi kolom terakhir di {d}/cocok.md, satu per satu tiap baris, sebelum menunjukkan storyboard ke pemilik.")
+            if P.tabel_naskah(e): print(f"NASKAH DAN GAMBAR: {len(beda)} hal tidak cocok"); [print("  - " + b) for b in beda]; print(f"Sekarang buka lembar.png dan isi kolom terakhir di {d}/cocok.md, satu per satu tiap baris, sebelum menunjukkan storyboard ke pemilik.")
+            x = P.status(e, "naskah")
+            if x and "berubah" in x: print(f"NASKAH BERUBAH sesudah disetujui. Sebutkan perubahannya ke pemilik dan minta persetujuan lagi.\n  - {x}")
     elif c == "awas": cetak_awas(awas(e))
     elif c == "gerak":
         d = e + "/hasil/gerak"; os.makedirs(d, exist_ok=True); [os.remove(f) for f in glob.glob(d + "/g*.png")]; fps = float(a[0]) if a else 4; x, y = map(float, a[1].split("-")) if len(a) > 1 else (0, P.garis_waktu(e)["END"])

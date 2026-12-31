@@ -31,7 +31,8 @@ def rentang(titik):
     return r
 
 
-TERLIHAT = []
+TERLIHAT, ADA, PEGANG_T, MOMEN = [], [], [], []
+PUNYA_LETAK = "panggung" in sys.modules and isinstance(globals().get("LETAK"), dict)
 
 
 def awasi():
@@ -51,12 +52,13 @@ def awasi():
                 g = tangan[nm, d]; letak.append(badan @ g)
                 if (g - h @ MULUT_DI).length < .62 and not buku: mulut.setdefault((nm, d), []).append(t)
             jejak[nm].append((t, buku, shot_di(t), [ob[nm].matrix_world.translation.copy()] + letak))
-        semua[-1]["@"] = tangan; sc = bpy.context.scene; nama = set()
+        semua[-1]["@"] = tangan; sc = bpy.context.scene; nama = set(); ada = set()
         for o in bernama:
-            if not o.hide_render and (n := akar(o)).name not in nama:
+            if not o.hide_render and (n := akar(o)).name not in ada:
+                ada.add(n.name)
                 x, y, z = world_to_camera_view(sc, sc.camera, n.matrix_world.translation)
-                if 0 < x < 1 and 0 < y < 1 and z > 0: nama.add(n.name)
-        TERLIHAT.append((t, sorted(nama)))
+                if -.04 < x < 1.04 and -.04 < y < 1.04 and z > 0: nama.add(n.name)
+        TERLIHAT.append((t, sorted(nama))); ADA.append((t, sorted(ada))); PEGANG_T.append((t, S.dipegang(t) if PUNYA_LETAK else {}))
     # benda yang pernah pindah atau hilang
     ikut = [o for o in benda if len({p[o.name][1] for p in semua}) > 1 or max((p[o.name][0] - semua[0][o.name][0]).length for p in semua) > .05]
     dekat = lambda p, n: next((k for k, g in p["@"].items() if (p[n][0] - g).length < .75), None); lompat = {}; ganti = {}
@@ -83,7 +85,18 @@ def awasi():
     for (nm, d), titik in mulut.items():
         for x, y in rentang(titik):
             ada = any((semua[i][o.name][0] - semua[i]["@"][nm, d]).length < .9 and semua[i][o.name][1] for i, t in enumerate(ts) if x <= t <= y for o in benda)
+            if ada and y - x >= .2 and PUNYA_LETAK and nm in {v for t, p in PEGANG_T if x - .15 <= t <= y for v in p.values()}: MOMEN.append((round(x + .15, 2), nm, "makan"))
             if not ada and y - x >= .2: hasil.append(f"detik {x:.1f}-{y:.1f}: tangan {nm} di mulut tanpa benda; kalau sedang makan atau minum, bendanya tidak kelihatan")
+    # momen yang harus ikut dipotret dan dicocokkan dengan naskah: mengambil, melepas, mengusap
+    for (t0, p), (t1, r) in zip(PEGANG_T, PEGANG_T[1:]):
+        if shot_di(t0) != shot_di(t1): continue
+        for n in {*p, *r}:
+            if p.get(n) != r.get(n): MOMEN.append((round(t1 + (.05 if n in r else .15), 2), r.get(n) or p[n], "ambil" if n in r else "lepas"))
+    for nm in jejak if PUNYA_LETAK else ():
+        jarak = lambda i: semua[i]["@"][nm, "R"] - semua[i]["@"][nm, "L"]
+        for x, y in rentang([t for i, t in enumerate(ts) if nm in PEGANG_T[i][1].values() and jarak(i).length < 1.0]):
+            i, j = round(x / LANGKAH), round(y / LANGKAH); jalan = sum((jarak(k + 1) - jarak(k)).length for k in range(i, j))
+            if y - x >= .6 and jalan > .8: MOMEN.append((round((x + y) / 2, 2), nm, "usap"))
     # diam: tangan, kepala, dan badan hampir tidak bergerak
     diam = []; i = 0
     beda = lambda p, r: max((a - b).length for a, b in zip(p[3], r[3]))
@@ -97,6 +110,6 @@ def awasi():
 
 
 mulai = time.time(); r = awasi()
-with open(a[1][:-4] + ".json", "w", encoding="utf-8") as f: json.dump({"benda": list(LETAK) if "panggung" in sys.modules and isinstance(globals().get("LETAK"), dict) else [], "terlihat": TERLIHAT}, f)
+with open(a[1][:-4] + ".json", "w", encoding="utf-8") as f: json.dump({"benda": list(LETAK) if PUNYA_LETAK else [], "terlihat": TERLIHAT, "ada": ADA, "pegang": PEGANG_T, "momen": sorted(MOMEN)}, f)
 with open(a[1], "w", encoding="utf-8", newline="\n") as f: f.write("\n".join(r) + "\n" if r else "")
 print("SELESAI pengawas gerak;", len(r), "catatan;", round(time.time() - mulai, 1), "detik")

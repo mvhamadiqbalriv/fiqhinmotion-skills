@@ -184,6 +184,17 @@ def tempat(di):
     kaki = di[1].startswith("kaki"); return bpy.data.objects[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ M.Translation((0, 0, 0) if kaki else GRIP)
 
 
+def dipegang(t):
+    """{benda: tokoh yang memegangnya} menurut LETAK."""
+    r = {}
+    for n, d in _["LETAK"].items():
+        di = None
+        for s, a, w in d:
+            if t >= SH[s] + a - 1e-6: di = w
+        if di and isinstance(di[0], str) and not di[1].startswith("kaki"): r[n] = di[0]
+    return r
+
+
 def jatuh(l, m):
     """Lama jatuh (detik) kalau tempat barunya kira-kira tepat di bawah tempat lama; kalau tidak, 0 dan bendanya melompat."""
     d = l.translation - m.translation; return .12 + .25 * d.z ** .5 if d.z > DEKAT and d.xy.length < 1.6 else 0

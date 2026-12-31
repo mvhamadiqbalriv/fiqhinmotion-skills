@@ -22,6 +22,8 @@ where it was checked, status. Leave the reviewer's decision empty; the review is
 ## On screen
 - Arabic as real text with harakat, copied from the checked source, never retyped from memory. In `episode.json` keep every character, also the
   quotation marks and dashes; only `<b>` may be added for colour.
+- Split the hadith where the meaning allows it, in the script, before the yes. The words read and shown with a phrase must translate the Arabic of that phrase: "then eat it" may not appear while `وَلْيَأْكُلْهَا` comes one card later.
+  If the Indonesian order differs, join the two phrases or change the translation. The machine only checks that the screen equals the approved table; whether the pairs fit is your work, and you say so when you show the script.
 - Show the book and number. Mark `Penggalan hadis` when it is a part, and `terjemahan kerja` when it is your own translation.
 - The generic book has lines, not letters. Never call it a manuscript.
 - Nothing may cover "Allah", "Rasulullah" or the Arabic, not even for a moment during a transition.

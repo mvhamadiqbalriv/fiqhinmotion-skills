@@ -13,6 +13,8 @@ from unittest import mock
 AKAR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(AKAR / "skill/fiqh-in-motion/template/mesin"))
 import periksa as P
+sys.path.insert(0, str(AKAR / "tests"))
+import isi_kartu
 import suara as S
 
 
@@ -29,7 +31,7 @@ class Alur(unittest.TestCase):
                 r = self.buat("baru", "uji-" + d, d, *["salin"] * (d != "dasar")); self.assertEqual(r.returncode, 0, r.stderr); e = self.akar / "episode" / ("uji-" + d)
                 self.assertFalse((e / "persetujuan.json").exists()); self.assertIn("Belum dicek", P.baca(e / "kartu-sumber.md"))
                 self.assertEqual(self.buat("uji-" + d, "taksir").returncode, 0); err = P.periksa(e)["errors"]
-                self.assertTrue(err); self.assertTrue(all("Arab" in x or "tidak ada di kartu" in x for x in err), err)      # hanya kartu sumbernya yang masih kosong
+                self.assertTrue(err); self.assertTrue(all("Arab" in x or "tidak ada di kartu" in x for x in err), err); isi_kartu.isi(e)      # hanya kartu sumbernya yang masih kosong
                 self.assertIn("MESIN", P.baca(e / "adegan.py")); self.assertEqual(self.salinan(e), {"dasar": None}.get(d, d))      # gerak lama ketahuan
                 if d == "satu":
                     shutil.copy(self.akar / "episode/satu/kartu-sumber.md", e); r = self.buat("uji-satu", "cek", "semua"); self.assertNotEqual(r.returncode, 0); self.assertIn("masih milik episode satu", r.stderr)
@@ -43,7 +45,7 @@ class Alur(unittest.TestCase):
     def test_dasar(self):
         """Episode dari dasar/: ALUR yang salah ditolak dengan alasan, dan nomor atau jumlah frasa lain tetap jalan."""
         self.assertEqual(self.buat("baru", "uji", "dasar", "teras").returncode, 0); e = self.akar / "episode/uji"; self.assertTrue((e / "teras.py").is_file()); self.assertNotEqual(self.buat("baru", "uji2", "dasar", "bulan").returncode, 0)
-        shutil.copy(self.t / "contoh-bersin/kartu-sumber.md", e); self.assertEqual(self.buat("uji", "taksir").returncode, 0); self.assertEqual(P.periksa(e)["errors"], [])
+        shutil.copy(self.t / "contoh-bersin/kartu-sumber.md", e); self.assertEqual(self.buat("uji", "taksir").returncode, 0); self.assertIn("Kartu hadis masih kosong", " ".join(P.periksa(e)["errors"])); isi_kartu.isi(e); self.assertEqual(P.periksa(e)["errors"], [])
         self.assertIn("gerak bawaan", " ".join(P.periksa(e)["warnings"])); a = e / "adegan.py"; a.write_text(P.baca(a).replace("GERAK = {", 'GERAK = {"hadis": {},', 1), encoding="utf-8"); self.assertNotIn("gerak bawaan", " ".join(P.periksa(e)["warnings"]))
         g = P.garis_waktu(e); self.assertEqual([n for n, _, _ in g["SHOTS"]], ["dua1", "rafi1", "buku", "nomor", "rasul", "hadis", "dua2", "dika1", "rafi2", "dua3"]); self.assertTrue(all(a[1] < b[1] for a, b in zip(g["SHOTS"], g["SHOTS"][1:])))
         w = P.baca(e / "waktu.py")

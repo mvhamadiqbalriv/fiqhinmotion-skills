@@ -77,15 +77,45 @@ def detik(titik, g, timing):
     return g["T"][titik[0]] + timing[titik[0]]["words"][titik[1]][1]
 
 
-def tabel_naskah(akar):
-    """Baris tabel shot di naskah.md: [{shot, baris: [...], gambar, benda (kalau kolomnya ada)}]. Daftar kosong kalau tabelnya tidak ada."""
+def tabel(akar, wajib):
+    """Tabel di naskah.md yang kepalanya memuat semua kolom di wajib: [{kolom: isi}]."""
     p = Path(akar) / "naskah.md"; kepala, r = None, []
     for b in baca(p).splitlines() if p.is_file() else []:
         if not b.strip().startswith("|"): kepala = None; continue
         k = [x.strip() for x in b.strip().strip("|").split("|")]
-        if kepala is None: kepala = [x.casefold() for x in k] if {"baris", "gambar"} <= {x.casefold() for x in k} else []; continue
-        if kepala and not re.fullmatch(r"[-: |]+", b.strip()): d = dict(zip(kepala, k)); d["baris"] = re.findall(r"[a-z]\d+", d.get("baris", "")); d.setdefault("gambar", ""); r.append(d)
+        if kepala is None: kepala = [x.casefold() for x in k] if wajib <= {x.casefold() for x in k} else []; continue
+        if kepala and not re.fullmatch(r"[-: |]+", b.strip()): r.append({**dict.fromkeys(kepala, ""), **dict(zip(kepala, k))})
     return r
+
+
+def tabel_naskah(akar):
+    """Tabel shot: [{shot, baris: [...], gambar, benda (kalau kolomnya ada)}]. Daftar kosong kalau tabelnya tidak ada."""
+    return [{**d, "baris": re.findall(r"[a-z]\d+", d["baris"])} for d in tabel(akar, {"baris", "gambar"})]
+
+
+def tabel_kartu(akar):
+    """Tabel kartu hadis: [(Arab, terjemahan)], tanpa baris kosong."""
+    return [(d["arab"], next((v for k, v in d.items() if k.startswith("terjemahan")), "")) for d in tabel(akar, {"frasa", "arab"}) if d["arab"]]
+
+
+MUSTAHIL = ((r"ibu jari|jempol|menjentik\w*|\bjari (telunjuk|manis|tengah)", "jarinya tidak bisa digerakkan satu per satu"),
+            (r"tersenyum|senyum\w*|cemberut|berkedip|melotot|mengedip\w*|tertawa|ekspresi|raut|merengut", "tokohnya tanpa wajah"))
+
+
+def mustahil(gambar):
+    """Yang diminta kolom Gambar tapi tidak bisa dibuat."""
+    return [f"{m[0]} ({sebab})" for pola, sebab in MUSTAHIL for m in [re.search(pola, gambar.casefold())] if m]
+
+
+def cek_kartu_naskah(akar, q, err):
+    """Potongan hadis di layar harus persis yang disetujui pemilik di naskah.md: jumlah, Arab, dan pasangan artinya."""
+    if akar.name in KHUSUS or not (akar / "naskah.md").is_file() or not q["hadis"]: return
+    t = tabel_kartu(akar)
+    if not t: err.append("naskah.md: tabel Kartu hadis masih kosong; isi tiap frasa Arab bersama artinya, karena pasangan itu yang disetujui pemilik"); return
+    if len(t) != len(q["hadis"]): err.append(f"kartu hadis di naskah.md {len(t)} frasa, di episode.json {len(q['hadis'])}; potongannya harus sama dengan yang disetujui pemilik")
+    for i, ((ar, arti), h) in enumerate(zip(t, q["hadis"]), 1):
+        if arab(ar) != arab(h["ar"]): err.append(f"frasa hadis {i}: Arab di episode.json beda dari tabel Kartu hadis di naskah.md")
+        if kata(arti) != kata(" ".join(h["arti"])): err.append(f"frasa hadis {i}: arti di episode.json beda dari tabel Kartu hadis di naskah.md")
 
 
 def pindah_benda(akar, g):
@@ -161,7 +191,7 @@ def cek_hadis(q, baris, kartu, err, warn):
     sumber = arab(kartu)
     for i, h in enumerate(hd, 1):
         if not arab(h["ar"]) or arab(h["ar"]) not in sumber: err.append(f"teks Arab frasa {i} tidak sama dengan kartu-sumber.md")
-        if len(h["ar"].split()) > 6: warn.append(f"frasa Arab {i} lebih dari 6 kata; hurufnya jadi kecil, sebaiknya dipecah")
+        if len(h["ar"].split()) > 6: warn.append(f"frasa Arab {i} lebih dari 6 kata; hurufnya jadi kecil. Kalau dipecah, pecah di naskah.md dulu, Arab bersama artinya, sebelum naskah disetujui")
     if arab("".join(h["ar"] for h in hd)) not in sumber: err.append("urutan frasa Arab tidak sama dengan kartu-sumber.md, atau ada bagian yang hilang")
     frasa = [kata(p) for p in baris.get("n2", "").split("|")]
     if len(frasa) != len(hd): err.append(f"n2 punya {len(frasa)} frasa, episode.json.hadis punya {len(hd)}")
@@ -266,7 +296,7 @@ def periksa(akar):
         except RuntimeError as x: err.append(f"waktu.py gagal dijalankan: {x}")
         if kata(" ".join(q["judul"])) != kata(q["judul_kecil"]): err.append("judul dan judul_kecil berbeda")
         if q["tanda"] != "@fiqhinmotion": err.append("tanda air harus @fiqhinmotion")
-        q["pembuka_hadis"]; cek_hadis(q, baris, kartu, err, warn); cek_balon(q, baris, timing, g, khusus, err)
+        q["pembuka_hadis"]; cek_hadis(q, baris, kartu, err, warn); cek_kartu_naskah(akar, q, err); cek_balon(q, baris, timing, g, khusus, err)
         if not khusus: cek_balon_muat(q, err)
     except (KeyError, TypeError, AttributeError, IndexError) as x: err.append(f"isi JSON tidak lengkap atau salah bentuk: {type(x).__name__} {x}")
     buka = klaim_terbuka(kartu)
@@ -275,6 +305,8 @@ def periksa(akar):
     if (akar / "naskah.md").is_file() and "panggung" in baca(akar / "adegan.py"):
         tabel = tabel_naskah(akar); hilang = [k for k in urutan if k not in {b for t in tabel for b in t["baris"]}]
         if hilang: warn.append("naskah.md: tidak ada baris tabel untuk " + ", ".join(hilang))
+        for t in tabel:
+            for x in mustahil(t["gambar"]): warn.append(f"naskah.md baris {', '.join(t['baris'])}: {x} tidak bisa dibuat; ganti dengan gerak tubuh sebelum naskah disetujui")
         kosong = [", ".join(t["baris"]) or "?" for t in tabel if not t["gambar"] or not t.get("benda")]
         if kosong: warn.append('naskah.md: isi kolom Gambar dan Benda (misalnya "3 pisang, piring", atau "-") untuk ' + "; ".join(kosong))
     r["salinan"] = gerak_salinan(akar)
@@ -308,6 +340,15 @@ def sidik(akar, tahap):
     return hashlib.sha256(json.dumps(isi, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 
 
+def isi_naskah(akar):
+    """Semua yang dibaca pemilik saat menyetujui naskah: ucapan, gambar dan benda tiap baris, serta pasangan Arab dan arti."""
+    akar = Path(akar); L, q = baca_json(akar / "lines.json"), baca_json(akar / "episode.json"); r = {f"ucapan {k}": " ".join(kata(L["lines"][k])) for k in L["urutan"]}
+    for i, d in enumerate(tabel_naskah(akar), 1):
+        for apa in ("gambar", "benda"): r[f"{apa} {', '.join(d['baris']) or i}"] = " ".join(d.get(apa, "").split())
+    for i, h in enumerate(q["hadis"], 1): r[f"frasa hadis {i}"] = arab(h["ar"]) + " = " + " ".join(kata(" ".join(h["arti"])))
+    return r
+
+
 def persetujuan(akar):
     p = Path(akar) / "persetujuan.json"; return baca_json(p) if p.is_file() else {}
 
@@ -316,9 +357,12 @@ def status(akar, tahap):
     """None kalau persetujuan tahap ini masih berlaku; kalau tidak, alasannya."""
     s = persetujuan(akar).get(tahap)
     if not s or not s.get("oleh"): return f"{tahap}: belum disetujui"
-    try: sama = s.get("sidik") == sidik(akar, tahap)
+    beda = ""
+    try:
+        sama = s.get("sidik") == sidik(akar, tahap)
+        if "isi" in s: kini = isi_naskah(akar); ubah = [k for k in {**s["isi"], **kini} if s["isi"].get(k) != kini.get(k)]; sama = not ubah; beda = f": {', '.join(ubah)}"      # persetujuan lama hanya mencakup ucapan
     except (OSError, ValueError, KeyError): return f"{tahap}: isinya tidak bisa dibaca"
-    if not sama: return f"{tahap}: isinya berubah sejak disetujui {s['oleh']} ({s['tanggal']}), minta persetujuan lagi"
+    if not sama: return f"{tahap}: isinya berubah sejak disetujui {s['oleh']} ({s['tanggal']}), minta persetujuan lagi{beda}"
     buka = [k for k in klaim_terbuka(baca(Path(akar) / "kartu-sumber.md")) if k not in s.get("terima", [])]
     if tahap != "gambar" and buka: return f"{tahap}: klaim {', '.join(buka)} masih Belum dicek dan belum diterima"
 
@@ -327,6 +371,7 @@ def setujui(akar, tahap, oleh, terima=(), catatan=""):
     if tahap not in TAHAP: sys.exit("tahap harus salah satu dari: " + ", ".join(TAHAP))
     if not oleh.strip(): sys.exit("tulis nama orang yang menyetujui")
     s = persetujuan(akar); s[tahap] = {"oleh": oleh.strip(), "tanggal": date.today().isoformat(), "sidik": sidik(akar, tahap)}
+    if tahap == "naskah": s[tahap]["isi"] = isi_naskah(akar)
     if terima: s[tahap]["terima"] = list(terima)
     if catatan: s[tahap]["catatan"] = catatan
     lama = persetujuan(akar); p = Path(akar) / "persetujuan.json"; p.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

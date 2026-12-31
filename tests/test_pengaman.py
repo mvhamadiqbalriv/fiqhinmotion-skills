@@ -58,22 +58,66 @@ class Isi(Dasar):
 
 class Cocok(Dasar):
     """Naskah dan gambar dicocokkan baris per baris sebelum gambar bisa disetujui."""
-    def setUp(self):
-        super().setUp(); (self.e / "hasil/cek").mkdir(parents=True); g = P.garis_waktu(self.e)
-        self.tulis([[round(i / 10, 1), ["pisang0", "pisang1"] if i < 30 else ["pisang0"]] for i in range(int(g["END"] * 10))])
-        (self.e / "naskah.md").write_text("| Shot | Baris | Gambar | Benda |\n|---|---|---|---|\n| 1 | d1 | makan | 3 pisang, piring |\n| 2 | r1 | diam | pisang |\n", encoding="utf-8")
+    KARTU = "\n| Frasa | Arab | Terjemahan kerja |\n|---|---|---|\n"
 
-    def tulis(self, t): (self.e / "hasil/awas.json").write_text(json.dumps({"benda": ["pisang0", "pisang1"], "terlihat": t}), encoding="utf-8")
+    def setUp(self):
+        super().setUp(); (self.e / "hasil/cek").mkdir(parents=True); g = P.garis_waktu(self.e); self.r1 = g["T"]["r1"]
+        self.tulis([[round(i / 10, 1), ["pisang0", "pisang1"] if i < 30 else ["pisang0"]] for i in range(int(g["END"] * 10))])
+        self.naskah("| 1 | d1 | Dika dan Rafi makan | 3 pisang, piring |\n| 2 | r1 | diam | 1 pisang di lantai lalu di tangan Dika |\n")
+
+    def naskah(self, baris, kartu=None):
+        kartu = kartu or "".join(f"| {i} | {h['ar']} | {' '.join(h['arti'])} |\n" for i, h in enumerate(json.loads(P.baca(self.e / "episode.json"))["hadis"], 1))
+        (self.e / "naskah.md").write_text("| Shot | Baris | Gambar | Benda |\n|---|---|---|---|\n" + baris + self.KARTU + kartu, encoding="utf-8")
+
+    def tulis(self, t):
+        (self.e / "hasil/awas.json").write_text(json.dumps({"benda": ["pisang0", "pisang1"], "terlihat": t, "ada": t, "pegang": [[.5, {"pisang0": "dika"}]], "momen": [[.5, "dika", "makan"]]}), encoding="utf-8")
+
+    def isi(self, *jawab):
+        f = self.e / C.BERKAS; s = P.baca(f).splitlines(); i = [n for n, b in enumerate(s) if b.startswith("| ") and not b.startswith("| Baris")]
+        for n, j in zip(i, jawab): s[n] = s[n][:s[n].rstrip("| ").__len__()] + f" | {j} |"
+        f.write_text("\n".join(s) + "\n", encoding="utf-8"); return C.periksa(self.e)
 
     def test_benda(self):
-        self.assertEqual(C.benda("3 pisang goreng, piring; 2x gelas"), [(3, "pisang_goreng"), (None, "piring"), (2, "gelas")]); self.assertEqual(C.benda("-"), [])
+        self.assertEqual(C.benda("3 pisang goreng, piring; 2x gelas"), [(3, ["pisang", "goreng"]), (None, ["piring"]), (2, ["gelas"])]); self.assertEqual(C.benda("-"), [])
+        for n in ("pisang0", "pisang_goreng", "pisang_jatuh"): self.assertTrue(C.cocok(["pisang", "goreng", "di", "tangan"], n))
+        self.assertFalse(C.cocok(["piring"], "pisang0"))
+
+    def test_pelaku(self):
+        for teks, mau in (("Dika dan Rafi makan kembali dengan tenang.", {("dika", "makan"), ("rafi", "makan")}), ("Dika meraih, mengelap permukaannya, lalu memegangnya.", {("dika", "ambil"), ("dika", "usap"), ("dika", "pegang")}),
+                          ("Dika dan Rafi berhenti makan.", set()), ("Rafi mempersilakan Dika mengambilnya.", set()), ("Dika mengangkat pisang yang sudah dibersihkan.", set()), ("Pisang diambil oleh Rafi.", {("rafi", "ambil")})):
+            with self.subTest(teks): self.assertEqual(C.pelaku(teks), mau)
 
     def test_beda_dan_isi(self):
-        b = C.lembar(self.e, [1.0]); self.assertEqual(len(b), 2); self.assertIn("3 pisang, di gambar paling banyak 2", b[0]); self.assertIn("piring", b[1])
-        self.assertIn("belum diisi", C.periksa(self.e)[0]); f = self.e / C.BERKAS; s = P.baca(f)
-        f.write_text(s.replace("| |\n", "| tidak, cuma dua |\n", 1).replace("| |\n", "| ya, satu |\n", 1), encoding="utf-8"); self.assertEqual(C.periksa(self.e), (None, ["d1: tidak, cuma dua"]))
+        b = C.lembar(self.e, [1.0]); self.assertEqual(len(b), 3, b); self.assertIn("3 pisang, di gambar paling banyak 2", b[0]); self.assertIn("piring", b[1]); self.assertIn("dika dan rafi makan, yang terlihat dika", b[2])
+        self.assertIn("belum diisi", C.periksa(self.e)[0])
+        tahan, _ = self.isi("ya, keduanya makan pisang", "ya, pisang di tangan Dika"); self.assertIn("BEDA di baris d1", tahan)
+
+    def test_isi_asal(self):
+        C.lembar(self.e, [1.0]); self.assertIn("sama persis", self.isi("tidak, sudah sesuai naskah", "ya, sudah sesuai naskah")[0])
+
+    def test_isi_pendek(self):
+        C.lembar(self.e, [1.0]); self.assertIn("belum diisi untuk baris: d1", self.isi("tidak", "ya, pisang di tangan Dika")[0])
+
+    def test_isi_jujur(self):
+        C.lembar(self.e, [1.0]); tahan, tahu = self.isi("tidak, cuma Dika yang makan", "ya, pisang di tangan Dika"); self.assertIsNone(tahan); self.assertEqual(len(tahu), 1); self.assertIn("cuma Dika", tahu[0])
         C.lembar(self.e, [1.0]); self.assertIsNone(C.periksa(self.e)[0])                                    # gambar sama: isian tidak hilang
         (self.e / "adegan.py").write_text(P.baca(self.e / "adegan.py") + "# ubah\n", encoding="utf-8"); self.assertIn("belum dibuat", C.periksa(self.e)[0])
+
+    def test_momen(self):
+        self.assertEqual(C.momen(self.e, [9.0]), ["0.50"]); self.assertEqual(C.momen(self.e, [.6]), [])
+
+    def test_potongan_hadis(self):
+        h = json.loads(P.baca(self.e / "episode.json"))["hadis"]; self.assertEqual(P.periksa(self.e)["errors"], [])
+        self.naskah("| 1 | d1 | diam | - |\n", "".join(f"| {i} | {x['ar']} | {' '.join(x['arti'])} |\n" for i, x in enumerate(h[:-1], 1))); self.gagal("potongannya harus sama")
+        self.naskah("| 1 | d1 | diam | - |\n", "".join(f"| {i} | {x['ar']} | {' '.join(y['arti'])} |\n" for i, (x, y) in enumerate(zip(h, h[1:] + h[:1]), 1))); self.gagal("arti di episode.json beda")
+
+    def test_naskah_diubah_diam_diam(self):
+        P.setujui(self.e, "naskah", "Uji", ["K6"]); self.assertIsNone(P.status(self.e, "naskah")); f = self.e / "naskah.md"; s = P.baca(f)
+        f.write_text(s + "\nCatatan baru.\n", encoding="utf-8"); self.assertIsNone(P.status(self.e, "naskah"))                                    # catatan di luar tabel boleh
+        f.write_text(s.replace("Rafi makan", "Rafi makan. Tisu tetap di tangan kiri Dika"), encoding="utf-8"); self.assertIn("gambar d1", P.status(self.e, "naskah"))
+        f.write_text(s.replace("1 pisang di lantai", "2 pisang di lantai"), encoding="utf-8"); self.assertIn("r1", P.status(self.e, "naskah"))
+
+    def test_mustahil(self): self.assertTrue(P.mustahil("Rafi mengangkat ibu jari.")); self.assertFalse(P.mustahil("Rafi mengangguk."))
 
 
 class Gerbang(Dasar):
