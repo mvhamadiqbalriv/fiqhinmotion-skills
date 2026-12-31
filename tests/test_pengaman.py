@@ -43,6 +43,7 @@ class Isi(Dasar):
     def test_balon_kata(self): self.ubah("episode.json", lambda q: q["balon"][0].update(mulai=["d1", 99])); self.gagal("menunjuk kata yang tidak ada")
     def test_balon_shot(self): self.ubah("episode.json", lambda q: q["balon"][0].update(selesai="entah")); self.gagal("tidak ada di waktu.py")
     def test_balon_luar(self): self.ubah("episode.json", lambda q: q["balon"][0].update(pusat=[2000, 3000])); self.gagal("di luar layar")
+    def test_balon_lebar(self): self.ubah("episode.json", lambda q: q["balon"][0].update(pusat=[150, 510])); self.gagal("tepinya keluar dari layar")
     def test_episode_kosong(self): self.ubah("episode.json", lambda q: [q.pop(k) for k in list(q) if k != "sumber"]); self.gagal("isi JSON tidak lengkap")
     def test_kartu_kosong(self): (self.e / "kartu-sumber.md").write_text("Keputusan reviewer: ok", encoding="utf-8"); self.gagal("teks Arab")
     def test_adegan_kosong(self): (self.e / "adegan.py").write_text("pass"); self.gagal("adegan.py tidak punya fungsi")

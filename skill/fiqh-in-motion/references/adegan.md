@@ -17,7 +17,7 @@
 A lower target puts the heads higher. Use that to fill the space when there is no bubble.
 
 ## Episode dari dasar
-Everything not written in the episode uses the built-in movement: the speaker opens a hand, the listener turns and nods, both listen quietly during the hadith.
+Everything not written in the episode uses the built-in movement: the speaker opens a hand, the listener turns and nods, during the hadith they take turns opening a hand and nodding, one turn per phrase.
 
 **`waktu.py`**: `ALUR` is the list of shots with their lines. The name starts with who is seen: `dua`, `dika` or `rafi`. `("sumber", ["n1", "n2"])` becomes the four
 shots `buku nomor rasul hadis`. The first and last shot show the big title, so make them `dua`. The other narrator lines get a subtitle, except "Wallahu a'lam".
@@ -55,9 +55,28 @@ LETAK = {
 - Extra arm poses: `simak_kanan simak_kiri stop ajak kaget tunjuk_bawah`. A hand that must touch something: `RUANG((x, y, z))`; near the body: `BADAN(...)`.
   The arm is short: at rest it reaches about 1.3 from the shoulder, so let him lean or put the thing closer.
 - The close shots `dika…` and `rafi…` end at the thighs. Anything with feet, the floor or a table belongs in a `dua…` shot, or needs its own `KAMERA`.
-- They cannot bend their knees, sit or lie down. Show "putting on a sandal" with a lifted leg (`kR=30`) and the sandal changing from floor to foot.
+- Standing places: they cannot bend their knees, sit or lie down. For sitting use `dasar balkon` (below). Show "putting on a sandal" with a lifted leg (`kR=30`) and the sandal changing from floor to foot.
 - During `hadis` let them act out the phrases: standing still for the whole source is what the user dislikes most.
 - Other characters: `import pemeran as C`, then `C.hadir("kucing", x=3, y=1.5, sikap="duduk")` inside `benda()`; see `karakter.md`.
+
+### Moving and eating things
+The viewer must see **who moves a thing**. Three steps, always in the same shot: the hand goes to the thing, the thing changes to the hand (within 0.7), the hand comes back.
+Never let it jump from the floor or a plate into a hand, and never clean up or finish food between two shots. This example is tested, on `dasar balkon`:
+```python
+GERAK = {
+ "dua1": {"dika": (dict(yaw=38), ubah(.2, .5, R=RUANG((.5, .6, 2.55), (-.5, .3, -.8)), lean=17) + ubah(.8, .5, R=PEGANG, lean=0))},     # reach, then hold it in front of the chest
+ "dua2": {"dika": (dict(R=PEGANG, yaw=14), suap(.8))},                                                                               # to the mouth at .8, down again
+}
+def benda():
+    S.kotak("alas", (1.6, 1, .74), "#C8896F"); S.piring("piring"); S.kurma("kurma")
+LETAK = {
+ "alas": [("dua1", 0, (0, .5, 1.5))], "piring": [("dua1", 0, (0, .55, 2.24))],                       # the bench is 1.5 high; higher things are easier to reach and to see
+ "kurma": [("dua1", 0, (.45, .6, 2.38)), ("dua1", .75, ("dika", "R")), ("dua2", 1.55, None)],         # in the hand until it is at the mouth (start + .75), then gone
+}
+```
+- `dasar balkon`: both sit on a bench, bare feet. `R="rest"` means a hand on the lap. `ayun`, `kR`, `kL` and `langkah()` do not work there, nor does walking in.
+- `python buat.py <episode> awas` reports jumps, things that vanish, a hand at the mouth without a thing, and three seconds of standing still. A hand that covers a yawn or a sneeze
+  is reported too: that note may stay, but say so. No notes does not mean it looks good: still look at the pictures.
 
 ## What the example code expects
 This is about `contoh-bersin`. Newer episodes use `GERAK` (values per shot, then changes inside the shot), explained at the top of their `adegan.py`.
@@ -75,6 +94,7 @@ The Shorts buttons cover the right side and roughly the bottom fifth: keep words
 ## Checklist for stills
 - [ ] The thing the line talks about is really in the picture: the sandal, the hand, the door
 - [ ] Bubble tail ends at the right head and covers no face, hands or hat
+- [ ] Who eats or drinks really holds something, and nothing moves by itself between two pictures
 - [ ] Nobody cut off at the edge, no empty wall without a reason
 - [ ] Hands: number and direction of fingers, no arm through the body
 - [ ] Hat on the right head in every shot

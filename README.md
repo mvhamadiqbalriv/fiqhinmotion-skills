@@ -15,7 +15,7 @@ dirender lewat Blender di komputermu.
 | `skill/fiqh-in-motion/SKILL.md` | Alur kerja dan batasan buat agen AI |
 | `skill/fiqh-in-motion/references/` | Gaya visual, sumber dan naskah, suara, adegan, daftar kesalahan yang pernah kejadian |
 | `skill/fiqh-in-motion/template/mesin/` | Karakter, ruangan, tekstur, cahaya, balon, kartu hadis, penyusun video |
-| `skill/fiqh-in-motion/template/dasar/` | Titik awal episode baru |
+| `skill/fiqh-in-motion/template/dasar/` | Titik awal episode baru: ruang tamu, teras, jalan, atau balkon |
 | `skill/fiqh-in-motion/template/contoh-bersin/` | Episode contoh "Kok nggak didoain?" |
 | `skill/fiqh-in-motion/template/font/` | Baloo 2, Grandstander, Plus Jakarta Sans, Noto Naskh Arabic, beserta lisensinya |
 
