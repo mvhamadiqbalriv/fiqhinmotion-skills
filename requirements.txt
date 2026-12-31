@@ -1,0 +1,4 @@
+pillow
+numpy
+requests        # unggah/satuklip.py
+# opencv-python-headless   # hanya untuk unggah/cover_video.py dengan judul baru

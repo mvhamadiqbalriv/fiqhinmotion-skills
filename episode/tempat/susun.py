@@ -5,8 +5,8 @@ import layar as Y,teks as G
 from PIL import Image,ImageDraw
 out=Path('hasil/comp');out.mkdir(exist_ok=True,parents=True)
 ep=Path('.')
-q=json.loads((ep/'lines.json').read_text())
-ar=next(l for l in (ep/'kartu-sumber.md').read_text().splitlines() if l.startswith('"')).split()
+q=json.loads((ep/'lines.json').read_text(encoding="utf-8"))
+ar=next(l for l in (ep/'kartu-sumber.md').read_text(encoding="utf-8").splitlines() if l.startswith('"')).split()
 Y.L=str(Path('hasil').resolve())
 Y.arab([' '.join(ar[:4]),' '.join(ar[4:7]),' '.join(ar[7:])],Y.L+'/_arab.png')
 bal={1:('Raf, itu|*tempat gue!*',339,475,277,633,70),2:('Lah, gue kira|*lo pulang.*',540,454,548,669,83),3:('Gue cuma|*wudu bentar.*',435,452,377,580,72),4:('Tadi gue duduk|*di situ.*',540,476,523,707,82),12:('*Nih,* Dik.',746,570,802,830,77),13:('*Makasih,* Raf.',540,447,545,652,76),14:('Iya, Dik. Gue|di *sebelah aja.*',540,454,540,650,78)}

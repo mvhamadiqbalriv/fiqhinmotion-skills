@@ -6,7 +6,7 @@ Terakhir diperbarui: 31 Desember 2026
 
 ## Selesai dirender (23)
 
-Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah persetujuan pemilik proyek. Video baru tetap harus direview sebelum diunggah.
+Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah persetujuan pemilik proyek. Untuk video baru, review ini opsional.
 
 | Judul | Pembahasan | Sumber utama | Latar | Durasi | Folder |
 |---|---|---|---|---|---|

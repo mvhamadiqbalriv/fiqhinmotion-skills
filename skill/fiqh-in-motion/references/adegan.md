@@ -17,6 +17,7 @@
 A lower target puts the heads higher. Use that to fill the space when there is no bubble.
 
 ## What the example code expects
+This is about `contoh-bersin`. Newer episodes use `GERAK` (values per shot, then changes inside the shot), explained at the top of their `adegan.py`.
 Change these together, or `susun.py` and `adegan.py` stop with an error:
 - Lines `n1` (book, number, "Rasulullah ... bersabda"), `n2` (the hadith) and `n3` (the conclusion), and shots named `buku nomor rasul hadis`.
 - The phrases of `n2` between `|` are the entries of `hadis` in `episode.json`: same number, same order.

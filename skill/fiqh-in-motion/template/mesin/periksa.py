@@ -1,0 +1,262 @@
+"""Pemeriksa isi episode dan penjaga gerbang. Hanya pustaka bawaan Python, jadi bisa jalan tanpa Blender. Dipakai buat.py, tools/validate_episode.py, dan unggah/satuklip.py.
+
+persetujuan.json per episode mencatat siapa menyetujui apa: naskah (gerbang 1), gambar (gerbang 2), fikih (opsional, tidak menahan apa pun). Tiap persetujuan menyimpan
+sidik isi yang disetujui; kalau isinya berubah sesudahnya, persetujuan itu tidak berlaku lagi."""
+import ast
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+from datetime import date
+from pathlib import Path
+
+WAJIB = ("lines.json", "episode.json", "waktu.py", "adegan.py", "susun.py", "kartu-sumber.md", "suara/waktu.json")
+SUARA = Path(__file__).resolve().parents[2] / "references/suara.md"
+TAHAP = ("naskah", "gambar", "fikih")
+WAJIB_SETUJU = ("naskah", "gambar")      # review fikih opsional: keputusan pemilik, 30 Des 2026
+KHUSUS = {"tempat"}                                          # dibuat sebelum ada pemeriksa ini, dengan alur sendiri; jangan ditambah
+KATA = re.compile(r"[\w'-]+", re.UNICODE)
+SATUAN = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
+
+
+def baca(p): return Path(p).read_text(encoding="utf-8")
+def baca_json(p): return json.loads(baca(p))
+
+
+def kata(teks):
+    """Kata tanpa tanda baca, huruf besar, bintang warna, dan pemisah frasa."""
+    teks = re.sub(r"[‘’ʼ`]", "'", teks.replace("*", "").replace("|", " "))
+    return [w for w in (k.strip("'-").casefold() for k in KATA.findall(teks)) if w]
+
+
+def arab(teks):
+    """Huruf dan harakat saja yang dibandingkan: tag warna, tanda kutip, dan spasi dibuang."""
+    return re.sub(r"[\s«»\"“”]", "", re.sub(r"</?b>", "", unicodedata.normalize("NFC", teks)))
+
+
+def terbilang(n):
+    if n < 12: return SATUAN[n]
+    if n < 20: return SATUAN[n - 10] + " belas"
+    for besar, nama in ((1000, "ribu"), (100, "ratus"), (10, "puluh")):
+        if n >= besar:
+            depan = "se" + nama if n // besar == 1 else terbilang(n // besar) + " " + nama
+            return depan + (" " + terbilang(n % besar) if n % besar else "")
+
+
+def suara_resmi():
+    """{nama tokoh: voice id} dari tabel di references/suara.md."""
+    if not SUARA.is_file(): return {}
+    return {m[1].replace("Narrator", "Narator"): m[2] for m in re.finditer(r"^\| (\w+) \|[^|]*\| `(\w+)` \|", baca(SUARA), re.M)}
+
+
+def klaim_terbuka(kartu):
+    """ID klaim di tabel kartu sumber yang masih bertanda Belum dicek."""
+    return [m[1] for m in re.finditer(r"^\|\s*([A-Z]\d+)\s*\|(.*)$", kartu, re.M) if "belum dicek" in m[2].casefold()]
+
+
+# ------------------------------------------------------------ garis waktu
+def garis_waktu(akar):
+    """SHOTS, T, dan END dari waktu.py, dijalankan di proses sendiri. Galat dilempar sebagai RuntimeError."""
+    kode = "import json, waktu as T; print('\\n@@' + json.dumps({'T': T.T, 'END': T.END, 'SHOTS': getattr(T, 'SHOTS', None)}))"
+    lingkungan = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+    try:
+        r = subprocess.run([sys.executable, "-c", kode], cwd=akar, env=lingkungan, capture_output=True, encoding="utf-8", timeout=20)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("tidak selesai dalam 20 detik")
+    if r.returncode: raise RuntimeError(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "berhenti tanpa pesan")
+    return json.loads(r.stdout.rsplit("@@", 1)[1])
+
+
+def detik(titik, g, timing):
+    """Titik waktu di episode.json: nama shot, atau [baris, kata ke-]."""
+    if isinstance(titik, str): return next(t for n, t, _ in g["SHOTS"] if n == titik)
+    return g["T"][titik[0]] + timing[titik[0]]["words"][titik[1]][1]
+
+
+def transisi(g):
+    """[(detik sebelum potongan, detik di tengah transisi, detik mulai, lama)]; dibulatkan ke 0,01 karena itu nama berkas gambar diam."""
+    return [(math.floor((t - .01) * 100) / 100, round(t + x / 2, 2), t, x) for _, t, x in g["SHOTS"][1:] if x]
+
+
+def waktu_cek(akar, minta):
+    """Ubah 'semua', 'transisi', atau daftar detik jadi detik gambar diam. Detik di dalam transisi membawa gambar sebelumnya, supaya layar.py bisa mencampurnya."""
+    g = garis_waktu(akar); timing = baca_json(Path(akar) / "suara/waktu.json"); hasil = set(); tr = transisi(g)
+    for m in minta.split(","):
+        if m == "semua":
+            batas = [t for _, t, _ in g["SHOTS"]] + [g["END"]]; hasil |= {round((a + b) / 2, 2) for a, b in zip(batas, batas[1:])}
+            for b in baca_json(Path(akar) / "episode.json")["balon"]:
+                a, z = detik(b["mulai"], g, timing), detik(b["selesai"], g, timing); hasil.add(round(a + min(.6, (z - a) / 2), 2))
+        if m in ("semua", "transisi"): hasil |= {b for _, b, _, _ in tr}
+        else: hasil.add(round(float(m), 2))
+    for a, _, t, x in tr:
+        if any(t <= h < t + x for h in hasil): hasil.add(a)
+    return sorted(h for h in hasil if 0 <= h <= g["END"])
+
+
+# ------------------------------------------------------------ isi
+def cek_timing(baris, urutan, timing, err):
+    for k in urutan:
+        isi = timing.get(k); ws = isi.get("words") if isinstance(isi, dict) else None
+        if not isinstance(ws, list) or not ws: err.append(f"waktu kata hilang untuk {k} di suara/waktu.json"); continue
+        if not all(isinstance(w, list) and len(w) >= 3 and all(isinstance(v, (int, float)) and math.isfinite(v) for v in w[1:3]) for w in ws):
+            err.append(f"suara/waktu.json {k}: tiap kata harus [kata, mulai, selesai]"); continue
+        ada, mau = kata(" ".join(str(w[0]) for w in ws)), kata(baris[k])
+        if ada != mau: err.append(f"kata {k} beda antara lines.json ({len(mau)} kata) dan suara/waktu.json ({len(ada)} kata)")
+        akhir = 0.0
+        for i, (_, a, b, *_) in enumerate(ws):
+            if not akhir <= a < b: err.append(f"waktu {k} tidak berurutan di kata ke-{i + 1}"); break
+            akhir = b
+
+
+def cek_suara(suara, urutan, err):
+    resmi = suara_resmi()
+    for k in urutan:
+        if k[0] not in suara: err.append(f"profil suara hilang untuk {k}")
+    for k, v in suara.items():
+        siapa = v.get("who"); benar = resmi.get(siapa)
+        if resmi and not benar: err.append(f"suara {k}: tokoh {siapa} belum punya suara yang disetujui di references/suara.md")
+        elif benar and v.get("id") != benar: err.append(f"suara {siapa}: id beda dari yang disetujui di references/suara.md")
+
+
+def cek_hadis(q, baris, kartu, err, warn):
+    sb, hd = q["sumber"], q["hadis"]; angka = str(sb["angka"])
+    if re.findall(r"\d+", sb["label"]) != [angka]: err.append(f'nomor di label ("{sb["label"]}") beda dari angka {angka}')
+    if not sb["label"].startswith(sb["pita"]): err.append(f'nama kitab di label ("{sb["label"]}") beda dari pita "{sb["pita"]}"')
+    if not re.search(rf"(?<!\d){angka}(?!\d)", kartu): err.append(f"nomor hadis {angka} tidak ada di kartu-sumber.md")
+    n1 = kata(baris.get("n1", ""))
+    if " ".join(kata(sb["pita"])) not in " ".join(n1): err.append(f'narator (n1) tidak menyebut "{sb["pita"]}"')
+    if angka.isdigit() and not re.search(rf"\bnomor {terbilang(int(angka))}\b(?! (?:puluh|ratus|ribu|belas))", " ".join(n1)): err.append(f"narator (n1) tidak menyebut nomor {angka} ({terbilang(int(angka))})")
+    if len(sb["kata_angka"]) != len(angka): err.append("jumlah kata_angka harus sama dengan jumlah angka nomor hadis")
+    if any(not 0 <= i < len(n1) for i in [sb["kata_pita"], sb["kata_no"], *sb["kata_angka"]]): err.append("kata_pita, kata_no, atau kata_angka menunjuk kata yang tidak ada di n1")
+    if not hd: warn.append("episode.json.hadis kosong"); return
+    sumber = arab(kartu)
+    for i, h in enumerate(hd, 1):
+        if not arab(h["ar"]) or arab(h["ar"]) not in sumber: err.append(f"teks Arab frasa {i} tidak sama dengan kartu-sumber.md")
+        if len(h["ar"].split()) > 6: warn.append(f"frasa Arab {i} lebih dari 6 kata; hurufnya jadi kecil, sebaiknya dipecah")
+    if arab("".join(h["ar"] for h in hd)) not in sumber: err.append("urutan frasa Arab tidak sama dengan kartu-sumber.md, atau ada bagian yang hilang")
+    frasa = [kata(p) for p in baris.get("n2", "").split("|")]
+    if len(frasa) != len(hd): err.append(f"n2 punya {len(frasa)} frasa, episode.json.hadis punya {len(hd)}")
+    for i, (f, h) in enumerate(zip(frasa, hd), 1):
+        if f != kata(" ".join(h["arti"])): err.append(f"arti di kartu hadis frasa {i} beda dari yang dibacakan narator (n2)")
+
+
+def cek_balon(q, baris, timing, g, khusus, err):
+    shot = {n for n, _, _ in (g or {}).get("SHOTS") or []}
+    for b in q["balon"]:
+        n, mulai = b["nama"], b["mulai"]; teks = kata(" ".join(b["teks"]))
+        for apa in ("pusat", "ujung"):
+            if not (0 <= b[apa][0] <= 1080 and 0 <= b[apa][1] <= 1920): err.append(f"balon {n}: {apa} {b[apa]} di luar layar 1080x1920")
+        for apa in ("mulai", "selesai"):
+            v = b.get(apa)
+            if v is None and khusus: continue
+            if isinstance(v, str):
+                if g and v not in shot: err.append(f'balon {n}: {apa} menunjuk shot "{v}" yang tidak ada di waktu.py')
+            elif not (isinstance(v, list) and len(v) == 2 and v[0] in timing and 0 <= v[1] < len(timing[v[0]]["words"])): err.append(f"balon {n}: {apa} {v} menunjuk kata yang tidak ada")
+        if isinstance(mulai, list) and mulai[0] in timing and 0 <= mulai[1] < len(timing[mulai[0]]["words"]):
+            ucapan = kata(" ".join(str(w[0]) for w in timing[mulai[0]]["words"][mulai[1]:]))
+            if ucapan[:len(teks)] != teks: err.append(f'balon {n}: "{" ".join(b["teks"])}" beda dari ucapan {mulai[0]} mulai kata ke-{mulai[1]}')
+
+
+def cek_python(akar, khusus, err):
+    for n in ("waktu.py", "adegan.py", "susun.py"):
+        try: pohon = ast.parse(baca(akar / n))
+        except SyntaxError as x: err.append(f"{n} baris {x.lineno}: {x.msg}"); continue
+        fungsi = {f.name for f in ast.walk(pohon) if isinstance(f, ast.FunctionDef)}
+        kurang = {"adegan.py": {"tubuh", "kamera"}, "susun.py": {"teks_di"}, "waktu.py": {"phrases"}}[n] - fungsi
+        if kurang and not khusus: err.append(f"{n} tidak punya fungsi {', '.join(sorted(kurang))}; mulai dari salinan contoh-bersin")
+
+
+def periksa(akar):
+    akar = Path(akar).resolve(); err, warn, info = [], [], []
+    r = dict(episode=akar.name, ok=False, draf=False, errors=err, warnings=warn, info=info)
+    kurang = [n for n in WAJIB if not (akar / n).is_file()]
+    if not akar.is_dir(): err.append("folder tidak ada"); return r
+    if "adegan.py" in kurang and "kartu-sumber.md" not in kurang:
+        r.update(ok=True, draf=True); info.append("draf, belum ada: " + ", ".join(kurang))
+        buka = klaim_terbuka(baca(akar / "kartu-sumber.md"))
+        if buka: warn.append("klaim belum dicek: " + ", ".join(buka))
+        return r
+    if kurang: err.extend("berkas wajib tidak ada: " + n for n in kurang); return r
+    try: L, q, timing = (baca_json(akar / n) for n in ("lines.json", "episode.json", "suara/waktu.json"))
+    except ValueError as x: err.append(f"JSON tidak valid: {x}"); return r
+    kartu = baca(akar / "kartu-sumber.md"); g = None
+    try:
+        khusus = akar.name in KHUSUS; baris, urutan, suara = L["lines"], L["urutan"], L["voices"]
+        if khusus: warn.append("alur khusus: tidak bisa dijalankan lewat buat.py, jangan dijadikan contoh")
+        if set(baris) != set(urutan) or len(set(urutan)) != len(urutan): err.append("urutan harus memuat tiap baris di lines.json tepat sekali")
+        cek_suara(suara, urutan, err); cek_timing(baris, [k for k in urutan if k in baris], timing, err); cek_python(akar, khusus, err)
+        try:
+            g = garis_waktu(akar); info.append(f"durasi timeline {g['END']:.2f} detik")
+            if not 35 <= g["END"] <= 45: warn.append(f"durasi {g['END']:.2f} detik di luar target 35–45 detik")
+            if not g["SHOTS"] and not khusus: err.append("waktu.py tidak punya daftar SHOTS")
+        except RuntimeError as x: err.append(f"waktu.py gagal dijalankan: {x}")
+        if kata(" ".join(q["judul"])) != kata(q["judul_kecil"]): err.append("judul dan judul_kecil berbeda")
+        if q["tanda"] != "@fiqhinmotion": err.append("tanda air harus @fiqhinmotion")
+        q["pembuka_hadis"]; cek_hadis(q, baris, kartu, err, warn); cek_balon(q, baris, timing, g, khusus, err)
+    except (KeyError, TypeError, AttributeError, IndexError) as x: err.append(f"isi JSON tidak lengkap atau salah bentuk: {type(x).__name__} {x}")
+    buka = klaim_terbuka(kartu)
+    if buka: warn.append("klaim belum dicek: " + ", ".join(buka))
+    kosong = [t for t in WAJIB_SETUJU if status(akar, t)]
+    if kosong: warn.append("belum disetujui: " + ", ".join(kosong))
+    info.append("review fikih (opsional): " + ((status(akar, "fikih") or "sudah").removeprefix("fikih: ")))
+    r["ok"] = not err; return r
+
+
+def cetak(r):
+    print(f"[{'DRAF' if r['draf'] else 'OK' if r['ok'] else 'GAGAL'}] {r['episode']}")
+    for nama, isi in (("info", r["info"]), ("peringatan", r["warnings"]), ("error", r["errors"])):
+        for x in isi: print(f"  {nama}: {x}")
+
+
+# ------------------------------------------------------------ gerbang
+def sidik_berkas(berkas):
+    h = hashlib.sha256()
+    for p in berkas: h.update(Path(p).name.encode() + b"\0" + Path(p).read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    return h.hexdigest()[:16]
+
+
+def sidik(akar, tahap):
+    """naskah: kata yang diucapkan. fikih: kata, judul, dan kartu hadis. gambar: semua berkas yang menentukan gambar."""
+    akar = Path(akar)
+    if tahap == "gambar": return sidik_berkas([akar / "lines.json", akar / "episode.json", akar / "suara/waktu.json", *sorted(akar.glob("*.py"))])
+    L = baca_json(akar / "lines.json"); isi = [[k, kata(L["lines"][k])] for k in L["urutan"]]
+    if tahap == "fikih": q = baca_json(akar / "episode.json"); isi += [q["judul"], q["sumber"], q["hadis"]]
+    return hashlib.sha256(json.dumps(isi, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def persetujuan(akar):
+    p = Path(akar) / "persetujuan.json"; return baca_json(p) if p.is_file() else {}
+
+
+def status(akar, tahap):
+    """None kalau persetujuan tahap ini masih berlaku; kalau tidak, alasannya."""
+    s = persetujuan(akar).get(tahap)
+    if not s or not s.get("oleh"): return f"{tahap}: belum disetujui"
+    try: sama = s.get("sidik") == sidik(akar, tahap)
+    except (OSError, ValueError, KeyError): return f"{tahap}: isinya tidak bisa dibaca"
+    if not sama: return f"{tahap}: isinya berubah sejak disetujui {s['oleh']} ({s['tanggal']}), minta persetujuan lagi"
+    buka = [k for k in klaim_terbuka(baca(Path(akar) / "kartu-sumber.md")) if k not in s.get("terima", [])]
+    if tahap != "gambar" and buka: return f"{tahap}: klaim {', '.join(buka)} masih Belum dicek dan belum diterima"
+
+
+def setujui(akar, tahap, oleh, terima=(), catatan=""):
+    if tahap not in TAHAP: sys.exit("tahap harus salah satu dari: " + ", ".join(TAHAP))
+    if not oleh.strip(): sys.exit("tulis nama orang yang menyetujui")
+    s = persetujuan(akar); s[tahap] = {"oleh": oleh.strip(), "tanggal": date.today().isoformat(), "sidik": sidik(akar, tahap)}
+    if terima: s[tahap]["terima"] = list(terima)
+    if catatan: s[tahap]["catatan"] = catatan
+    lama = persetujuan(akar); p = Path(akar) / "persetujuan.json"; p.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    masalah = status(akar, tahap)
+    if masalah:
+        p.write_text(json.dumps(lama, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n") if lama else p.unlink()
+        sys.exit(masalah + f'. Cek dulu, atau sebut ID yang diterima: setuju {tahap} "{oleh}" K2,K6')
+
+
+def jaga(akar, tahap):
+    """Berhenti kalau salah satu tahap belum disetujui."""
+    masalah = [m for m in (status(akar, t) for t in tahap) if m]
+    if masalah: sys.exit("DITAHAN, gerbang belum lengkap:\n  " + "\n  ".join(masalah) + "\nTunjukkan hasilnya ke pemilik. Setelah pemilik bilang ya: python buat.py <episode> setuju <tahap> \"Nama\"")
