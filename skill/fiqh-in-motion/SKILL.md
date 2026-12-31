@@ -30,12 +30,15 @@ After the person says yes, record it: `python buat.py <episode> setuju naskah "N
 0. **Check the shared content list** before proposing or starting a topic: read `KONTEN.md` in https://github.com/mvhamadiqbalriv/fiqhinmotion-skills
    (the newest version on `main`, not a local copy). Do not repeat a topic or hadith that is finished or in progress. Once the user picks a topic, add it to
    *Sedang dikerjakan* and push before writing the script; if you cannot push, ask the user to. Update the stage as you go and move the row when the video is done.
-1. **Topic, setting, folder.** Offer a few ideas, then a few settings, and wait for the choice (`references/selera.md`). Then `python buat.py baru <episode> <base>`.
-   It puts the folder in `episode/`. Pick the base whose movement is closest; the scene file is replaced or changed for the new place:
+1. **Topic, setting, folder.** Offer a few ideas, then a few settings, and wait for the choice (`references/selera.md`). A source you have not opened yet is only a hint in this list:
+   write the book and "Belum dicek", no number from memory. "Short" from the user means about 35 seconds. Then `python buat.py baru <episode>`.
+   It puts the folder in `episode/`, starting from `dasar`: talking, listening, the hadith part, camera and text already work, and you only write what is special
+   (`references/adegan.md`, "Episode dari dasar"). Places: living room, `baru <episode> dasar teras` (house terrace, evening), `baru <episode> dasar jalan`
+   (residential street, morning). **Use `dasar` unless the story needs movement it cannot do.** Then start from a copy, and rewrite its scene file and all of `GERAK`:
 
    | Base | Good for | Scene file |
    |---|---|---|
-   | `bau` | standing, stepping, holding things; the newest code | `teras.py`, house terrace |
+   | `bau` | someone going into the house, brushing teeth | `teras.py`, house terrace |
    | `naruh` | walking there and back, picking up from the ground | `jalan.py`, residential street |
    | `satu` | sitting next to each other, eating, passing things | `balkon.py`, balcony |
    | `rukuk` | running, mosque, congregation | `serambi.py`, mosque terrace |
@@ -43,9 +46,10 @@ After the person says yes, record it: `python buat.py <episode> setuju naskah "N
 
    Do not start from `tempat`: it has its own render code and does not work with `buat.py`.
 2. **Source card and script.** Fill `kartu-sumber.md` from opened sources, then `naskah.md` (one row per shot) and `lines.json`. `references/fikih.md`.
-   Show the script with the result of **gate 1** and stop. After the yes: `setuju naskah`.
-3. **Storyboard.** `python buat.py <episode> taksir` writes estimated word times. Then change, in this order: `waktu.py` (pauses and shots), `episode.json` (all text
-   on screen), the scene file, `adegan.py` (movement and camera), `susun.py` (only the effects). `cek semua`, read the sheet with the checklist in
+   Then `taksir` (estimated word times, no recording needed), `waktu.py` (shots), `episode.json` (all text on screen), and `periksa` until it says `[OK]`.
+   Show the script with the result of **gate 1** and stop. After the yes: `setuju naskah`. If a spoken word changes later, run `taksir` again and ask for a new yes.
+3. **Storyboard.** Run `cek semua` first: a `dasar` episode already gives a full sheet. Then write the movement this story needs in `adegan.py` and check those
+   seconds, for example `cek 0.7,12.5`. An episode copied from another one needs its scene file, `adegan.py` and `susun.py` rewritten before `cek` works. `cek semua` again, read the sheet with the checklist in
    `references/adegan.md`, show it and wait for a yes.
 4. **Voices.** Say the credit estimate first and wait. Two takes per line, the user chooses, then `pasang`. `references/suara.md`.
 5. **Real timing.** Read `python buat.py <episode> waktu` again. `gerak` shows the movement between the stills: look for jumps and for hands or heads that touch.
@@ -68,6 +72,7 @@ Afterwards add every new lesson to the right file in `references/`, and push the
 | `mesin/ruang.py` | room, table, book with turning pages, arm poses `P`, `track`, `ease` |
 | `mesin/gaya.py` | textures, window light, rim light, blurred background, `cam()` |
 | `mesin/teks.py` | title, bubbles, burst, shock lines, hadith card |
+| `dasar/` | the starting episode copied by `baru`; engine: `mesin/alur.py` (time), `mesin/panggung.py` (movement), `mesin/susunan.py` (text) |
 | `mesin/suara.py`, `mesin/gerak.py` | estimated times, recording and takes; rough movement preview |
 | `kosong/` | empty source card and script, copied by `baru` |
 | `mesin/layar.py` | text motion, narrator subtitle, colour, sound mix, SRT, video |

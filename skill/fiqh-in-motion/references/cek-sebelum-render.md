@@ -8,7 +8,7 @@ At each gate show the user a short list in Indonesian: what is right, what is st
 A box you could not check stays open and is named. Never tick a box from memory or from a search summary.
 
 `python buat.py <episode> periksa` checks what a script can check: Arabic letter by letter against the card, hadith number, phrases, translation, bubbles, word times,
-voice IDs. It cannot tell whether the card itself is right, or whether a gesture fits. A claim row that still says `Belum dicek` blocks `setuju naskah` and
+voice IDs. It needs `taksir`, `waktu.py` and `episode.json` first, so do those before gate 1. It cannot tell whether the card itself is right, or whether a gesture fits. A claim row that still says `Belum dicek` blocks `setuju naskah` and
 `setuju fikih` unless the person accepts that ID by name: `setuju naskah "Name" K6`.
 
 ## Gate 1: before recording voices

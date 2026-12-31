@@ -15,6 +15,7 @@ dirender lewat Blender di komputermu.
 | `skill/fiqh-in-motion/SKILL.md` | Alur kerja dan batasan buat agen AI |
 | `skill/fiqh-in-motion/references/` | Gaya visual, sumber dan naskah, suara, adegan, daftar kesalahan yang pernah kejadian |
 | `skill/fiqh-in-motion/template/mesin/` | Karakter, ruangan, tekstur, cahaya, balon, kartu hadis, penyusun video |
+| `skill/fiqh-in-motion/template/dasar/` | Titik awal episode baru |
 | `skill/fiqh-in-motion/template/contoh-bersin/` | Episode contoh "Kok nggak didoain?" |
 | `skill/fiqh-in-motion/template/font/` | Baloo 2, Grandstander, Plus Jakarta Sans, Noto Naskh Arabic, beserta lisensinya |
 
@@ -85,7 +86,7 @@ Daftar lengkapnya ada di [`cek-sebelum-render.md`](skill/fiqh-in-motion/referenc
 ## Bikin episode baru
 
 ```bash
-python buat.py baru nama-episode bau
+python buat.py baru nama-episode
 ```
 
-Folder baru muncul di `episode/`, disalin dari episode yang geraknya paling mirip. Urutan pengerjaan dan titik persetujuannya ada di [`AGENTS.md`](AGENTS.md).
+Folder baru muncul di `episode/`, dengan gerak, kamera, dan teks yang langsung jalan; kamu tinggal mengisi cerita dan gerak khususnya. Urutan pengerjaan dan titik persetujuannya ada di [`AGENTS.md`](AGENTS.md).

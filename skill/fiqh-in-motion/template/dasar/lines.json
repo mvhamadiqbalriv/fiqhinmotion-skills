@@ -1,0 +1,40 @@
+{
+ "judul": "Kok nggak didoain?",
+ "voices": {
+  "d": {
+   "who": "Dika",
+   "eleven": "Alqis",
+   "id": "XotCjwyXKZut9iYp5lQ8"
+  },
+  "r": {
+   "who": "Rafi",
+   "eleven": "ChrizBe",
+   "id": "xw9TKt9F8gTH9KkstbE9"
+  },
+  "n": {
+   "who": "Narator",
+   "eleven": "Baron",
+   "id": "gQQvBatMocMgEreeSqHb"
+  }
+ },
+ "urutan": [
+  "d1",
+  "r1",
+  "n1",
+  "n2",
+  "n3",
+  "d2",
+  "r2",
+  "n4"
+ ],
+ "lines": {
+  "d1": "Raf, kok gue | nggak didoain?",
+  "r1": "Lo belum bilang | alhamdulillah, Dik.",
+  "n1": "Dalam Sahih al-Bukhari | nomor enam ribu dua ratus dua puluh empat, | Rasulullah shallallahu 'alaihi wasallam bersabda:",
+  "n2": "Jika salah seorang dari kalian bersin, | ucapkanlah alhamdulillah. | Dan hendaklah saudaranya | atau temannya | mengucapkan yarhamukallah.",
+  "n3": "Yang bersin memuji Allah, | yang mendengar mendoakan.",
+  "d2": "Alhamdulillah!",
+  "r2": "Yarhamukallah, Dik.",
+  "n4": "Wallahu a'lam bishawab."
+ }
+}

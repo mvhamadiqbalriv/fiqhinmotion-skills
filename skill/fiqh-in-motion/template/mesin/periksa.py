@@ -167,7 +167,17 @@ def cek_python(akar, khusus, err):
         except SyntaxError as x: err.append(f"{n} baris {x.lineno}: {x.msg}"); continue
         fungsi = {f.name for f in ast.walk(pohon) if isinstance(f, ast.FunctionDef)}
         kurang = {"adegan.py": {"tubuh", "kamera"}, "susun.py": {"teks_di"}, "waktu.py": {"phrases"}}[n] - fungsi
-        if kurang and not khusus: err.append(f"{n} tidak punya fungsi {', '.join(sorted(kurang))}; mulai dari salinan contoh-bersin")
+        impor = {a.name for m in ast.walk(pohon) if isinstance(m, ast.Import) for a in m.names}      # episode dari dasar/ memakai fungsi mesin
+        if kurang and not khusus and {"adegan.py": "panggung", "susun.py": "susunan", "waktu.py": "alur"}[n] not in impor: err.append(f"{n} tidak punya fungsi {', '.join(sorted(kurang))}; mulai dari salinan dasar")
+
+
+def gerak_hadis_bawaan(akar):
+    """True kalau episode dari dasar/ belum menulis gerak sendiri untuk shot hadis."""
+    try: isi = ast.parse(baca(akar / "adegan.py")).body
+    except SyntaxError: return False
+    if not any(isinstance(b, ast.Import) and any(a.name == "panggung" for a in b.names) for b in isi): return False
+    kunci = [k.value for b in isi if isinstance(b, ast.Assign) and getattr(b.targets[0], "id", "") == "GERAK" and isinstance(b.value, ast.Dict) for k in b.value.keys if isinstance(k, ast.Constant)]
+    return "hadis" not in kunci
 
 
 def periksa(akar):
@@ -200,6 +210,7 @@ def periksa(akar):
     except (KeyError, TypeError, AttributeError, IndexError) as x: err.append(f"isi JSON tidak lengkap atau salah bentuk: {type(x).__name__} {x}")
     buka = klaim_terbuka(kartu)
     if buka: warn.append("klaim belum dicek: " + ", ".join(buka))
+    if gerak_hadis_bawaan(akar): warn.append('selama hadis tokohnya masih memakai gerak bawaan (diam menyimak); tulis GERAK["hadis"] di adegan.py supaya isinya diperagakan')
     kosong = [t for t in WAJIB_SETUJU if status(akar, t)]
     if kosong: warn.append("belum disetujui: " + ", ".join(kosong))
     info.append("review fikih (opsional): " + ((status(akar, "fikih") or "sudah").removeprefix("fikih: ")))

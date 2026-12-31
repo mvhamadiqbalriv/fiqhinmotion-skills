@@ -16,6 +16,49 @@
 
 A lower target puts the heads higher. Use that to fill the space when there is no bubble.
 
+## Episode dari dasar
+Everything not written in the episode uses the built-in movement: the speaker opens a hand, the listener turns and nods, both listen quietly during the hadith.
+
+**`waktu.py`**: `ALUR` is the list of shots with their lines. The name starts with who is seen: `dua`, `dika` or `rafi`. `("sumber", ["n1", "n2"])` becomes the four
+shots `buku nomor rasul hadis`. The first and last shot show the big title, so make them `dua`. The other narrator lines get a subtitle, except "Wallahu a'lam".
+
+**`episode.json`**: any number of phrases, one to five digits, `kata_*` = word positions in `n1` from 0. Bubble places that fit the built-in cameras
+(`ujung` = tip of the tail, just above the head):
+
+| Shot | `pusat` | `ujung` | `ukuran` |
+|---|---|---|---|
+| `dika…` or `rafi…`, one line | [540, 510] | [540, 700] | 92 |
+| `dika…` or `rafi…`, two lines | [540, 470] | [540, 700] | 78-84 |
+| `dua…`, Dika speaks | [390, 620] | [290, 770] | 72 |
+| `dua…`, Rafi speaks | [690, 620] | [800, 790] | 72 |
+
+`mulai` is `[line, word]`; `selesai` is a shot name exactly as in `waktu.py`, usually the next shot (before the source that is `buku`), or `[line, word]`.
+A bubble that is too wide stops `lapisan`: smaller `ukuran`, or split the line over two bubbles that start at different words.
+
+**`adegan.py`**: write only what is different. This example lets Dika walk in, step into a sandal and take a glass:
+```python
+GERAK = {
+ "dua1": {"dika": (dict(x=3.2, yaw=40), langkah(.1, 3.2, 1.95, 2) + ubah(1.4, .4, R="open", nod=10))},   # start values, then changes: start, duration, new values
+ "dua2": {"dika": (dict(yaw=24), ubah(kata("n3", 1), .5, L=RUANG((.1, 1.1, 2.0)), lean=16) + ubah(kata("n3", 3), .5, L=BADAN((.1, 1.3, 3.6), (-.8, .3, .2), (0, -.2, 1)), lean=0))},
+}
+def benda():
+    S.telanjang_kaki("dika"); S.sandal("sandalR"); S.sandal("sandalL"); S.gelas("gelas"); S.kotak("bangku", (1.2, .9, 1.7), "#B98357")
+LETAK = {
+ "sandalR": [("dua1", 0, (-.3, 1.6, .49, 20)), ("dika1", 0, ("dika", "kakiR"))],        # on the floor (z .49), later on his foot
+ "sandalL": [("dua1", 0, ("dika", "kakiL"))],
+ "bangku": [("dua2", 0, (0, .9, 0)), ("dika1", 0, None)],                               # None = not visible
+ "gelas": [("dua2", 0, (.1, .9, 1.7)), ("dua2", .85, ("dika", "L")), ("dika1", 0, None)],
+}
+```
+- Values: `x y z` place, `yaw` body, `turn` head, `nod` (+ down), `tilt`, `lean` (+ forward), `R L` arms, `ayun` walking swing, `kR kL` leg forward in degrees.
+  A character you write for a shot loses the built-in changes in that shot, so write nods too. `kata("d1", 2)` = the moment word 2 is spoken, `frasa(1)` = hadith phrase 1.
+- Extra arm poses: `simak_kanan simak_kiri stop ajak kaget tunjuk_bawah`. A hand that must touch something: `RUANG((x, y, z))`; near the body: `BADAN(...)`.
+  The arm is short: at rest it reaches about 1.3 from the shoulder, so let him lean or put the thing closer.
+- The close shots `dika…` and `rafi…` end at the thighs. Anything with feet, the floor or a table belongs in a `dua…` shot, or needs its own `KAMERA`.
+- They cannot bend their knees, sit or lie down. Show "putting on a sandal" with a lifted leg (`kR=30`) and the sandal changing from floor to foot.
+- During `hadis` let them act out the phrases: standing still for the whole source is what the user dislikes most.
+- Other characters: `import pemeran as C`, then `C.hadir("kucing", x=3, y=1.5, sikap="duduk")` inside `benda()`; see `karakter.md`.
+
 ## What the example code expects
 This is about `contoh-bersin`. Newer episodes use `GERAK` (values per shot, then changes inside the shot), explained at the top of their `adegan.py`.
 Change these together, or `susun.py` and `adegan.py` stop with an error:
@@ -30,13 +73,14 @@ Label y 122-172, small title y 226, hadith card y 326-742 (heads must stay below
 The Shorts buttons cover the right side and roughly the bottom fifth: keep words you need out of there. The watermark sits low by brand rule.
 
 ## Checklist for stills
+- [ ] The thing the line talks about is really in the picture: the sandal, the hand, the door
 - [ ] Bubble tail ends at the right head and covers no face, hands or hat
 - [ ] Nobody cut off at the edge, no empty wall without a reason
 - [ ] Hands: number and direction of fingers, no arm through the body
 - [ ] Hat on the right head in every shot
 - [ ] Arabic: joined letters, harakat, right to left, same as the source card
 - [ ] Skin not yellow, clothes and background clearly apart
-- [ ] The moment **during** every transition, not only before and after
+- [ ] The moment **during** every transition, not only before and after. Two pictures half through each other is normal there; look for text or bubbles that collide
 
 ## Mistakes that already happened
 - The hadith card slid in behind the title and covered "Rasulullah" for 0.2 s. It now appears in place.

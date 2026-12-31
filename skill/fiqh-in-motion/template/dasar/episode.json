@@ -1,0 +1,24 @@
+{
+ "judul": ["Kok nggak", "*didoain?*"],
+ "judul_kecil": "Kok nggak *didoain?*",
+ "tanda": "@fiqhinmotion",
+ "sumber": {"pita": "Sahih al-Bukhari", "label": "Sahih al-Bukhari no. 6224", "catatan": "Penggalan hadis · terjemahan kerja", "angka": "6224", "kata_pita": 1, "kata_no": 3, "kata_angka": [4, 6, 8, 10]},
+ "pembuka_hadis": [
+  {"teks": ["*Rasulullah*"], "y": 440, "ukuran": 104, "kata": 11},
+  {"teks": ["shallallahu 'alaihi wasallam"], "y": 545, "ukuran": 58, "kata": 12},
+  {"teks": ["bersabda:"], "y": 634, "ukuran": 70, "kata": 15}
+ ],
+ "hadis": [
+  {"ar": "«إذا <b>عَطَسَ</b> أحَدُكُمْ", "arti": ["“Jika salah seorang", "dari kalian *bersin,*"]},
+  {"ar": "فَلْيَقُلِ: <b>الحَمْدُ لِلَّهِ،</b>", "arti": ["ucapkanlah *alhamdulillah.*"]},
+  {"ar": "ولْيَقُلْ له <b>أخُوهُ</b>", "arti": ["Dan hendaklah *saudaranya*"]},
+  {"ar": "-أوْ <b>صاحِبُهُ</b>-:", "arti": ["atau *temannya*"]},
+  {"ar": "<b>يَرْحَمُكَ اللَّهُ»</b>", "arti": ["mengucapkan *yarhamukallah.*”"]}
+ ],
+ "balon": [
+  {"nama": "d1", "teks": ["Raf, kok gue", "nggak *didoain?*"], "pusat": [390, 620], "ujung": [290, 770], "ukuran": 72, "mulai": ["d1", 0], "selesai": "rafi1"},
+  {"nama": "r1", "teks": ["Lo belum bilang", "*alhamdulillah,* Dik."], "pusat": [540, 470], "ujung": [540, 700], "ukuran": 78, "bentuk": 5, "mulai": ["r1", 0], "selesai": "buku"},
+  {"nama": "d2", "teks": ["*Alhamdulillah!*"], "pusat": [540, 510], "ujung": [540, 700], "ukuran": 92, "bentuk": 6, "mulai": ["d2", 0], "selesai": "rafi2"},
+  {"nama": "r2", "teks": ["*Yarhamukallah,*", "Dik."], "pusat": [540, 470], "ujung": [540, 700], "ukuran": 84, "bentuk": 4, "mulai": ["r2", 0], "selesai": "dua3"}
+ ]
+}
