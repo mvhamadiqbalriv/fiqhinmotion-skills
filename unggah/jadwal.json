@@ -1,6 +1,47 @@
 {
   "zona": "+07:00",
   "video": {
+    "besok": {
+      "berkas": "besok.mp4",
+      "cover": "besok.jpg",
+      "tayang": "2026-12-31T20:00:00+07:00",
+      "review_fikih": true,
+      "judul": "Mulai besok!",
+      "caption": "Resolusi Dika tahun 2027: baca Al-Qur'an satu juz sehari. Kuatnya cuma dua hari 😅\n\nNabi Muhammad ﷺ pernah ditanya, amal apa yang paling Allah cintai? Beliau menjawab: yang paling rutin, walaupun sedikit.\n\nBeliau juga bersabda: kerjakanlah amal sesuai kesanggupan kalian.\n\nJadi, pilih amal sunnah yang sanggup kita jaga. Dika mulai lagi dari satu halaman sehari 📖\n\nSumber: Sahih al-Bukhari no. 6465 (terjemahan kerja) dan Syarh Sahih Muslim 6/71\n\nAmal kecil apa yang mau kamu jaga di 2027?\n\n#fiqhinmotion #fikihseharihari #resolusi2027 #hadis #belajarfikih",
+      "target": [
+        {
+          "platform": "instagram",
+          "account_id": 34,
+          "caption": "Resolusi Dika tahun 2027: baca Al-Qur'an satu juz sehari. Kuatnya cuma dua hari 😅\n\nNabi Muhammad ﷺ pernah ditanya, amal apa yang paling Allah cintai? Beliau menjawab: yang paling rutin, walaupun sedikit.\n\nBeliau juga bersabda: kerjakanlah amal sesuai kesanggupan kalian.\n\nJadi, pilih amal sunnah yang sanggup kita jaga. Dika mulai lagi dari satu halaman sehari 📖\n\nSumber: Sahih al-Bukhari no. 6465 (terjemahan kerja) dan Syarh Sahih Muslim 6/71\n\nAmal kecil apa yang mau kamu jaga di 2027?\n\n#fiqhinmotion #fikihseharihari #resolusi2027 #hadis #belajarfikih",
+          "options": {
+            "shareToFeed": true
+          }
+        },
+        {
+          "platform": "tiktok",
+          "account_id": 26,
+          "caption": "Resolusi 2027: satu juz sehari. Kuatnya dua hari 😅 Kata Nabi Muhammad ﷺ, amal yang paling Allah cintai itu yang paling rutin, walaupun sedikit (HR Bukhari 6465)\n\n#fiqhinmotion #fikihseharihari #resolusi2027 #hadis",
+          "options": {
+            "mode": "draft"
+          }
+        },
+        {
+          "platform": "youtube",
+          "account_id": 29,
+          "caption": "Resolusi Dika tahun 2027: baca Al-Qur'an satu juz sehari. Seminggu kemudian, ternyata cuma kuat dua hari.\n\nEpisode ini membahas amal yang sedikit tapi rutin. Nabi Muhammad ﷺ ditanya amal apa yang paling Allah cintai, lalu beliau menjawab: yang paling rutin, walaupun sedikit. Beliau juga bersabda: kerjakanlah amal sesuai kesanggupan kalian. Jadi, pilih amal sunnah yang sanggup kita jaga. Satu juz sehari tetap baik kalau memang sanggup dirutinkan.\n\nSumber: Sahih al-Bukhari no. 6465, dari Aisyah radhiyallahu 'anha (terjemahan kerja), dan Syarh Sahih Muslim 6/71.\n\nFikih Sehari-hari: cerita pendek Dika dan Rafi tentang fikih di kehidupan sehari-hari. Subscribe supaya nggak ketinggalan episode berikutnya.\n\n#fikihseharihari #resolusi2027 #hadis",
+          "options": {
+            "privacy": "public",
+            "title": "Amal yang Paling Allah Cintai: Rutin, Walaupun Sedikit"
+          }
+        },
+        {
+          "platform": "facebook",
+          "account_id": 33,
+          "caption": "Resolusi 2027 kamu apa? Kira-kira sanggup dijaga sampai akhir tahun?\n\nNabi Muhammad ﷺ ditanya, amal apa yang paling Allah cintai? Beliau menjawab: yang paling rutin, walaupun sedikit. Beliau juga bersabda: kerjakanlah amal sesuai kesanggupan kalian (Sahih al-Bukhari no. 6465, terjemahan kerja).\n\nSedikit tapi rutin, lebih baik daripada banyak tapi terputus (Syarh Sahih Muslim 6/71). Jadi, pilih amal sunnah yang sanggup kita jaga. Kamu mau mulai dari yang mana?\n\n#fikihseharihari #resolusi2027",
+          "options": {}
+        }
+      ]
+    },
     "satu": {
       "berkas": "satu.mp4",
       "cover": "satu.jpg",
