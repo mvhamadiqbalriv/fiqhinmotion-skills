@@ -63,6 +63,8 @@ Afterwards add every new lesson to the right file in `references/`, and push the
 | `buat.py` | the one command, run it without arguments for the list |
 | `mesin/periksa.py` | compares script, voices, screen text and source card; keeps the approvals |
 | `mesin/karakter.py` | Dika and Rafi, materials, outlines |
+| `mesin/pemeran.py` | friends, elders, sellers, cat, food carts: `references/karakter.md` |
+| `mesin/acuan.py` | reference pictures of every character |
 | `mesin/ruang.py` | room, table, book with turning pages, arm poses `P`, `track`, `ease` |
 | `mesin/gaya.py` | textures, window light, rim light, blurred background, `cam()` |
 | `mesin/teks.py` | title, bubbles, burst, shock lines, hadith card |

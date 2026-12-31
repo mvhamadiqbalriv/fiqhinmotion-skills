@@ -4,8 +4,8 @@ Semua tokoh yang bisa dipakai ulang. Model Dika dan Rafi ada di `mesin/karakter.
 
 ![Semua tokoh](karakter/semua.jpg)
 
-**Status:** Dika dan Rafi sudah disetujui dan dipakai. Tokoh lain **usulan** sampai pemilik proyek menyetujuinya; nama, umur, dan sifatnya masih bisa berubah.
-Umur dan hubungan Dika dan Rafi juga usulan, karena sebelumnya belum pernah ditulis.
+**Status:** semua tokoh di halaman ini boleh dipakai (persetujuan pemilik proyek, 31 Desember 2026). Suara tokoh selain Dika dan Rafi **belum** dipilih.
+Tokoh baru di luar daftar ini tetap perlu persetujuan dulu.
 
 ## Aturan untuk semua tokoh
 - **Tanpa mata, hidung, dan mulut**, kucing juga. Perasaan ditunjukkan lewat kepala, tangan, badan, dan jeda.
