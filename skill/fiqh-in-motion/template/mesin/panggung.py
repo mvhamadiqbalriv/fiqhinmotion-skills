@@ -1,5 +1,5 @@
 """Penggerak adegan untuk episode dari dasar/. adegan.py cukup berisi data (LATAR, GERAK, KAMERA, LETAK) dan fungsi benda(); yang tidak ditulis di sana
-memakai gerak otomatis: yang bicara membuka tangan, yang mendengar menengok dan mengangguk, keduanya menyimak selama hadis."""
+memakai gerak otomatis: yang bicara membuka tangan, yang mendengar menengok dan mengangguk, selama hadis bergantian membuka tangan."""
 import os
 import sys
 import time
@@ -15,15 +15,16 @@ from mathutils import Matrix as M
 from mathutils import Vector as V
 from ruang import BK, P, RX, RY, RZ, ease, set_arm, track
 
-FPS, X = 30, A.X
+FPS, X, TURUN, DEKAT = 30, A.X, 0, .7                       # TURUN: turunnya badan saat duduk, diisi latarnya. DEKAT: benda yang pindah lebih jauh dari ini dalam satu shot melompat dan dilaporkan awas.py
 SH = {n: t for n, t, _ in T.SHOTS}; NAMA = [n for n, _, _ in T.SHOTS]; SUMBER = ("buku", "nomor", "rasul", "hadis")
 AWAL = dict(x=0, y=0, z=0, R="rest", L="rest", lean=0, nod=0, yaw=0, turn=0, tilt=0, ayun=0, irama=1.1, kR=0, kL=0)
 P.update(simak_kanan=((.25, .28, -.92), (-.66, .55, -.52), (-.70, .05, -.72), (0, -1, 0)), simak_kiri=((.25, .12, -.95), (-.68, .48, -.52), (-.70, 0, -.72), (0, -1, 0)),
          stop=((.34, .62, -.60), (.08, .90, .40), (.05, .30, .95), (0, 1, -.15)), ajak=((.40, .45, -.75), (.55, .75, .10), (.60, .75, .15), (-.1, .45, .9)),
+         paha=((.42, .30, -.86), (-.36, .74, -.55), (-.30, .82, -.45), (0, -.45, -.9)), pangku=((.30, .10, -.95), (-.80, .46, -.38), (-.88, .38, -.30), (0, -.4, -.9)),
          kaget=((.70, .25, -.45), (.60, .45, .65), (.55, .30, .80), (0, .9, .2)), tunjuk_bawah=((.30, .55, -.78), (.05, .62, -.78), (.05, .60, -.80), (-1, .2, 0)))
 RUANG = lambda at, arah=(0, .2, -1), telapak=(0, 0, -1): ("W", tuple(at), arah, telapak)      # tangan menuju satu titik di ruangan
 BADAN = lambda at, arah, telapak: ("B", tuple(at), arah, telapak)                              # tangan menuju satu titik terhadap badan: x ke luar, y ke depan, z tinggi
-GRIP = V((.05, .17, -.56)); PROPERTI = ("dika_sikat", "dika_busa", "dika_gelembung", "sandal_dika", "dika_dahan", "dika_ranting", "dika_melayang", "rafi_bungkus")
+GRIP = V((.05, .17, -.56)); PROPERTI = ("dika_kurma", "dika_belah", "dika_piring", "dika_sikat", "dika_busa", "dika_gelembung", "sandal_dika", "dika_dahan", "dika_ranting", "dika_melayang", "rafi_bungkus")
 _ = {"GERAK": {}, "KAMERA": {}, "LETAK": {}}; JADI = {}
 
 
@@ -37,6 +38,15 @@ def kata(baris, ke=0, shot=None):
     t = T.T[baris] + T.W[baris]["words"][ke][1]; return t - (SH[shot] if shot else max(a for a in SH.values() if a <= t))
 
 
+PEGANG = BADAN((.12, 1.16, 3.42), (-.86, .30, .20), (0, .12, .97))                             # benda kecil di atas jari, di depan dada
+MULUT = BADAN((.02, 1.16, 4.92), (-.85, -.25, .32), (.1, -.15, .95))                            # benda di ujung jari tepat di depan mulut
+
+
+def suap(mulai, tangan="R", lama=1.0):
+    """Tangan dari dada ke mulut lalu turun. Bendanya ditulis di LETAK: di tangan sebelum mulai, lalu None di mulai + 0,75."""
+    return ubah(mulai, .5, **{tangan: MULUT, "nod": 8}) + ubah(mulai + lama, .5, **{tangan: "rest", "nod": 2})
+
+
 def frasa(i): return T.phrases("n2")[i][1] - SH["hadis"]
 
 
@@ -47,25 +57,40 @@ def langkah(mulai, dari, ke, n, lama=.42, jeda=.55, sumbu="x"):
     return r
 
 
+def TANGAN_R(): return "paha" if TURUN else "simak_kanan"
+
+
+def TANGAN_L(): return "pangku" if TURUN else "simak_kiri"
+
+
 def otomatis(s, nm):
     """Gerak bawaan satu tokoh di satu shot."""
     q = 1 if nm == "dika" else -1; dekat = s.startswith(("dika", "rafi")); mulai = SH[s]; i = NAMA.index(s); habis = T.SHOTS[i + 1][1] if i + 1 < len(NAMA) else T.END
     if s in SUMBER:
         r = []
+        if s in ("nomor", "rasul"): r += ubah(.1, .45, turn=q * 16, tilt=q * 5) + ubah(.7 + .2 * (q < 0), .25, nod=16) + ubah(1.0 + .2 * (q < 0), .3, nod=7) + ubah(1.5, .5, turn=q * 4, tilt=q * 2)      # saling pandang, mengangguk, lalu menyimak
         if s == "hadis":
-            for j, (_f, a, _b) in enumerate(T.phrases("n2")): a -= mulai; r += ubah(a, .4, turn=q * (14 if j % 2 else 4), tilt=q * (6 if j % 2 else 2)) + ubah(a + .5 + .15 * (q < 0), .25, nod=15) + ubah(a + .85 + .15 * (q < 0), .3, nod=8)
-        return dict(x=q * X, R="simak_kanan", L="simak_kiri", yaw=q * 14, turn=q * 4, nod=9, tilt=q * 3, lean=3), r
+            for j, (_f, a, z) in enumerate(T.phrases("n2")):       # tiap frasa satu orang membuka tangan, yang lain menoleh dan mengangguk
+                a -= mulai; z -= mulai; giliran = (j % 2 == 0) == (q > 0); dalam = "L" if q > 0 else "R"; diam = TANGAN_L() if q > 0 else TANGAN_R()
+                if giliran: r += ubah(a, .45, **{dalam: ("open", "ajak")[j // 2 % 2]}, turn=q * 15, tilt=q * 7, nod=2, yaw=q * 22, lean=5) + ubah(max(a + 1.0, z - .1), .45, **{dalam: diam}, nod=8, lean=2)
+                else: r += ubah(a + .1, .45, turn=q * 20, tilt=q * 3, yaw=q * 12) + ubah(a + .6, .25, nod=17) + ubah(a + .95, .3, nod=7) + ubah(max(a + 1.6, z - .5), .25, nod=15) + ubah(max(a + 1.9, z - .2), .3, nod=8)
+        return dict(x=q * X, R=TANGAN_R(), L=TANGAN_L(), yaw=q * 14, turn=q * 4, nod=9, tilt=q * 3, lean=3), r
     a, r = dict(x=q * X, yaw=q * (10 if dekat else 24), turn=q * (4 if dekat else 6), nod=1, tilt=q * 3), []
     for j, k in enumerate(k for k in T.T if mulai - .01 <= T.T[k] < habis):
         b, e = T.T[k] - mulai, T.T[k] + T.end(k) - mulai
-        if k[0] == nm[0]: r += ubah(max(0, b - .1), .4, R=("open", "ajak")[j % 2], lean=4, nod=-3, tilt=q * 6) + ubah(e + .1, .4, R="rest", lean=0, nod=1)
+        if k[0] == nm[0]: r += ubah(max(0, b - .1), .4, R=("open", "ajak")[j % 2], lean=4, nod=-3, tilt=q * 6) + ubah(e + .1, .4, R=AWAL["R"], lean=0, nod=1)
         elif k[0] in "dr": r += ubah(b + .2, .35, tilt=q * 7, nod=4) + ubah(max(b + .6, e - .15), .22, nod=13) + ubah(max(b + .85, e + .1), .28, nod=2)
+        else:                                                      # narator: bergantian saling pandang, membuka tangan, mengangguk
+            c = b + .2 + (q < 0) * max(.9, (e - b) * .45); r += ubah(b + .1, .45, turn=q * 14, tilt=q * 6) + ubah(c, .4, **{"L" if q > 0 else "R": "open"}, lean=4, nod=3) + ubah(c + 1.1, .45, **{"L" if q > 0 else "R": "rest"}, lean=0, nod=12) + ubah(c + 1.6, .35, nod=3)
     return a, r
 
 
 def siap(LATAR, GERAK, KAMERA, LETAK, benda=None):
     """Dipanggil adegan.py sesudah semua datanya ditulis."""
+    global X, TURUN
     _.update(GERAK=GERAK, KAMERA=KAMERA, LETAK=LETAK)
+    if LATAR: L = __import__(LATAR); L.pasang(); X, TURUN = A.X, getattr(L, "TURUN", 0)
+    if TURUN: AWAL.update(R="paha", L="paha")
     for apa, d in (("GERAK", GERAK), ("KAMERA", KAMERA)):
         for s in d:
             if s not in SH: sys.exit(f'{apa}: shot "{s}" tidak ada di waktu.py. Yang ada: {", ".join(NAMA)}')
@@ -73,11 +98,12 @@ def siap(LATAR, GERAK, KAMERA, LETAK, benda=None):
         for nm in ("dika", "rafi"):
             a, r = otomatis(s, nm); g = GERAK.get(s, {}).get(nm)
             if g: a, r = {**a, **g[0]}, g[1]
+            if TURUN: a = {k: "paha" if v == "rest" else v for k, v in a.items()}; r = [(*x[:3], "paha" if x[3] == "rest" else x[3]) for x in r]
             for k in {*a, *(x[2] for x in r)} - set(AWAL): sys.exit(f"GERAK {s} {nm}: tidak mengenal {k}. Pilihan: {', '.join(AWAL)}")
             for v in [a.get("R"), a.get("L"), *(x[3] for x in r if x[2] in "RL")]:
                 if isinstance(v, str) and v not in P: sys.exit(f'GERAK {s} {nm}: pose tangan "{v}" tidak ada. Pilihan: {", ".join(P)}')
             JADI[s, nm] = {**AWAL, **a}, r
-    if LATAR: __import__(LATAR).pasang()
+            if TURUN and any(k in ("ayun", "kR", "kL") for k in [*(g[0] if g else {}), *(x[2] for x in r)]): sys.exit(f"GERAK {s} {nm}: di latar ini mereka duduk, jadi ayun, kR, kL, dan langkah() tidak bisa dipakai")
     asli = A.room
 
     def room():
@@ -85,6 +111,7 @@ def siap(LATAR, GERAK, KAMERA, LETAK, benda=None):
         for o in list(bpy.data.objects):
             if o.name.startswith(PROPERTI): [setattr(c, "hide_render", True) for c in o.children_recursive]; o.hide_render = True      # benda cerita asal latar ini
             elif o.type == "MESH" and not o.parent and o.data.materials and o.data.materials[0].name == "flat#CDBDA2": o.name = "bayang_dika" if o.location.x > 0 else "bayang_rafi"
+            elif TURUN and not o.parent and o.type == "MESH" and all(abs(v.co.x) < .9 and -.1 < v.co.y < 1.1 and 1.45 < v.co.z < 2.4 for v in o.data.vertices) or o.name.startswith("tulisan"): o.hide_render = True      # kotak oleh-oleh di balkon
         if benda: benda()
         for n in LETAK:
             if n not in bpy.data.objects: sys.exit(f'LETAK: benda "{n}" tidak dibuat di benda()')
@@ -99,9 +126,13 @@ def bawaan_kamera(s):
     i = NAMA.index(s); r = 1.2 if i % 2 else -1.2
     if s == "buku": return ((BK + 1.6, 11, 10.5), (BK, 0, 2.5), 6.6, 2.5, .8), ((BK + .5, 11, 9.6), (BK, 0, 2.2), 5.5, 0, .8)
     if s == "nomor": return ((BK - .9, 10, 11), (BK, 0, 2.35), 5.3, -2.5, .8), ((BK - .2, 10, 11), (BK, 0, 2.15), 4.7, -1, .8)
+    if TURUN and s in ("rasul", "hadis"): return ((0, 24, 9.4), (0, 0, 5.75), 7.4 if s == "rasul" else 7.9, 0, .9), ((0, 24, 8.6), (0, 0, 6.35), 7.9 if s == "rasul" else 7.6, 0, .9)
+    if TURUN and s.startswith("dua"): return ((.4, 22, 9.2), (0, 0, 5.05), 7.8, r, .5), ((.4, 22, 9.2), (0, 0, 4.95), 7.4, 0, .5)
     if s in ("rasul", "hadis"): return ((0, 24, 8.4), (0, 0, 6.5), 7.7 if s == "rasul" else 8.1, 0, .9), ((0, 24, 7.6), (0, 0, 6.72), 8.1 if s == "rasul" else 7.6, 0, .9)
     if s.startswith("dua"): return ((.5, 22, 5.8), (.05, 0, 5.75), 8.0, r, .4), ((.5, 22, 5.8), (.05, 0, 5.75), 7.5, 0, .4)
-    q = 1 if s.startswith("dika") else -1; return ((q * 1.1, 18, 6.0), (q * X, 0, 5.95), 5.6, r, .33), ((q * 1.4, 18, 6.0), (q * X, 0, 5.95), 5.2, r * 1.5, .33)
+    q = 1 if s.startswith("dika") else -1
+    if TURUN: return ((q * 1.1, 18, 6.2), (q * X, 0, 5.45), 5.5, r, .33), ((q * 1.4, 18, 6.2), (q * X, 0, 5.45), 5.1, r * 1.5, .33)
+    return ((q * 1.1, 18, 6.0), (q * X, 0, 5.95), 5.6, r, .33), ((q * 1.4, 18, 6.0), (q * X, 0, 5.95), 5.2, r * 1.5, .33)
 
 
 def kamera(t):
@@ -130,36 +161,44 @@ def sikap(nm, t):
         if k not in "RL": g[k] = track(u, kunci(k, float))
     if s.startswith(("dika", "rafi")) and not s.startswith(nm) and nm not in _["GERAK"].get(s, {}): g["x"] += q * 5      # tokoh lain disingkirkan dari gambar dekat
     talk = sum(exp(-((t - T.T[k] - w[1] - .1) / .09) ** 2) for k in T.T if k[0] == nm[0] for w in T.W[k]["words"]); br = sin(t * 2.1 + q)
-    m = RX(-g["lean"] - 1.2 * talk) @ RY(.8 * br); hip = V((0, 0, 2.3)); a1 = g["ayun"] * sin(pi * g["irama"] * u + (.6 if q > 0 else 1.7)); g["z"] -= 2.2 * (1 - cos(rad(a1)))
+    m = RX(-g["lean"] - 1.2 * talk) @ RY(.8 * br); kaki = .45 if TURUN else 1; g["kaki"] = g["yaw"] * kaki; m = RZ(g["yaw"] * (1 - kaki)) @ m; g["z"] -= TURUN; hip = V((0, 0, 2.3)); a1 = g["ayun"] * sin(pi * g["irama"] * u + (.6 if q > 0 else 1.7)); g["z"] -= 2.2 * (1 - cos(rad(a1)))
     g.update(talk=talk, br=br, m=m, kakiR=g["kR"] + a1, kakiL=g["kL"] - a1)
-    badan = M.Translation((g["x"], g["y"], g["z"])) @ RZ(g["yaw"]).to_4x4() @ (M.Translation(hip) @ m.to_4x4() @ M.Translation(-hip))
+    badan = M.Translation((g["x"], g["y"], g["z"])) @ RZ(g["kaki"]).to_4x4() @ (M.Translation(hip) @ m.to_4x4() @ M.Translation(-hip))
     for k, z in (("R", 1), ("L", -1)): g[k] = track(u, kunci(k, lambda v: P[v] if isinstance(v, str) else raih(nm, z, v, badan)))
     return g
 
 
+def tempat(di):
+    if not isinstance(di[0], str): return M.Translation(di[:3]) @ RZ(di[3] if len(di) > 3 else 0).to_4x4()
+    kaki = di[1].startswith("kaki"); return bpy.data.objects[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ M.Translation((0, 0, 0) if kaki else GRIP)
+
+
 def taruh(t):
     """Benda di LETAK: {nama: [(shot, detik sejak shot, tempat)]}; tempat = (x, y, z) | (x, y, z, putar) | ("dika", "R") | ("dika", "kakiR") | None."""
-    ob = bpy.data.objects
+    ob = bpy.data.objects; awal = shot(t)[1]
     for n, d in _["LETAK"].items():
-        di = None
+        di = dari = None; kapan = 0
         for s, a, w in d:
-            if t >= SH[s] + a - 1e-6: di = w
+            if t >= SH[s] + a - 1e-6: dari, di, kapan = di, w, SH[s] + a
         o = ob[n]
         for c in o.children_recursive: c.hide_render = di is None
         if di is None: continue
-        if isinstance(di[0], str):
-            kaki = di[1].startswith("kaki"); o.matrix_world = ob[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ M.Translation((0, 0, 0) if kaki else GRIP)
-        else: o.matrix_world = M.Translation(di[:3]) @ RZ(di[3] if len(di) > 3 else 0).to_4x4()
+        m = tempat(di); q = (t - kapan) / .2
+        if dari and q < 1 and kapan > awal + .01:                  # diambil atau ditaruh: meluncur kalau tangannya memang sudah di sana
+            l = tempat(dari)
+            if (l.translation - m.translation).length < DEKAT: m = l.lerp(m, ease(q))
+        o.matrix_world = m
 
 
 def tubuh(t):
     ob = bpy.data.objects; hip = V((0, 0, 2.3))
     for nm in ("dika", "rafi"):
-        g = sikap(nm, t); r, b, h = ob[nm], ob[nm + "_body"], ob[nm + "_head"]; r.location = (g["x"], g["y"], g["z"]); r.rotation_quaternion = RZ(g["yaw"]).to_quaternion()
-        for d in "RL": l = ob[f"{nm}_leg{d}"]; l.rotation_mode = "QUATERNION"; l.rotation_quaternion = RX(g["kaki" + d]).to_quaternion()
+        g = sikap(nm, t); r, b, h = ob[nm], ob[nm + "_body"], ob[nm + "_head"]; r.location = (g["x"], g["y"], g["z"]); r.rotation_quaternion = RZ(g["kaki"]).to_quaternion()
+        for d in "RL" * (not TURUN): l = ob[f"{nm}_leg{d}"]; l.rotation_mode = "QUATERNION"; l.rotation_quaternion = RX(g["kaki" + d]).to_quaternion()
         b.rotation_quaternion = g["m"].to_quaternion(); b.location = hip - g["m"] @ hip
         h.rotation_quaternion = (RZ(g["turn"]) @ RY(g["tilt"] + g["br"]) @ RX(-g["nod"] - 4.5 * g["talk"])).to_quaternion()
-        ob["bayang_" + nm].location = (g["x"], g["y"] - .05, .06 if A.TABLE else .002); set_arm(nm, 1, g["R"]); set_arm(nm, -1, g["L"])
+        if not TURUN: ob["bayang_" + nm].location = (g["x"], g["y"] - .05, .06 if A.TABLE else .002)
+        set_arm(nm, 1, g["R"]); set_arm(nm, -1, g["L"])
     bpy.context.view_layer.update(); ob["dika_hat"].matrix_world = ob["dika_skull"].matrix_world @ A.REST; taruh(t)
 
 
@@ -174,6 +213,15 @@ def pose(t):
 def kotak(nama, ukuran, warna, warna_gelap=None):
     """Kotak; titik nolnya di tengah alas."""
     p = K.piv(nama); A.box((0, 0, ukuran[2] / 2), ukuran, K.mat(warna, warna_gelap), .025, p); return p
+
+
+def piring(nama, warna="#F6F0E2", warna_gelap="#D8CCB4"):
+    p = K.piv(nama); K.loft([(0, 0, a, r, r) for a, r in ((0, .40), (.02, .55), (.05, .62), (.12, .86), (.145, .87), (.13, .80), (.075, .60), (.07, .3))], p, K.mat(warna, warna_gelap), n=40, line=.026); return p
+
+
+def kurma(nama):
+    """Kurma. Titik nolnya di bawah."""
+    p = K.piv(nama); K.ball((.30, .16, .16), (0, 0, .16), p, K.mat("#8A4B2A", "#5E2F1B"), line=.022); return p
 
 
 def bola(nama, jari, warna, warna_gelap=None): p = K.piv(nama); K.ball((jari,) * 3, (0, 0, jari), p, K.mat(warna, warna_gelap)); return p

@@ -26,11 +26,19 @@ class Alur(unittest.TestCase):
     def test_baru_dari_semua_dasar(self):
         for d in ("dasar", "contoh-bersin", "bau", "naruh", "satu", "rukuk"):
             with self.subTest(d):
-                r = self.buat("baru", "uji-" + d, d); self.assertEqual(r.returncode, 0, r.stderr); e = self.akar / "episode" / ("uji-" + d)
+                r = self.buat("baru", "uji-" + d, d, *["salin"] * (d != "dasar")); self.assertEqual(r.returncode, 0, r.stderr); e = self.akar / "episode" / ("uji-" + d)
                 self.assertFalse((e / "persetujuan.json").exists()); self.assertIn("Belum dicek", P.baca(e / "kartu-sumber.md"))
                 self.assertEqual(self.buat("uji-" + d, "taksir").returncode, 0); err = P.periksa(e)["errors"]
                 self.assertTrue(err); self.assertTrue(all("Arab" in x or "tidak ada di kartu" in x for x in err), err)      # hanya kartu sumbernya yang masih kosong
-                self.assertIn("MESIN", P.baca(e / "adegan.py"))
+                self.assertIn("MESIN", P.baca(e / "adegan.py")); self.assertEqual(self.salinan(e), {"dasar": None}.get(d, d))      # gerak lama ketahuan
+                if d == "satu":
+                    shutil.copy(self.akar / "episode/satu/kartu-sumber.md", e); r = self.buat("uji-satu", "cek", "semua"); self.assertNotEqual(r.returncode, 0); self.assertIn("masih milik episode satu", r.stderr)
+
+    def salinan(self, e):
+        r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import periksa as P; print(P.gerak_salinan(sys.argv[2]) or '')", str(self.t / "mesin"), str(e)], capture_output=True, encoding="utf-8"); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout.strip() or None
+
+    def test_latar_balkon(self):
+        self.assertEqual(self.buat("baru", "uji", "dasar", "balkon").returncode, 0); self.assertTrue((self.akar / "episode/uji/balkon.py").is_file())
 
     def test_dasar(self):
         """Episode dari dasar/: ALUR yang salah ditolak dengan alasan, dan nomor atau jumlah frasa lain tetap jalan."""
@@ -43,10 +51,10 @@ class Alur(unittest.TestCase):
             with self.subTest(kata): (e / "waktu.py").write_text(w.replace(lama, baru), encoding="utf-8"); self.assertIn(kata, " ".join(P.periksa(e)["errors"]))
 
     def test_baru_menolak(self):
-        self.assertNotEqual(self.buat("baru", "satu").returncode, 0); self.assertNotEqual(self.buat("baru", "Nama Salah").returncode, 0); self.assertNotEqual(self.buat("baru", "x", "tempat").returncode, 0)
+        self.assertNotEqual(self.buat("baru", "satu").returncode, 0); self.assertNotEqual(self.buat("baru", "Nama Salah").returncode, 0); r = self.buat("baru", "x", "satu"); self.assertNotEqual(r.returncode, 0); self.assertIn("dasar", r.stderr); self.assertNotEqual(self.buat("baru", "x", "tempat", "salin").returncode, 0)
 
     def test_draf_tidak_tertimpa(self):
-        lama = P.baca(self.akar / "episode/puasa-syaban/naskah.md"); self.assertEqual(self.buat("baru", "puasa-syaban", "bau").returncode, 0); self.assertEqual(P.baca(self.akar / "episode/puasa-syaban/naskah.md"), lama)
+        lama = P.baca(self.akar / "episode/puasa-syaban/naskah.md"); self.assertEqual(self.buat("baru", "puasa-syaban", "bau", "salin").returncode, 0); self.assertEqual(P.baca(self.akar / "episode/puasa-syaban/naskah.md"), lama)
 
     def test_taksiran_menahan_render(self):
         e = self.akar / "episode/satu"; self.assertNotEqual(self.buat("satu", "taksir").returncode, 0); (e / "suara/waktu.json").unlink(); self.assertEqual(self.buat("satu", "taksir").returncode, 0)

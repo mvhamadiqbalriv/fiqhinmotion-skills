@@ -2,8 +2,8 @@
 
   python buat.py siap                                cek Blender, peramban, FFmpeg, dan pustaka di komputer ini
   python buat.py baru nama-episode                   folder baru dari dasar/, latar ruang tamu; gerak dan kameranya sudah jalan
-  python buat.py baru nama-episode dasar teras       sama, latar lain: teras (malam) atau jalan (pagi)
-  python buat.py baru nama-episode bau               dari salinan episode lain; geraknya harus ditulis ulang
+  python buat.py baru nama-episode dasar teras       sama, latar lain: teras (malam), jalan (pagi), balkon (sore, keduanya duduk)
+  python buat.py baru nama-episode bau salin         salinan episode lain, hanya kalau dasar tidak cukup; semua geraknya harus ditulis ulang
 
   python buat.py contoh-bersin periksa               cocokkan naskah, suara, teks di layar, dan kartu sumber
   python buat.py contoh-bersin taksir                waktu kata perkiraan, untuk storyboard sebelum rekam suara
@@ -11,7 +11,8 @@
   python buat.py contoh-bersin pasang d1=a r1=b      pasang take pilihan pemilik dari suara/take/
   python buat.py contoh-bersin waktu                 garis waktu shot dan kata
   python buat.py contoh-bersin lapisan               buat semua lapisan teks (otomatis diulang kalau isinya berubah)
-  python buat.py contoh-bersin cek semua             gambar diam tiap shot, balon, dan transisi -> hasil/cek/lembar.png
+  python buat.py contoh-bersin cek semua             gambar diam tiap shot, balon, dan transisi -> hasil/cek/lembar.png, plus pengawas gerak
+  python buat.py contoh-bersin awas                  pengawas gerak saja: benda melompat, tangan kosong ke mulut, tokoh diam (tanpa gambar)
   python buat.py contoh-bersin cek 0.7,transisi      detik pilihan; "transisi" = tengah semua transisi
   python buat.py contoh-bersin gerak 4 10-16         gerak kasar 4 gambar per detik, seluruhnya atau detik 10-16 -> hasil/gerak/
   python buat.py contoh-bersin setuju naskah "Nama"  catat persetujuan: naskah, gambar, atau fikih (opsional). Hanya setelah orangnya bilang ya
@@ -43,10 +44,20 @@ def jalan(e, daftar, skala, skrip=None):
     os.makedirs(e + "/hasil", exist_ok=True); b = blender(); p = []
     for i, a in enumerate(daftar):
         f = open(f"{e}/hasil/blender{i}.log", "w", encoding="utf-8")
-        p.append((subprocess.Popen([b, "-b", "--python-exit-code", "1", "-P", skrip or e + "/adegan.py", "--", *a], stdout=f, stderr=subprocess.STDOUT, env={**os.environ, "SKALA": str(skala)}), f.name))
+        p.append((subprocess.Popen([b, "-b", "--python-exit-code", "1", "-P", (skrip[i] if isinstance(skrip, list) else skrip) or e + "/adegan.py", "--", *a], stdout=f, stderr=subprocess.STDOUT, env={**os.environ, "SKALA": str(skala)}), f.name))
     for q, f in p:
         q.wait(); s = open(f, encoding="utf-8", errors="replace").read(); print(next((l for l in s.splitlines()[::-1] if l.startswith("SELESAI")), "GAGAL, lihat " + f))
         if q.returncode or "SELESAI" not in s: sys.exit(1)
+
+
+def awas(e, bareng=()):
+    """Pengawas gerak, bisa bersama gambar diam. Catatannya di hasil/awas.txt."""
+    f = e + "/hasil/awas.txt"; os.makedirs(e + "/hasil", exist_ok=True); os.path.exists(f) and os.remove(f)
+    jalan(e, [*bareng, [e, f]], 50, [*[None] * len(bareng), H + "/mesin/awas.py"]); return f
+
+
+def cetak_awas(f):
+    isi = open(f, encoding="utf-8").read().splitlines(); print(f"PENGAWAS GERAK: {len(isi)} catatan" + (". Perbaiki, atau sebutkan ke pemilik beserta alasannya kalau memang disengaja:" if isi else " (tetap lihat gambarnya)")); [print("  - " + x) for x in isi]
 
 
 def folder(nama):
@@ -99,16 +110,20 @@ def siap():
     if kurang: sys.exit("Belum siap: " + ", ".join(kurang))
 
 
-TEMPAT = {"teras": "bau", "jalan": "naruh"}                 # latar yang bisa dipakai episode dari dasar/, dan episode asalnya
+TEMPAT = {"teras": "bau", "jalan": "naruh", "balkon": "satu"}                 # latar yang bisa dipakai episode dari dasar/, dan episode asalnya
 
 
 def baru(nama, dari="dasar", latar=None):
     """Folder episode baru dari salinan episode lain, tanpa hasil, rekaman, persetujuan, dan kartu sumber lamanya."""
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nama): sys.exit("Nama folder: huruf kecil, angka, dan tanda hubung saja.")
+    if dari != "dasar" and latar != "salin":
+        sys.exit(f"Mulai dari dasar, geraknya sudah jalan: python buat.py baru {nama}, atau baru {nama} dasar {'|'.join(TEMPAT)} (balkon: keduanya duduk, cocok untuk makan dan mengobrol)."
+                 f"\nMenyalin {dari} berarti semua gerak, kamera, dan bendanya harus ditulis ulang. Kalau dasar memang tidak cukup: python buat.py baru {nama} {dari} salin")
+    if latar == "salin": latar = None
     asal = folder(dari); repo = os.path.normpath(H + "/../../../episode"); e = os.path.join(repo if os.path.isdir(repo) else H, nama)
     if not os.path.exists(asal + "/adegan.py") or os.path.basename(asal) in P.KHUSUS: sys.exit(f"{dari} tidak bisa dijadikan dasar episode baru.")
     if os.path.exists(e + "/adegan.py"): sys.exit("Sudah ada: " + e)
-    if latar and (dari != "dasar" or latar not in TEMPAT): sys.exit("Latar hanya untuk dasar. Pilihan: " + ", ".join(TEMPAT) + "; kosongkan untuk ruang tamu.")
+    if latar and latar not in TEMPAT: sys.exit("Latar hanya untuk dasar. Pilihan: " + ", ".join(TEMPAT) + "; kosongkan untuk ruang tamu.")
     shutil.copytree(asal, e, dirs_exist_ok=True, ignore=lambda d, isi: [n for n in isi if n in ("hasil", "suara", "persetujuan.json", "__pycache__", "render.md") or n.endswith(".md") or os.path.exists(os.path.join(e, os.path.relpath(d, asal), n)) and not os.path.isdir(os.path.join(d, n))])
     if latar: shutil.copy(folder(TEMPAT[latar]) + f"/{latar}.py", e)
     for n in ("adegan.py", "susun.py"):
@@ -142,11 +157,13 @@ if __name__ == "__main__":
         P.jaga(e, ("naskah", "gambar"))
         if "_taksiran" in P.baca_json(e + "/suara/waktu.json"): sys.exit("DITAHAN: suara/waktu.json masih taksiran. Rekam dan pasang suaranya dulu.")
     if c == "periksa": sys.exit(0)
+    if r["salinan"] and c in ("cek", "gerak", "awas", "render", "video"): sys.exit(f"DITAHAN: gerak di adegan.py masih milik episode {r['salinan']}. Tulis ulang GERAK dan kameranya untuk cerita ini, atau mulai lagi dari dasar.")
     elif c == "lapisan": py(e, "susun.py", "lapisan", *a) if a else lapisan(e)
     elif c == "cek":
         lapisan(e); d = e + "/hasil/cek"; os.makedirs(d, exist_ok=True); ts = ["%.2f" % t for t in P.waktu_cek(e, a[0] if a else "semua")]; print(len(ts), "gambar diam:", ",".join(ts))
         [os.remove(f) for f in glob.glob(d + "/s*.png") + glob.glob(d + "/sidik.txt")]
-        jalan(e, [[d, "still", ",".join(ts[i::n])] for i in range(n) if ts[i::n]], 50); py(e, "susun.py", "cek", d, d + "/lembar.png"); catat(d + "/sidik.txt", P.sidik(e, "gambar")); print(d + "/lembar.png")
+        diam = [[d, "still", ",".join(ts[i::n])] for i in range(n) if ts[i::n]]; f = awas(e, diam) if not a or "semua" in a[0] else jalan(e, diam, 50); py(e, "susun.py", "cek", d, d + "/lembar.png"); catat(d + "/sidik.txt", P.sidik(e, "gambar")); print(d + "/lembar.png"); f and cetak_awas(f)
+    elif c == "awas": cetak_awas(awas(e))
     elif c == "gerak":
         d = e + "/hasil/gerak"; os.makedirs(d, exist_ok=True); [os.remove(f) for f in glob.glob(d + "/g*.png")]; fps = float(a[0]) if a else 4; x, y = map(float, a[1].split("-")) if len(a) > 1 else (0, P.garis_waktu(e)["END"])
         ts = ["%.2f" % (x + i / fps) for i in range(int((y - x) * fps))]; k = -(-len(ts) // n); jalan(e, [[e, d, ",".join(ts[i * k:i * k + k])] for i in range(n) if ts[i * k:i * k + k]], 100, H + "/mesin/gerak.py")

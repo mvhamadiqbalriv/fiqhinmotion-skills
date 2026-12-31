@@ -161,6 +161,41 @@ def cek_balon(q, baris, timing, g, khusus, err):
             if ucapan[:len(teks)] != teks: err.append(f'balon {n}: "{" ".join(b["teks"])}" beda dari ucapan {mulai[0]} mulai kata ke-{mulai[1]}')
 
 
+def cek_balon_muat(q, err):
+    """Tepi balon dihitung dengan huruf aslinya, rumus yang sama dengan teks.balon. Dilewati kalau Pillow belum ada; lapisan tetap memeriksanya lagi."""
+    try: from PIL import ImageFont
+    except ImportError: return
+    huruf = Path(__file__).resolve().parent.parent / "font/baloo-2-latin-800-normal.woff"
+    for b in q["balon"]:
+        x, y = b["pusat"]; f = ImageFont.truetype(str(huruf), round(b["ukuran"])); w = max(f.getlength(l.replace("*", "")) for l in b["teks"]) / 2 + 74; h = b["ukuran"] * .54 * len(b["teks"]) + 48
+        if x - w < 0 or x + w > 1080 or y - h < 0: err.append(f'balon {b["nama"]}: tepinya keluar dari layar (kiri {x - w:.0f}, kanan {x + w:.0f}, atas {y - h:.0f}; layar 0-1080); geser pusatnya, kecilkan ukurannya, atau pecah jadi dua balon')
+
+
+def isi_gerak(p):
+    """Potongan gerak dan kamera yang ditulis di adegan.py: {(nama daftar, kunci...): isi}."""
+    try: pohon = ast.parse(baca(p)).body
+    except (SyntaxError, OSError): return {}
+    r = {}
+    def urai(jalur, v):
+        if isinstance(v, ast.Dict) and v.keys and all(isinstance(k, ast.Constant) for k in v.keys):
+            for k, w in zip(v.keys, v.values): urai((*jalur, k.value), w)
+        else: r[jalur] = ast.dump(v)
+    for b in pohon:
+        if isinstance(b, ast.Assign) and getattr(b.targets[0], "id", "") in ("GERAK", "TR", "C", "KAMERA") and isinstance(b.value, ast.Dict): urai((b.targets[0].id,), b.value)
+    return r
+
+
+def gerak_salinan(akar):
+    """Nama episode lain yang geraknya masih dipakai lebih dari separuh, atau None. Episode yang gambarnya sudah disetujui tidak diperiksa."""
+    akar = Path(akar).resolve(); punya = isi_gerak(akar / "adegan.py")
+    if not punya or not status(akar, "gambar"): return None
+    template = Path(__file__).resolve().parent.parent
+    for lain in [*sorted((template / "../../../episode").resolve().glob("*/adegan.py")), template / "contoh-bersin/adegan.py"]:
+        if lain.parent.resolve() == akar or status(lain.parent, "gambar") and lain.parent.name != "contoh-bersin": continue
+        asal = isi_gerak(lain); sama = sum(asal.get(k) == v for k, v in punya.items())
+        if sama > 5 and sama > len(punya) / 2: return lain.parent.name
+
+
 def cek_python(akar, khusus, err):
     for n in ("waktu.py", "adegan.py", "susun.py"):
         try: pohon = ast.parse(baca(akar / n))
@@ -207,13 +242,17 @@ def periksa(akar):
         if kata(" ".join(q["judul"])) != kata(q["judul_kecil"]): err.append("judul dan judul_kecil berbeda")
         if q["tanda"] != "@fiqhinmotion": err.append("tanda air harus @fiqhinmotion")
         q["pembuka_hadis"]; cek_hadis(q, baris, kartu, err, warn); cek_balon(q, baris, timing, g, khusus, err)
+        if not khusus: cek_balon_muat(q, err)
     except (KeyError, TypeError, AttributeError, IndexError) as x: err.append(f"isi JSON tidak lengkap atau salah bentuk: {type(x).__name__} {x}")
     buka = klaim_terbuka(kartu)
     if buka: warn.append("klaim belum dicek: " + ", ".join(buka))
-    if gerak_hadis_bawaan(akar): warn.append('selama hadis tokohnya masih memakai gerak bawaan (diam menyimak); tulis GERAK["hadis"] di adegan.py supaya isinya diperagakan')
+    if gerak_hadis_bawaan(akar): warn.append('selama hadis tokohnya masih memakai gerak bawaan (bergantian membuka tangan dan mengangguk); tulis GERAK["hadis"] di adegan.py supaya isinya diperagakan')
+    r["salinan"] = gerak_salinan(akar)
+    if r["salinan"]: warn.append(f"gerak dan kamera di adegan.py masih milik episode {r['salinan']}; cek dan render ditahan sampai GERAK dan C ditulis ulang untuk cerita ini")
     kosong = [t for t in WAJIB_SETUJU if status(akar, t)]
     if kosong: warn.append("belum disetujui: " + ", ".join(kosong))
     info.append("review fikih (opsional): " + ((status(akar, "fikih") or "sudah").removeprefix("fikih: ")))
+    info.append("[OK] hanya berarti naskah, teks, waktu, dan sumbernya cocok; gambar dan gerak dinilai lewat cek semua")
     r["ok"] = not err; return r
 
 
