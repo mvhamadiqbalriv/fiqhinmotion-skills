@@ -46,13 +46,15 @@ After the person says yes, record it: `python buat.py <episode> setuju naskah "N
    | `contoh-bersin` | a sneeze or another shock, burst bubbles | the living room in `ruang.py` |
 
    Do not start from `tempat`: it has its own render code and does not work with `buat.py`.
-2. **Source card and script.** Fill `kartu-sumber.md` from opened sources, then `naskah.md` (one row per shot) and `lines.json`. `references/fikih.md`.
+2. **Source card and script.** Fill `kartu-sumber.md` from opened sources, then `naskah.md` (one row per shot, with the movement in *Gambar* and the counted things in *Benda*) and `lines.json`. `references/fikih.md`.
    Then `taksir` (estimated word times, no recording needed), `waktu.py` (shots), `episode.json` (all text on screen), and `periksa` until it says `[OK]`.
    Show the script with the result of **gate 1** and stop. After the yes: `setuju naskah`. If a spoken word changes later, run `taksir` again and ask for a new yes.
 3. **Storyboard.** Run `cek semua` first: a `dasar` episode already gives a full sheet. Then write the movement this story needs in `adegan.py` and check those
    seconds, for example `cek 0.7,12.5`. An episode copied from another one needs its scene file, `adegan.py` and `susun.py` rewritten before `cek` works. `cek semua` again, read the sheet with the checklist in
    `references/adegan.md`. It ends with `PENGAWAS GERAK`, notes from running the whole movement: things that jump or vanish, a hand at the mouth without food, both boys standing still.
-   Fix them (`awas` repeats only that, in seconds), and tell the user about every note you leave and why. Show the sheet and wait for a yes.
+   Fix them (`awas` repeats only that, in seconds), and tell the user about every note you leave and why.
+   **Then compare script and picture, line by line.** `cek semua` writes `hasil/cek/cocok.md` with the time, the stills, what the script asks and the things it counted. Open the stills of each line and
+   fill the last column: `ya` or `tidak`, and what you really see. Every `tidak` is fixed, or brought to the user as a script change. `setuju gambar` refuses an empty table. Show the sheet and wait for a yes.
 4. **Voices.** Say the credit estimate first and wait. Two takes per line, the user chooses, then `pasang`. `references/suara.md`.
 5. **Real timing.** Read `python buat.py <episode> waktu` again. `gerak` shows the movement between the stills: look for jumps and for hands or heads that touch.
    Then `cek semua` once more: every shot, every bubble and the middle of every transition. For one spot: `cek 0.7,1.5`. Show the stills with the result
@@ -76,6 +78,7 @@ Afterwards add every new lesson to the right file in `references/`, and push the
 | `mesin/teks.py` | title, bubbles, burst, shock lines, hadith card |
 | `dasar/` | the starting episode copied by `baru`; engine: `mesin/alur.py` (time), `mesin/panggung.py` (movement), `mesin/susunan.py` (text) |
 | `mesin/suara.py`, `mesin/gerak.py` | estimated times, recording and takes; rough movement preview |
+| `mesin/cocok.py`, `mesin/uji_alat.py` | script against picture, line by line; tells a broken Blender from a broken scene |
 | `mesin/awas.py` | movement watcher: jumps, empty hands at the mouth, standing still |
 | `kosong/` | empty source card and script, copied by `baru` |
 | `mesin/layar.py` | text motion, narrator subtitle, colour, sound mix, SRT, video |

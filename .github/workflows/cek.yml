@@ -46,7 +46,7 @@ jobs:
           python buat.py contoh-bersin cek 0.7,20.3
           python buat.py baru uji && cp contoh-bersin/kartu-sumber.md ../../../episode/uji/
           python buat.py uji taksir && python buat.py uji cek 1.25,15.5
-          python buat.py uji awas
+          sed -i "s/\"__main__\"/'__main__'/" ../../../episode/uji/adegan.py && python buat.py uji awas
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: lembar-cek, path: skill/fiqh-in-motion/template/contoh-bersin/hasil/cek/lembar.png}

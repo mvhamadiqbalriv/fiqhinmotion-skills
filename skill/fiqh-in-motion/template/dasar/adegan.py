@@ -3,7 +3,7 @@ Penjelasan lengkap dan contoh: references/adegan.md, bagian "Episode dari dasar"
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); MESIN = next(p for p in (H + "/../mesin", H + "/../../skill/fiqh-in-motion/template/mesin") if os.path.isdir(p)); sys.path[:0] = [H, MESIN]
 import bpy, gaya as G, panggung as S
-from panggung import BADAN, RUANG, PEGANG, frasa, kata, langkah, suap, ubah
+from panggung import BADAN, RUANG, PEGANG, bersihkan, frasa, kata, langkah, pungut, suap, ubah
 
 LATAR = next((n for n in ("teras", "jalan", "balkon") if os.path.isfile(f"{H}/{n}.py")), None)      # None = ruang tamu
 
@@ -17,7 +17,7 @@ KAMERA = {
 
 
 def benda():
-    """Benda cerita ini, misalnya S.gelas("gelas"), S.sandal("sandalR"), S.piring("piring"), S.kurma("kurma"), S.kotak("kado", (.8, .8, .6), "#C8896F")."""
+    """Benda cerita ini, misalnya S.gelas("gelas"), S.sandal("sandalR"), S.piring("piring"), S.kurma("kurma"), S.pisang("pisang0"), S.kotak("kado", (.8, .8, .6), "#C8896F")."""
 
 
 # {nama benda: [(shot, detik sejak shot mulai, tempat)]}; tempat = (x, y, z) | ("dika", "R") di tangan | ("dika", "kakiR") di kaki | None = tidak terlihat

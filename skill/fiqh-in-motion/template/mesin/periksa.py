@@ -77,6 +77,30 @@ def detik(titik, g, timing):
     return g["T"][titik[0]] + timing[titik[0]]["words"][titik[1]][1]
 
 
+def tabel_naskah(akar):
+    """Baris tabel shot di naskah.md: [{shot, baris: [...], gambar, benda (kalau kolomnya ada)}]. Daftar kosong kalau tabelnya tidak ada."""
+    p = Path(akar) / "naskah.md"; kepala, r = None, []
+    for b in baca(p).splitlines() if p.is_file() else []:
+        if not b.strip().startswith("|"): kepala = None; continue
+        k = [x.strip() for x in b.strip().strip("|").split("|")]
+        if kepala is None: kepala = [x.casefold() for x in k] if {"baris", "gambar"} <= {x.casefold() for x in k} else []; continue
+        if kepala and not re.fullmatch(r"[-: |]+", b.strip()): d = dict(zip(kepala, k)); d["baris"] = re.findall(r"[a-z]\d+", d.get("baris", "")); d.setdefault("gambar", ""); r.append(d)
+    return r
+
+
+def pindah_benda(akar, g):
+    """Detik saat benda di LETAK berpindah atau hilang di tengah shot, sejauh angkanya ditulis langsung. Sedikit sesudahnya, supaya tangan dan bendanya sama-sama terlihat."""
+    try: pohon = ast.parse(baca(Path(akar) / "adegan.py")).body
+    except (SyntaxError, OSError): return set()
+    awal = {n: t for n, t, _ in g["SHOTS"]}; r = set()
+    for b in pohon:
+        if isinstance(b, ast.Assign) and getattr(b.targets[0], "id", "") == "LETAK":
+            for x in ast.walk(b.value):
+                if isinstance(x, ast.Tuple) and len(x.elts) == 3 and all(isinstance(e, ast.Constant) for e in x.elts[:2]) and x.elts[0].value in awal and isinstance(x.elts[1].value, (int, float)) and x.elts[1].value > 0:
+                    hilang = isinstance(x.elts[2], ast.Constant); r.add(round(awal[x.elts[0].value] + x.elts[1].value + (-.1 if hilang else .15), 2))
+    return r
+
+
 def transisi(g):
     """[(detik sebelum potongan, detik di tengah transisi, detik mulai, lama)]; dibulatkan ke 0,01 karena itu nama berkas gambar diam."""
     return [(math.floor((t - .01) * 100) / 100, round(t + x / 2, 2), t, x) for _, t, x in g["SHOTS"][1:] if x]
@@ -90,6 +114,7 @@ def waktu_cek(akar, minta):
             batas = [t for _, t, _ in g["SHOTS"]] + [g["END"]]; hasil |= {round((a + b) / 2, 2) for a, b in zip(batas, batas[1:])}
             for b in baca_json(Path(akar) / "episode.json")["balon"]:
                 a, z = detik(b["mulai"], g, timing), detik(b["selesai"], g, timing); hasil.add(round(a + min(.6, (z - a) / 2), 2))
+            for t in sorted(pindah_benda(akar, g)): hasil |= {t} if all(abs(t - h) > .12 for h in hasil) else set()
         if m in ("semua", "transisi"): hasil |= {b for _, b, _, _ in tr}
         else: hasil.add(round(float(m), 2))
     for a, _, t, x in tr:
@@ -247,6 +272,11 @@ def periksa(akar):
     buka = klaim_terbuka(kartu)
     if buka: warn.append("klaim belum dicek: " + ", ".join(buka))
     if gerak_hadis_bawaan(akar): warn.append('selama hadis tokohnya masih memakai gerak bawaan (bergantian membuka tangan dan mengangguk); tulis GERAK["hadis"] di adegan.py supaya isinya diperagakan')
+    if (akar / "naskah.md").is_file() and "panggung" in baca(akar / "adegan.py"):
+        tabel = tabel_naskah(akar); hilang = [k for k in urutan if k not in {b for t in tabel for b in t["baris"]}]
+        if hilang: warn.append("naskah.md: tidak ada baris tabel untuk " + ", ".join(hilang))
+        kosong = [", ".join(t["baris"]) or "?" for t in tabel if not t["gambar"] or not t.get("benda")]
+        if kosong: warn.append('naskah.md: isi kolom Gambar dan Benda (misalnya "3 pisang, piring", atau "-") untuk ' + "; ".join(kosong))
     r["salinan"] = gerak_salinan(akar)
     if r["salinan"]: warn.append(f"gerak dan kamera di adegan.py masih milik episode {r['salinan']}; cek dan render ditahan sampai GERAK dan C ditulis ulang untuk cerita ini")
     kosong = [t for t in WAJIB_SETUJU if status(akar, t)]

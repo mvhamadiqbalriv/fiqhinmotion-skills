@@ -22,7 +22,7 @@ Semua perintah lewat `skill/fiqh-in-motion/template/buat.py`. Jalankan tanpa arg
 | Folder baru | `python buat.py baru nama` (ruang tamu), atau `baru nama dasar teras`, `dasar jalan`, `dasar balkon` (keduanya duduk). Jangan menyalin episode lama | |
 | Kartu sumber, naskah, `lines.json`, lalu `taksir`, `waktu.py`, `episode.json` | `python buat.py nama periksa` sampai `[OK]` | |
 | Persetujuan naskah | `python buat.py nama setuju naskah "Nama"` | **ya**, sebelum perintah ini |
-| Storyboard dengan waktu taksiran; gerak khusus di `adegan.py` | `cek semua` | **ya** |
+| Storyboard dengan waktu taksiran; gerak khusus di `adegan.py` | `cek semua`, lalu isi `hasil/cek/cocok.md`: tiap baris naskah dicocokkan dengan gambarnya | **ya** |
 | Rekam 2 take per baris | `rekam 2`, setelah biaya disetujui | **ya**, pemilik memilih take |
 | Pasang take, periksa gerak dan gambar | `pasang d1=a ...`, `gerak`, `cek semua` | |
 | Persetujuan gambar | `python buat.py nama setuju gambar "Nama"` | **ya**, sebelum perintah ini |
@@ -31,6 +31,9 @@ Semua perintah lewat `skill/fiqh-in-motion/template/buat.py`. Jalankan tanpa arg
 | Unggah sebagai draf, lalu jadwalkan | `python unggah/satuklip.py` (tanpa argumen: daftar perintah) | **ya**, sebelum menjadwalkan |
 
 ## Aturan keras
+- **`BUKAN KESALAHAN EPISODE` berarti alatmu, bukan adegannya.** Chrome dan Blender sering tidak bisa jalan di dalam sandbox (misalnya Codex). Jangan menyentuh `adegan.py`, naskah, atau mesin;
+  ulangi perintah yang sama di luar sandbox. Caranya di bawah. Cek sejak awal dengan `python buat.py siap`.
+- **Gambar mengikuti naskah yang disetujui.** Kalau sebuah benda atau gerak tidak bisa dibuat, bilang ke pemilik dan ajukan perubahan naskah. Jangan diam-diam menggantinya atau menghilangkannya.
 - **Jangan mencatat persetujuan yang tidak pernah diucapkan orangnya.** Jangan menyunting `persetujuan.json` dengan tangan.
 - Kalau `buat.py` berhenti, perbaiki penyebabnya. Jangan membuat skrip render sendiri, mengubah pemeriksa supaya lolos, atau menambah nama ke `KHUSUS`.
 - `[OK]` dari `periksa` hanya soal naskah, teks, dan sumber. Gerak dinilai lewat `cek semua`: lihat gambarnya, lalu baca catatan `PENGAWAS GERAK` di akhirnya. Catatan yang tidak diperbaiki **disebutkan ke pemilik**, jangan didiamkan.
@@ -46,7 +49,7 @@ Semua perintah lewat `skill/fiqh-in-motion/template/buat.py`. Jalankan tanpa arg
 - **Tidak ada Blender?** Kerjakan sampai kartu sumber, naskah, dan `periksa`, lalu serahkan render ke komputer yang punya.
 
 ## Kalau alatmu membatasi perintah (sandbox, misalnya Codex)
-Chrome dan Blender bisa gagal jalan di dalam sandbox: Blender berhenti tanpa gambar, atau `Gambar teks Arab tidak jadi`. Itu bukan kesalahan episodenya, jadi jangan ubah mesin atau membuat jalan lain.
+`buat.py` menguji alatnya sendiri. Kalau Blender atau Chrome tidak bisa menggambar apa pun, ia menulis `BUKAN KESALAHAN EPISODE`. Kalau yang salah berkas episodenya, ia menampilkan errornya.
 Jalankan perintah `buat.py` yang sama lewat permintaan izin alatmu untuk keluar dari sandbox, dan minta izin untuk perintah itu saja. Di Codex ini muncul kalau `approval_policy` bernilai `on-request`;
 dengan `never` izinnya tidak pernah ditanyakan. Kalau tetap tidak bisa, beri pemilik perintahnya untuk dijalankan di Terminal, lalu baca `hasil/cek/lembar.png` dan `hasil/awas.txt`.
 Jangan mematikan sandbox untuk seluruh sesi.

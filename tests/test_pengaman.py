@@ -11,6 +11,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parent.parent
 TEMPLATE = AKAR / "skill/fiqh-in-motion/template"
 sys.path.insert(0, str(TEMPLATE / "mesin"))
+import cocok as C
 import periksa as P
 
 
@@ -53,6 +54,26 @@ class Isi(Dasar):
 
     def test_terbilang(self):
         for n, t in ((855, "delapan ratus lima puluh lima"), (1146, "seribu seratus empat puluh enam"), (2012, "dua ribu dua belas"), (110, "seratus sepuluh")): self.assertEqual(P.terbilang(n), t)
+
+
+class Cocok(Dasar):
+    """Naskah dan gambar dicocokkan baris per baris sebelum gambar bisa disetujui."""
+    def setUp(self):
+        super().setUp(); (self.e / "hasil/cek").mkdir(parents=True); g = P.garis_waktu(self.e)
+        self.tulis([[round(i / 10, 1), ["pisang0", "pisang1"] if i < 30 else ["pisang0"]] for i in range(int(g["END"] * 10))])
+        (self.e / "naskah.md").write_text("| Shot | Baris | Gambar | Benda |\n|---|---|---|---|\n| 1 | d1 | makan | 3 pisang, piring |\n| 2 | r1 | diam | pisang |\n", encoding="utf-8")
+
+    def tulis(self, t): (self.e / "hasil/awas.json").write_text(json.dumps({"benda": ["pisang0", "pisang1"], "terlihat": t}), encoding="utf-8")
+
+    def test_benda(self):
+        self.assertEqual(C.benda("3 pisang goreng, piring; 2x gelas"), [(3, "pisang_goreng"), (None, "piring"), (2, "gelas")]); self.assertEqual(C.benda("-"), [])
+
+    def test_beda_dan_isi(self):
+        b = C.lembar(self.e, [1.0]); self.assertEqual(len(b), 2); self.assertIn("3 pisang, di gambar paling banyak 2", b[0]); self.assertIn("piring", b[1])
+        self.assertIn("belum diisi", C.periksa(self.e)[0]); f = self.e / C.BERKAS; s = P.baca(f)
+        f.write_text(s.replace("| |\n", "| tidak, cuma dua |\n", 1).replace("| |\n", "| ya, satu |\n", 1), encoding="utf-8"); self.assertEqual(C.periksa(self.e), (None, ["d1: tidak, cuma dua"]))
+        C.lembar(self.e, [1.0]); self.assertIsNone(C.periksa(self.e)[0])                                    # gambar sama: isian tidak hilang
+        (self.e / "adegan.py").write_text(P.baca(self.e / "adegan.py") + "# ubah\n", encoding="utf-8"); self.assertIn("belum dibuat", C.periksa(self.e)[0])
 
 
 class Gerbang(Dasar):

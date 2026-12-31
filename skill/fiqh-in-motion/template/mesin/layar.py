@@ -24,6 +24,10 @@ def peramban():
     return next((x for x in c if x and os.path.exists(x)), None) or sys.exit("Butuh Edge atau Chrome untuk membentuk teks Arab; isi variabel PERAMBAN dengan alamat programnya.")
 
 
+GAGAL_ALAT = ("BUKAN KESALAHAN EPISODE: {} tidak bisa jalan di sini. Kalau kamu AI di dalam mode aman (sandbox, misalnya Codex), jalankan perintah yang sama di luar mode aman lewat permintaan izin."
+              "\nJANGAN mengubah adegan, naskah, atau mesin karena pesan ini. Lihat AGENTS.md, bagian sandbox.")
+
+
 def arab(baris, out):
     """Teks Arab asli (harakat, sambungan, RTL) dibentuk peramban, satu baris 900x230 per frasa. <b> = warna aksen."""
     n = os.path.abspath(FONT).replace("\\", "/"); h = out[:-4] + ".html"
@@ -32,9 +36,10 @@ div{{width:900px;height:230px;font:700 118px/230px N;direction:rtl;text-align:ce
         + "<script>document.fonts.ready.then(()=>document.querySelectorAll('span').forEach(s=>{for(let z=118;s.offsetWidth>850&&z>60;)s.style.fontSize=--z+'px'}))</script>")      # frasa panjang dikecilkan, jangan terpotong
     if os.path.exists(out): os.remove(out)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        subprocess.run([peramban(), *(["--no-sandbox"] if getattr(os, "geteuid", lambda: 1)() == 0 else []), "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--default-background-color=00000000", "--user-data-dir=" + d,
+        try: subprocess.run([peramban(), *(["--no-sandbox"] if getattr(os, "geteuid", lambda: 1)() == 0 else []), "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--default-background-color=00000000", "--user-data-dir=" + d,
                         f"--window-size=900,{230 * len(baris)}", "--screenshot=" + out, "file:///" + h.replace("\\", "/").lstrip("/")], capture_output=True, timeout=60)
-    if not os.path.exists(out): sys.exit("Gambar teks Arab tidak jadi; cek peramban di variabel PERAMBAN.")
+        except (OSError, subprocess.TimeoutExpired): pass
+    if not os.path.exists(out): sys.exit(GAGAL_ALAT.format("Peramban (Chrome atau Edge)") + "\nKalau bukan karena itu, cek alamat peramban di variabel PERAMBAN.")
     a = np.asarray(Image.open(out).convert("RGBA"))[..., 3]
     for i in range(len(baris)):
         if a[230 * i:230 * i + 230, [0, 1, 2, -3, -2, -1]].any(): os.remove(out); sys.exit(f"Teks Arab frasa {i + 1} terlalu panjang dan terpotong; pecah jadi dua frasa di lines.json (n2) dan episode.json.")

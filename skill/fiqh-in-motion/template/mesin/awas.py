@@ -1,13 +1,15 @@
 """Pengawas gerak: menjalankan seluruh gerak episode tanpa menggambar, lalu melaporkan yang sering luput di gambar diam: benda yang melompat atau hilang,
 tangan ke mulut tanpa benda, dan tokoh yang diam terlalu lama. Dijalankan Blender lewat buat.py; hasilnya catatan untuk diperiksa mata, bukan vonis."""
+import json
 import os
 import re
 import sys
 import time
 
 a = sys.argv[sys.argv.index("--") + 1:]; __file__ = a[0] + "/adegan.py"; s = open(__file__, encoding="utf-8").read()
-exec(compile(s[:s.index('if __name__ == "__main__":')], __file__, "exec"))
+__name__ = "adegan"; exec(compile(s, __file__, "exec"))      # bukan __main__, jadi bagian render di akhir adegan.py tidak ikut jalan
 import waktu as T
+from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 LANGKAH, LOMPAT, DIAM = .1, .65, 3.0                         # detik antar contoh; satuan per 1/30 detik; detik
 GENGGAM, MULUT_DI = Vector((.05, .17, -.56)), Vector((0, .75, .75))
@@ -29,12 +31,16 @@ def rentang(titik):
     return r
 
 
+TERLIHAT = []
+
+
 def awasi():
     G.siapkan(); ob = bpy.data.objects; tokoh = {"dika", "rafi", "dika_hat", "bayang_dika", "bayang_rafi", "bukudepan", "book", "halaman"}
     benda = [o for o in ob if o.type == "MESH" and not {p.name for p in turunan(o)} & tokoh and not o.name.startswith("bayang") and not re.match(r"m(\.|$)", akar(o).name)]      # m, m.001: bagian ruangan tanpa nama
     shot_di = lambda t: [x for x in T.SHOTS if t >= x[1] - 1e-6][-1][0]; hasil, lalu, gerak, mulut = [], {}, set(), {}; jejak = {n: [] for n in ("dika", "rafi")}
     def potret(t):
         pose(t); return {o.name: (o.matrix_world.translation.copy(), not o.hide_render) for o in benda}
+    bernama = [o for o in benda if o.parent]
     genggaman = lambda: {(nm, d): ob[f"{nm}_hand{d}"].matrix_world @ Vector((z * GENGGAM.x, GENGGAM.y, GENGGAM.z)) for nm in jejak for d, z in (("R", 1), ("L", -1))}
     ts = [round(i * LANGKAH, 3) for i in range(int(T.END / LANGKAH))]; semua = []
     for t in ts:
@@ -45,7 +51,12 @@ def awasi():
                 g = tangan[nm, d]; letak.append(badan @ g)
                 if (g - h @ MULUT_DI).length < .62 and not buku: mulut.setdefault((nm, d), []).append(t)
             jejak[nm].append((t, buku, shot_di(t), [ob[nm].matrix_world.translation.copy()] + letak))
-        semua[-1]["@"] = tangan
+        semua[-1]["@"] = tangan; sc = bpy.context.scene; nama = set()
+        for o in bernama:
+            if not o.hide_render and (n := akar(o)).name not in nama:
+                x, y, z = world_to_camera_view(sc, sc.camera, n.matrix_world.translation)
+                if 0 < x < 1 and 0 < y < 1 and z > 0: nama.add(n.name)
+        TERLIHAT.append((t, sorted(nama)))
     # benda yang pernah pindah atau hilang
     ikut = [o for o in benda if len({p[o.name][1] for p in semua}) > 1 or max((p[o.name][0] - semua[0][o.name][0]).length for p in semua) > .05]
     dekat = lambda p, n: next((k for k, g in p["@"].items() if (p[n][0] - g).length < .75), None); lompat = {}; ganti = {}
@@ -86,5 +97,6 @@ def awasi():
 
 
 mulai = time.time(); r = awasi()
+with open(a[1][:-4] + ".json", "w", encoding="utf-8") as f: json.dump({"benda": list(LETAK) if "panggung" in sys.modules and isinstance(globals().get("LETAK"), dict) else [], "terlihat": TERLIHAT}, f)
 with open(a[1], "w", encoding="utf-8", newline="\n") as f: f.write("\n".join(r) + "\n" if r else "")
 print("SELESAI pengawas gerak;", len(r), "catatan;", round(time.time() - mulai, 1), "detik")

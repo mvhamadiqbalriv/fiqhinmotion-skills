@@ -11,7 +11,7 @@
   python buat.py contoh-bersin pasang d1=a r1=b      pasang take pilihan pemilik dari suara/take/
   python buat.py contoh-bersin waktu                 garis waktu shot dan kata
   python buat.py contoh-bersin lapisan               buat semua lapisan teks (otomatis diulang kalau isinya berubah)
-  python buat.py contoh-bersin cek semua             gambar diam tiap shot, balon, dan transisi -> hasil/cek/lembar.png, plus pengawas gerak
+  python buat.py contoh-bersin cek semua             gambar diam tiap shot, balon, dan transisi -> hasil/cek/lembar.png, plus pengawas gerak dan hasil/cek/cocok.md untuk diisi
   python buat.py contoh-bersin awas                  pengawas gerak saja: benda melompat, tangan kosong ke mulut, tokoh diam (tanpa gambar)
   python buat.py contoh-bersin cek 0.7,transisi      detik pilihan; "transisi" = tengah semua transisi
   python buat.py contoh-bersin gerak 4 10-16         gerak kasar 4 gambar per detik, seluruhnya atau detik 10-16 -> hasil/gerak/
@@ -26,7 +26,7 @@ lapisan, cek, render, dan video berhenti kalau periksa menemukan error. render d
 Variabel: BLENDER, PERAMBAN (alamat program), BLENDER_JUMLAH (2; satu proses kira-kira 1,5 GB memori GPU), PEKERJA (5), SAMPEL (16)."""
 import sys, os, re, glob, shutil, subprocess, time
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + "/mesin")
-import periksa as P, suara as S
+import periksa as P, suara as S, cocok as C
 
 
 def blender():
@@ -39,6 +39,22 @@ def py(e, *a):
     if r: sys.exit(r)
 
 
+def uji_blender():
+    """Alasan Blender tidak bisa menggambar apa pun di sini, atau None."""
+    import tempfile
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        try: r = subprocess.run([blender(), "-b", "--python-exit-code", "1", "-P", H + "/mesin/uji_alat.py", "--", d + "/uji.png"], stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", errors="replace", timeout=180)
+        except (OSError, subprocess.TimeoutExpired) as x: return str(x)
+    return None if r.returncode == 0 and "SELESAI" in r.stdout else (r.stderr.strip() or r.stdout.strip() or f"berhenti dengan kode {r.returncode}").splitlines()[-1]
+
+
+def gagal(f):
+    """Bedakan alat yang tidak bisa jalan dari adegan yang salah, supaya adegan yang benar tidak diutak-atik."""
+    import layar
+    if x := uji_blender(): sys.exit(layar.GAGAL_ALAT.format("Blender") + f"\nBuktinya, menggambar satu kotak kosong pun gagal: {x}")
+    s = open(f, encoding="utf-8", errors="replace").read().strip().splitlines(); sys.exit("Blender sendiri jalan normal, jadi yang salah ada di berkas episode:\n  " + "\n  ".join(s[-8:]))
+
+
 def jalan(e, daftar, skala, skrip=None):
     """Beberapa Blender sekaligus; keluaran masing-masing disimpan di hasil/."""
     os.makedirs(e + "/hasil", exist_ok=True); b = blender(); p = []
@@ -47,7 +63,7 @@ def jalan(e, daftar, skala, skrip=None):
         p.append((subprocess.Popen([b, "-b", "--python-exit-code", "1", "-P", (skrip[i] if isinstance(skrip, list) else skrip) or e + "/adegan.py", "--", *a], stdout=f, stderr=subprocess.STDOUT, env={**os.environ, "SKALA": str(skala)}), f.name))
     for q, f in p:
         q.wait(); s = open(f, encoding="utf-8", errors="replace").read(); print(next((l for l in s.splitlines()[::-1] if l.startswith("SELESAI")), "GAGAL, lihat " + f))
-        if q.returncode or "SELESAI" not in s: sys.exit(1)
+        if q.returncode or "SELESAI" not in s: [r.kill() for r, _ in p if r.poll() is None]; gagal(f)
 
 
 def awas(e, bareng=()):
@@ -100,12 +116,14 @@ def siap():
         try: lapor(pip, True, __import__(m).__version__)
         except ImportError: lapor(pip, False, "jalankan: python -m pip install -r requirements.txt")
     lapor("FFmpeg", bool(shutil.which("ffmpeg")), shutil.which("ffmpeg") or "pasang FFmpeg dan pastikan ada di PATH")
-    try: b = blender(); v = subprocess.run([b, "--version"], stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", errors="replace", timeout=60).stdout.splitlines(); lapor("Blender", True, f"{b} {v[0] if v else ''}")
+    try: b = blender(); v = subprocess.run([b, "--version"], stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", errors="replace", timeout=60).stdout.splitlines(); x = uji_blender(); lapor("Blender", not x, f"{b} {v[0] if v else ''}" + (f"; tidak bisa menggambar: {x}. Kalau ini di dalam sandbox, ulangi di luar sandbox" if x else ""))
     except SystemExit as x: lapor("Blender", False, x)
     if "pillow" not in kurang and "numpy" not in kurang:
         import layar
-        try: lapor("Peramban", True, layar.peramban())
-        except SystemExit as x: lapor("Peramban", False, x)
+        import tempfile
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            try: b = layar.peramban(); layar.arab(["بسم"], d + "/uji.png"); lapor("Peramban", True, b)
+            except SystemExit as x: lapor("Peramban", False, x)
     print("ElevenLabs:", "ELEVENLABS_API_KEY terisi" if os.environ.get("ELEVENLABS_API_KEY") else "ELEVENLABS_API_KEY kosong (tidak perlu kalau suaranya lewat konektor)")
     if kurang: sys.exit("Belum siap: " + ", ".join(kurang))
 
@@ -144,6 +162,10 @@ if __name__ == "__main__":
     if c == "setuju":
         if len(a) < 2: sys.exit(__doc__)
         if a[0] == "gambar" and catat(e + "/hasil/cek/sidik.txt") != P.sidik(e, "gambar"): sys.exit("Belum ada lembar cek untuk isi yang sekarang. Jalankan 'cek semua', tunjukkan lembarnya, baru catat persetujuan.")
+        if a[0] == "gambar":
+            x, beda = C.periksa(e)
+            if x: sys.exit("DITAHAN: " + x)
+            if beda: print("Yang ditulis tidak cocok dengan naskah; pastikan pemilik tahu sebelum menyetujui:"); [print("  - " + b) for b in beda]
         P.setujui(e, a[0], a[1], a[2].split(",") if len(a) > 2 else ()); print(f"Tercatat: {a[0]} disetujui {a[1]}."); sys.exit(0)
     if os.path.basename(os.path.normpath(e)) in P.KHUSUS: sys.exit("Episode ini memakai alur sendiri; lihat render.md di foldernya.")
     if c == "taksir": S.taksir(e); sys.exit(0)
@@ -162,7 +184,10 @@ if __name__ == "__main__":
     elif c == "cek":
         lapisan(e); d = e + "/hasil/cek"; os.makedirs(d, exist_ok=True); ts = ["%.2f" % t for t in P.waktu_cek(e, a[0] if a else "semua")]; print(len(ts), "gambar diam:", ",".join(ts))
         [os.remove(f) for f in glob.glob(d + "/s*.png") + glob.glob(d + "/sidik.txt")]
-        diam = [[d, "still", ",".join(ts[i::n])] for i in range(n) if ts[i::n]]; f = awas(e, diam) if not a or "semua" in a[0] else jalan(e, diam, 50); py(e, "susun.py", "cek", d, d + "/lembar.png"); catat(d + "/sidik.txt", P.sidik(e, "gambar")); print(d + "/lembar.png"); f and cetak_awas(f)
+        diam = [[d, "still", ",".join(ts[i::n])] for i in range(n) if ts[i::n]]; f = awas(e, diam) if not a or "semua" in a[0] else jalan(e, diam, 50); py(e, "susun.py", "cek", d, d + "/lembar.png"); catat(d + "/sidik.txt", P.sidik(e, "gambar")); print(d + "/lembar.png")
+        if f:
+            cetak_awas(f); beda = C.lembar(e, [float(t) for t in ts])
+            if P.tabel_naskah(e): print(f"NASKAH DAN GAMBAR: {len(beda)} benda tidak cocok"); [print("  - " + b) for b in beda]; print(f"Sekarang buka lembar.png dan isi kolom terakhir di {d}/cocok.md, satu per satu tiap baris, sebelum menunjukkan storyboard ke pemilik.")
     elif c == "awas": cetak_awas(awas(e))
     elif c == "gerak":
         d = e + "/hasil/gerak"; os.makedirs(d, exist_ok=True); [os.remove(f) for f in glob.glob(d + "/g*.png")]; fps = float(a[0]) if a else 4; x, y = map(float, a[1].split("-")) if len(a) > 1 else (0, P.garis_waktu(e)["END"])
