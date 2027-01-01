@@ -3,7 +3,7 @@ Penjelasan lengkap dan contoh: references/adegan.md, bagian "Episode dari dasar"
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); MESIN = next(p for p in (H + "/../mesin", H + "/../../skill/fiqh-in-motion/template/mesin") if os.path.isdir(p)); sys.path[:0] = [H, MESIN]
 import bpy, gaya as G, panggung as S
-from panggung import BADAN, RUANG, PEGANG, bersihkan, frasa, kata, langkah, pungut, suap, ubah
+from panggung import BADAN, RUANG, PEGANG, SAMPING, TELAPAK, ambil_samping, bersihkan, frasa, kata, langkah, pungut, suap, ubah
 
 LATAR = next((n for n in ("teras", "jalan", "balkon") if os.path.isfile(f"{H}/{n}.py")), None)      # None = ruang tamu
 

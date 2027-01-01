@@ -12,6 +12,7 @@ import karakter as K
 import ruang as A
 import waktu as T
 from mathutils import Matrix as M
+from mathutils import Quaternion
 from mathutils import Vector as V
 from ruang import BK, P, RX, RY, RZ, ease, set_arm, track
 
@@ -39,7 +40,19 @@ def kata(baris, ke=0, shot=None):
 
 
 PEGANG = BADAN((.12, 1.16, 3.42), (-.86, .30, .20), (0, .12, .97))                             # benda kecil di atas jari, di depan dada
+TELAPAK = BADAN((-.05, 1.35, 3.25), (-.82, .55, .08), (0, -.1, 1))                             # telapak terbuka di depan perut; benda yang didaftarkan dengan sisi() berdiri di atasnya
+SAMPING = BADAN((.42, 1.35, 3.45), (-.12, .95, .15), (-1, 0, .1))                              # telapak menempel di sisi benda, siku turun; bendanya harus didaftarkan dengan sisi()
 MULUT = BADAN((.02, 1.16, 4.92), (-.85, -.25, .32), (.1, -.15, .95))                            # benda di ujung jari tepat di depan mulut
+
+
+def samping(titik, sisi, tangan="R"):
+    """Tangan di sisi benda yang titik nolnya di `titik`. sisi = (setengah lebar, maju, tinggi) tempat telapaknya, sama dengan yang dipakai S.sisi()."""
+    s = 1 if tangan == "R" else -1; return RUANG((titik[0] + s * sisi[0], titik[1] + sisi[1], titik[2] + sisi[2]), (-.15 * s, .9, -.2), (-s, 0, .1))
+
+
+def ambil_samping(mulai, titik, sisi, tangan="R", lean=9):
+    """Ambil benda besar (mobil mainan, kotak) dari sisinya, lalu pegang di depan perut. Bendanya di LETAK pindah ke tangan di mulai + 0,6."""
+    return ubah(mulai, .5, **{tangan: samping(titik, sisi, tangan), "lean": lean, "nod": 14}) + ubah(mulai + .75, .55, **{tangan: SAMPING, "lean": 0, "nod": 6})
 
 
 def suap(mulai, tangan="R", lama=1.0):
@@ -177,15 +190,26 @@ def kamera(t):
     G.cam(V(v[:3]), V(v[3:6]), v[6], v[7], fokus=(BK, .4, 1.6) if s in ("buku", "nomor") else (v[0], .5, v[5])); bpy.context.scene.camera.data.dof.aperture_fstop = v[8]
 
 
+TEKUK = 55                                                     # derajat paling tajam antara lengan bawah dan telapak
+
+
 def raih(nm, s, spek, badan):
     """Titik tujuan -> pose lengan dalam arah badan; sikunya jatuh ke luar-bawah."""
     jenis, at, h, n = spek; ke = badan.inverted(); arah = lambda v: V((v[0] * s, v[1], v[2]))
     if jenis == "W": at, h, n = ke @ V(at), (ke.to_3x3() @ V(h)).normalized(), (ke.to_3x3() @ V(n)).normalized()
     else: at, h, n = arah(at), arah(h).normalized(), arah(n).normalized()
-    q = K.aim(h, n); w = at - q @ V((s * GRIP.x, GRIP.y, GRIP.z)); b = V((s * .60, 0, 3.98)); a1, a2 = .72, .77 if nm == "dika" else .93
-    d = w - b; L = max(.25, min(a1 + a2 - .01, d.length)); d.normalize(); c = max(-1, min(1, (a1 * a1 + L * L - a2 * a2) / (2 * a1 * L)))
-    pole = V((s * .75, -.35, -.75)); pole = (pole - d * pole.dot(d)).normalized(); u = d * c + pole * (1 - c * c) ** .5; f = (d * L - u * a1).normalized()
-    return tuple(tuple(arah(v)) for v in (u, f, h, n))
+    b = V((s * .60, 0, 3.98)); a1, a2 = .72, .77 if nm == "dika" else .93
+    def lengan(h, n):
+        d = at - K.aim(h, n) @ V((s * GRIP.x, GRIP.y, GRIP.z)) - b; L = max(.25, min(a1 + a2 - .01, d.length)); d.normalize(); c = max(-1, min(1, (a1 * a1 + L * L - a2 * a2) / (2 * a1 * L)))
+        pole = V((s * .75, -.35, -.75)); pole = (pole - d * pole.dot(d)).normalized(); u = d * c + pole * (1 - c * c) ** .5; return u, (d * L - u * a1).normalized()
+    batas = rad(75 if spek == MULUT else TEKUK)                # pergelangan yang menekuk terlalu tajam terlihat putus dari lengan: telapaknya disearahkan dengan lengan bawah, sikunya tetap turun
+    asli = K.aim(h, n)
+    for _i in range(12):
+        f = lengan(h, n)[1]; lebih = f.angle(h) - batas
+        if lebih < .01 or (poros := h.cross(f)).length < 1e-4: break
+        r = M.Rotation(lebih * .7, 3, poros); h, n = r @ h, r @ n
+    u, f = lengan(h, n)
+    c = K.aim(h, n).inverted() @ asli; c = -c if c.w < 0 else c; return (*(tuple(arah(v)) for v in (u, f, h, n)), tuple(c))      # c: bendanya tetap tegak walau telapaknya diputar
 
 
 def sikap(nm, t):
@@ -198,14 +222,19 @@ def sikap(nm, t):
     m = RX(-g["lean"] - 1.2 * talk) @ RY(.8 * br); kaki = .45 if TURUN else 1; g["kaki"] = g["yaw"] * kaki; m = RZ(g["yaw"] * (1 - kaki)) @ m; g["z"] -= TURUN; hip = V((0, 0, 2.3)); a1 = g["ayun"] * sin(pi * g["irama"] * u + (.6 if q > 0 else 1.7)); g["z"] -= 2.2 * (1 - cos(rad(a1)))
     g.update(talk=talk, br=br, m=m, kakiR=g["kR"] + a1, kakiL=g["kL"] - a1)
     badan = M.Translation((g["x"], g["y"], g["z"])) @ RZ(g["kaki"]).to_4x4() @ (M.Translation(hip) @ m.to_4x4() @ M.Translation(-hip))
-    for k, z in (("R", 1), ("L", -1)): g[k] = track(u, kunci(k, lambda v: P[v] if isinstance(v, str) else raih(nm, z, v, badan)))
+    for k, z in (("R", 1), ("L", -1)): g[k] = track(u, kunci(k, lambda v: (*P[v], (1, 0, 0, 0)) if isinstance(v, str) else raih(nm, z, v, badan)))
     return g
 
 
 def tempat(di, n=None):
+    if n and isinstance(di[0], str) and not di[1].startswith("kaki") and (q := bpy.data.objects[n].get("sisi")):      # dipegang dari sisinya, atau berdiri di telapak yang terbuka; selalu tegak
+        h = tempat(di[:2]); s = 1 if di[1][-1] == "R" else -1; x = h.to_3x3() @ V((0, -s, 0)); x.z = 0; z = di[2] if len(di) > 2 else 1
+        if x.length < .6: q = (0, 0, 0); x = bpy.data.objects[di[0]].matrix_world.to_3x3() @ V((1, 0, 0))
+        x.normalize(); r = M((x, V((0, 0, 1)).cross(x), (0, 0, 1))).transposed()
+        return M.Translation(h.translation - r @ V((s * q[0] * z, q[1] * z, q[2] * z))) @ r.to_4x4() @ M.Diagonal((z, z, z, 1))
     if n and isinstance(di[0], str) and (q := bpy.data.objects[n].get("genggam")): return tempat(di[:2]) @ M((q[:4], q[4:8], q[8:12], (0, 0, 0, 1))) @ M.Diagonal((di[2] if len(di) > 2 else 1, 1, 1, 1))      # cara benda itu dipegang
     if not isinstance(di[0], str): return M.Translation(di[:3]) @ RZ(di[3] if len(di) > 3 else 0).to_4x4()
-    kaki = di[1].startswith("kaki"); return bpy.data.objects[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ M.Translation((0, 0, 0) if kaki else GRIP) @ M.Diagonal((di[2] if len(di) > 2 else 1, 1, 1, 1))
+    kaki = di[1].startswith("kaki"); return bpy.data.objects[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ (M() if kaki else M.Translation(GRIP) @ PUTAR.get((di[0], di[1][-1]), M())) @ M.Diagonal((di[2] if len(di) > 2 else 1, 1, 1, 1))
 
 
 def dipegang(t):
@@ -224,7 +253,7 @@ def jatuh(l, m):
     d = l.translation - m.translation; return .16 + .26 * d.z ** .5 if d.z > DEKAT and d.xy.length < 1.6 else 0
 
 
-LEPAS = {}
+LEPAS = {}; PUTAR = {}                                       # PUTAR: {(tokoh, tangan): putaran benda terhadap telapak}
 
 
 def saat_lepas(n, dari, kapan, t):
@@ -262,7 +291,7 @@ def anggota(t):
         b.rotation_quaternion = g["m"].to_quaternion(); b.location = hip - g["m"] @ hip
         h.rotation_quaternion = (RZ(g["turn"]) @ RY(g["tilt"] + g["br"]) @ RX(-g["nod"] - 4.5 * g["talk"])).to_quaternion()
         if not TURUN: ob["bayang_" + nm].location = (g["x"], g["y"] - .05, .06 if A.TABLE else .002)
-        set_arm(nm, 1, g["R"]); set_arm(nm, -1, g["L"])
+        for z, d in ((1, "R"), (-1, "L")): set_arm(nm, z, g[d][:4]); PUTAR[nm, d] = Quaternion(g[d][4]).normalized().to_matrix().to_4x4()
     bpy.context.view_layer.update()
 
 
@@ -281,6 +310,11 @@ def pose(t):
 def kotak(nama, ukuran, warna, warna_gelap=None):
     """Kotak; titik nolnya di tengah alas."""
     p = K.piv(nama); A.box((0, 0, ukuran[2] / 2), ukuran, K.mat(warna, warna_gelap), .025, p); return p
+
+
+def sisi(nama, letak):
+    """Benda ini dipegang dari sisinya. letak = (setengah lebar, maju, tinggi) tempat telapak, dihitung dari titik nol bendanya. Kotak (.8, .5, .6): (.4, 0, .3)."""
+    bpy.data.objects[nama]["sisi"] = list(letak)
 
 
 def piring(nama, warna="#F6F0E2", warna_gelap="#D8CCB4"):
