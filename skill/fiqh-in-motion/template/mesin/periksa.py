@@ -319,6 +319,7 @@ def periksa(akar):
         if hilang: warn.append("naskah.md: tidak ada baris tabel untuk " + ", ".join(hilang))
         for t in tabel:
             for x in mustahil(t["gambar"]): warn.append(f"naskah.md baris {', '.join(t['baris'])}: {x} tidak bisa dibuat; ganti dengan gerak tubuh sebelum naskah disetujui")
+            if re.search(r"\bmenjatuhkan", t["gambar"].casefold()): warn.append(f'naskah.md baris {", ".join(t["baris"])}: "menjatuhkan" terbaca disengaja. Kalau maksudnya tidak sengaja, tulis sebabnya, misalnya "terlepas saat ...", dan perlihatkan di gambarnya')
         kosong = [", ".join(t["baris"]) or "?" for t in tabel if not t["gambar"] or not t.get("benda")]
         if kosong: warn.append('naskah.md: isi kolom Gambar dan Benda (misalnya "3 pisang, piring", atau "-") untuk ' + "; ".join(kosong))
     r["salinan"] = gerak_salinan(akar)

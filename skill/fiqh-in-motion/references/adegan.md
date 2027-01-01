@@ -84,7 +84,10 @@ LETAK = {
   for example `KAMERA = {"dika1": (((1.5, 22, 5.8), (1.95, 0, 4.4), 7.2, 0, .4), ((1.5, 22, 5.8), (1.95, 0, 4.4), 7.0, 0, .4))}`, then move the bubble of that shot to the lower head.
 - "tangannya belum sampai" from `awas` names the nearest distance. Moving the time does not help then: change the reach or the place of the thing.
 - After a bite the food gets smaller: `("dika1", 4.7, ("dika", "R", .6))` at `suap + .75`, next bite `.3`, then `None`. What is eaten up (`None` at the mouth) stays gone: for a last bite together at the end, leave a part in the hand until then, or make another piece.
-- Ready food: `S.kurma`, `S.pisang` (fried banana); three of them are `pisang0 pisang1 pisang2`.
+- Ready food: `S.kurma`, `S.pisang_goreng`, and `S.pisang` (yellow peel; lies on a plate, stands in the hand); three of them are `pisang0 pisang1 pisang2`. Peeled or bitten bananas are separate things that take over at the same second:
+  `S.pisang("pisang0_kupas", kupas=True)`, `S.pisang("pisang0_gigit", kupas=True, sisa=.62)`, with `"pisang0": [..., ("dika1", 3.72, None)], "pisang0_kupas": [("dika1", 3.72, ("dika", "R"))]`. Swap while the other hand covers it.
+- **Falling by accident.** Dropping from a hand that goes down to rest looks deliberate. Show why it slips and that he did not want it: the eyes are elsewhere, the hands are busy with the thing, `LETAK` lets go in the middle of that movement,
+  both hands grab after it .1 s later (`RUANG` points under the fall, `lean=24, nod=22`), he misses, then `R="kaget", L="kaget"`. Speak only after it lies still. A thing that falls turns and bounces once by itself. Write the accident in the Gambar column too ("tergelincir saat ..."), not "menjatuhkan".
 - `dasar balkon`: both sit on a bench, bare feet. `R="rest"` means a hand on the lap. `ayun`, `kR`, `kL` and `langkah()` do not work there, nor does walking in.
 - `python buat.py <episode> awas` reports jumps, a hand that never reaches the thing, a pick-up outside the picture, eaten food that comes back, a hand inside the shirt, things that vanish, a hand at the mouth without a thing, and three seconds of standing still. A hand that covers a yawn or a sneeze
   is reported too: that note may stay, but say so. No notes does not mean it looks good: still look at the pictures.

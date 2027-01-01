@@ -124,6 +124,11 @@ class Cocok(Dasar):
         f.write_text(s.replace("Rafi makan", "Rafi makan. Tisu tetap di tangan kiri Dika"), encoding="utf-8"); self.assertIn("gambar d1", P.status(self.e, "naskah"))
         f.write_text(s.replace("1 pisang di lantai", "2 pisang di lantai"), encoding="utf-8"); self.assertIn("r1", P.status(self.e, "naskah"))
 
+    def test_menjatuhkan(self):
+        (self.e / "adegan.py").write_text(P.baca(self.e / "adegan.py") + "# panggung\n", encoding="utf-8")
+        for teks, ada in (("Dika menjatuhkan pisang", True), ("Pisang terlepas dari tangan Dika", False)):
+            self.naskah(f"| 1 | d1 | {teks} | 1 pisang |\n"); self.assertEqual("terbaca disengaja" in " ".join(P.periksa(self.e)["warnings"]), ada)
+
     def test_mustahil(self): self.assertTrue(P.mustahil("Rafi mengangkat ibu jari.")); self.assertFalse(P.mustahil("Rafi mengangguk."))
 
 

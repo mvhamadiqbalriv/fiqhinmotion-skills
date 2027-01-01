@@ -24,6 +24,8 @@ Collected from the owner's own feedback, December 2026. Read this before writing
   coming home run in opposite directions on screen.
 - **Mosque seen from outside during prayer:** the congregation is visible far inside with their backs to the camera (qibla is ahead), same people, clothes and carpet in every shot.
 - Shoes on the ground, bare feet beyond the edge of the mosque. Eat and take with the right hand, from the near side of the plate.
+- **An accident must look like one.** A banana that simply leaves the hand looked dropped on purpose. Show why it slips, both hands grabbing after it, and the shock.
+- **Things look like what they are called.** "Pisang" is yellow with a stalk; the brown fried one was not recognised as a banana.
 - Count objects in every shot: three dates, one taken, two left. The same tree or gate marks the same place.
 - Smell, wind and pain are shown by body movement, not by green smoke or symbols.
 - Hands may not pass through each other, a knee, a branch or the other person. Heads keep a clear distance.

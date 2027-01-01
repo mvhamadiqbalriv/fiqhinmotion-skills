@@ -105,7 +105,9 @@ def awasi():
             for (s0, a0, dari), (s1, a1, ke) in zip(d, d[1:]):
                 k = SH[s1] + a1; di = lambda w: w and isinstance(w[0], str) and not w[1].startswith("kaki") and (w[0], w[1][-1])
                 if k <= SH[shot_di(k)] + .01 or bool(di(dari)) == bool(di(ke)): continue
-                siapa = di(ke) or di(dari); lepas = not di(ke); jarak = []
+                siapa = di(ke) or di(dari)
+                if (not ke or not dari) and any(abs(SH[s] + x - k) < .02 and di(w) == siapa for m, q in LETAK.items() if m != n for s, x, w in q): continue      # utuh diganti terkupas di tangan yang sama
+                lepas = not di(ke); jarak = []
                 if lepas or not dari: pindah.append((k, n, siapa[0], "lepas" if lepas else "ambil", True)); continue
                 for i in range(max(0, int((k - 1) * 30)), int((k + .6) * 30)): pose(i / 30); jarak.append(((genggaman()[siapa] - Vector(dari[:3])).length, i / 30))
                 pose(k); kini = (genggaman()[siapa] - Vector(dari[:3])).length; dkt, saat = min(jarak); pindah.append((k, n, siapa[0], "ambil", kini < .75))
@@ -130,7 +132,7 @@ def awasi():
         if apa != "makan": continue
         for n, d in LETAK.items():                            # digigit tapi tetap utuh
             w = [(SH[s] + a, v) for s, a, v in d]; kini = [v for t, v in w if t <= x + .01]
-            if kini and kini[-1] and kini[-1][0] == siapa and not any(x - .3 < t < x + 1.5 and (v is None or sisa(v) < sisa(kini[-1])) for t, v in w): hasil.append(f'detik {x:.1f}: {siapa} menggigit {n}, tapi bendanya tetap utuh; tulis di LETAK ("{siapa}", "{kini[-1][1]}", .6) saat di mulut, atau None kalau habis')
+            if kini and kini[-1] and kini[-1][0] == siapa and not any(x - .3 < t < x + 1.5 and (v is None or sisa(v) < sisa(kini[-1])) for t, v in w): hasil.append(f'detik {x:.1f}: {siapa} menggigit {n}, tapi bendanya tetap utuh; tulis di LETAK ("{siapa}", "{kini[-1][1]}", .6) saat di mulut, ganti dengan S.pisang(..., kupas=True, sisa=.62) kalau pisang, atau None kalau habis')
     for n, d in LETAK.items() if PUNYA_LETAK else ():
         habis = None
         for s, a, w in d:
