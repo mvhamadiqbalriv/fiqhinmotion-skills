@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 1 Januari 2027
 
-## Selesai dirender (24)
+## Selesai dirender (25)
 
 Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah persetujuan pemilik proyek. Untuk video baru, review ini opsional.
 
@@ -34,6 +34,7 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | "Kok baru qadha sekarang?" | Mengqadha puasa Ramadan di bulan Sya’ban | Sahih al-Bukhari 1950, Sahih Muslim 1146 | Rumah, menjelang Ramadan | 0:44 | `qadha-syaban` |
 | "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465, Syarh Sahih Muslim 6/71 | Toko buku | 1:10 | `besok` |
 | "Eh, lagi puasa!" (Ramadan) | Makan atau minum karena lupa saat puasa | Sahih al-Bukhari 1933, Syarh Sahih Muslim 8/35 | Bengkel motor, siang | 0:57 | `lupa` |
+| Balapan Apa Buka Bengkel? | Menginginkan untuk saudara apa yang kita inginkan untuk diri sendiri | Sahih al-Bukhari 13, Fathul Bari 1/57 | Teras rumah, menjelang malam | 0:45 | `balapan` (belum di-push) |
 
 ## Sedang dikerjakan (2)
 

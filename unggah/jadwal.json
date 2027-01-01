@@ -902,6 +902,47 @@
           "options": {}
         }
       ]
+    },
+    "balapan": {
+      "berkas": "balapan.mp4",
+      "cover": "balapan.jpg",
+      "tayang": "2027-01-13T20:00:00+07:00",
+      "review_fikih": false,
+      "judul": "Balapan Apa Buka Bengkel?",
+      "caption": "Diajak balapan, tapi dikasih mobil yang rodanya cuma tiga. Ini disuruh balapan apa buka bengkel? 🏎️\n\nRasulullah ﷺ bersabda, \"Belum sempurna iman salah seorang dari kalian sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri.\"\n\nDika pengin ngerasain serunya balapan, dan dia pengin Rafi ngerasain hal yang sama. Jadi, mobil yang rodanya lengkap buat Rafi.\n\n📖 Sahih al-Bukhari no. 13 (terjemahan kerja)\n\nKirim ke teman yang selalu kamu ajak seru-seruan bareng 😊\n\n#fiqhinmotion #fikihseharihari #persaudaraan #hadis #belajarfikih",
+      "target": [
+        {
+          "platform": "instagram",
+          "account_id": 34,
+          "caption": "Diajak balapan, tapi dikasih mobil yang rodanya cuma tiga. Ini disuruh balapan apa buka bengkel? 🏎️\n\nRasulullah ﷺ bersabda, \"Belum sempurna iman salah seorang dari kalian sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri.\"\n\nDika pengin ngerasain serunya balapan, dan dia pengin Rafi ngerasain hal yang sama. Jadi, mobil yang rodanya lengkap buat Rafi.\n\n📖 Sahih al-Bukhari no. 13 (terjemahan kerja)\n\nKirim ke teman yang selalu kamu ajak seru-seruan bareng 😊\n\n#fiqhinmotion #fikihseharihari #persaudaraan #hadis #belajarfikih",
+          "options": {
+            "shareToFeed": true
+          }
+        },
+        {
+          "platform": "tiktok",
+          "account_id": 40,
+          "caption": "Diajak balapan, dikasih mobil roda tiga 🏎️ (HR Bukhari 13)\n\n#fiqhinmotion #fikihseharihari #persaudaraan #hadis",
+          "options": {
+            "mode": "draft"
+          }
+        },
+        {
+          "platform": "youtube",
+          "account_id": 29,
+          "caption": "Dika ngajak Rafi balapan mobil mainan, tapi mobil buat Rafi rodanya cuma tiga.\n\nEpisode ini membahas mencintai untuk saudara kita apa yang kita cintai untuk diri sendiri.\n\nSumber: Sahih al-Bukhari no. 13 (terjemahan kerja).\n\nFikih Sehari-hari: cerita pendek Dika dan Rafi tentang fikih di kehidupan sehari-hari. Subscribe supaya nggak ketinggalan episode berikutnya.\n\n#fikihseharihari #persaudaraan #hadis",
+          "options": {
+            "privacy": "public",
+            "title": "Cinta untuk Saudara Seperti Diri Sendiri"
+          }
+        },
+        {
+          "platform": "facebook",
+          "account_id": 41,
+          "caption": "Pernah diajak main, tapi kebagian mainan yang rusak?\n\nDalam Sahih al-Bukhari no. 13, Rasulullah ﷺ bersabda, \"Belum sempurna iman salah seorang dari kalian sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri\" (terjemahan kerja).\n\nSiapa teman main yang paling kamu ingat waktu kecil?\n\n#fikihseharihari #persaudaraan",
+          "options": {}
+        }
+      ]
     }
   }
 }
