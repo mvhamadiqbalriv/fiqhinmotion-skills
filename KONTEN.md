@@ -4,7 +4,7 @@ Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya t
 
 Terakhir diperbarui: 1 Januari 2027
 
-## Selesai dirender (23)
+## Selesai dirender (24)
 
 Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah persetujuan pemilik proyek. Untuk video baru, review ini opsional.
 
@@ -33,13 +33,13 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | "Cuma lima!" (spesial Isra Mikraj 2) | Mikraj: salat lima waktu, pahalanya lima puluh | Sahih al-Bukhari 349 | Pasar malam | 0:57 | `mikraj` |
 | "Kok baru qadha sekarang?" | Mengqadha puasa Ramadan di bulan Sya’ban | Sahih al-Bukhari 1950, Sahih Muslim 1146 | Rumah, menjelang Ramadan | 0:44 | `qadha-syaban` |
 | "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465, Syarh Sahih Muslim 6/71 | Toko buku | 1:10 | `besok` |
+| "Eh, lagi puasa!" (Ramadan) | Makan atau minum karena lupa saat puasa | Sahih al-Bukhari 1933, Syarh Sahih Muslim 8/35 | Bengkel motor, siang | 0:57 | `lupa` |
 
-## Sedang dikerjakan (2)
+## Sedang dikerjakan (1)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Kok Rasulullah sering puasa di Sya’ban?" | Memperbanyak puasa sunnah di bulan Sya’ban | Sahih al-Bukhari 1969, Sahih Muslim 1156 | Rumah, persiapan Ramadan | Naskah | 30 Des 2026 | `puasa-syaban` |
-| "Eh, lagi puasa!" | Makan atau minum karena lupa saat puasa | Sahih al-Bukhari 1933 | Bengkel motor, siang | Cek | 1 Jan 2027 | `lupa` |
 
 ## Ide yang belum diambil
 
