@@ -40,7 +40,7 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Kok Rasulullah sering puasa di Sya’ban?" | Memperbanyak puasa sunnah di bulan Sya’ban | Sahih al-Bukhari 1969, Sahih Muslim 1156 | Rumah, persiapan Ramadan | Naskah | 30 Des 2026 | `puasa-syaban` |
-| "Bentar, nanggung!" (Ramadan) | Menyegerakan buka puasa begitu Magrib masuk | Sahih al-Bukhari 1957 | Tempat mancing, sesudah Magrib | Latar | 1 Jan 2027 | `nanggung` |
+| "Bentar, nanggung!" (Ramadan) | Menyegerakan buka puasa begitu Magrib masuk | Sahih al-Bukhari 1957 | Tempat mancing, sesudah Magrib | Rekam | 1 Jan 2027 | `nanggung` |
 
 ## Ide yang belum diambil
 
