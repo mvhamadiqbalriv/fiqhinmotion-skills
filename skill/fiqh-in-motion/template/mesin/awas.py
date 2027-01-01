@@ -23,11 +23,11 @@ def turunan(o):
 def akar(o): return list(turunan(o))[-1]
 
 
-def rentang(titik):
+def rentang(titik, jeda=LANGKAH):
     """[(mulai, selesai)] dari daftar detik contoh yang berurutan."""
     r = []
     for t in titik:
-        if r and t - r[-1][1] < LANGKAH * 1.5: r[-1][1] = t
+        if r and t - r[-1][1] < jeda * 1.5: r[-1][1] = t
         else: r.append([t, t])
     return r
 
@@ -64,7 +64,24 @@ def awasi():
     for n in {akar(o) for o in bernama}:
         ke = n.matrix_world.inverted(); q = [ke @ o.matrix_world @ Vector(c) for o in n.children_recursive if o.type == "MESH" for c in o.bound_box]
         if q: a, b = (Vector(f(p[i] for p in q) for i in range(3)) for f in (min, max)); isi_benda[n.name] = (a + b) / 2, sum(b - a) / 3
-    tutup, kosong, potong = {}, {}, {}
+    def contoh(o, n, paling):                                 # titik-titik permukaan bagian tubuh, terhadap bagian itu sendiri
+        ke = o.matrix_world.inverted(); q = [ke @ c.matrix_world @ x.co for c in o.children_recursive if c.type == "MESH" and not c.hide_render and max(c.dimensions) < paling for x in c.data.vertices]; return q[::max(1, len(q) // n)]
+    titik_kepala = {nm: contoh(ob[nm + "_head"], 150, 9) for nm in jejak}; kepala_bvh = {}
+    for nm in jejak:
+        v, f = [], []; ke = ob[nm + "_head"].matrix_world.inverted()
+        for o in ob[nm + "_head"].children_recursive:
+            if o.type == "MESH" and not o.hide_render: n0 = len(v); m = ke @ o.matrix_world; v += [m @ x.co for x in o.data.vertices]; f += [[n0 + i for i in p.vertices] for p in o.data.polygons]
+        kepala_bvh[nm] = BVHTree.FromPolygons(v, f)
+    def jarak_kepala():
+        m = ob["rafi_head"].matrix_world.inverted() @ ob["dika_head"].matrix_world; return min(kepala_bvh["rafi"].find_nearest(m @ p)[3] for p in titik_kepala["dika"])
+    def tertutup(m, titik, sendiri, lain):
+        """Bagian (0-1) dari sesuatu yang di kamera tertutup benda bernama lain; None kalau hampir tidak ada yang bisa dinilai."""
+        sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); mata = sc.camera.matrix_world.translation; a = b = 0
+        for p in titik:
+            d = m @ p - mata; k = sc.ray_cast(dg, mata, d.normalized(), distance=d.length + .5)
+            if k[0]: q = {x.name for x in turunan(k[4])}; a += lain in q; b += sendiri in q and lain not in q
+        return a / (a + b) if a + b > 7 else None
+    tutup, kosong, potong, hilang_tangan, timpa, sentuh = {}, {}, {}, {}, {}, []
     def layar(v): return world_to_camera_view(bpy.context.scene, bpy.context.scene.camera, v)
     def tepi_kosong():
         """Bagian gambar yang tidak berisi apa pun: sinar dari kamera tidak mengenai latar."""
@@ -93,6 +110,16 @@ def awasi():
                 if 0 < x < 1 and 0 < y < 1 and z > 0: nama.add(n.name)
         if not buku:
             if round(t * 10) % 5 == 0 and (k := tepi_kosong()) > .02: kosong.setdefault(shot_di(t), []).append((t, k))
+            if jarak_kepala() < .15: sentuh.append(t)
+            if round(t * 10) % 5 == 0:
+                for nm, lain in (("dika", "rafi"), ("rafi", "dika")):
+                    h = ob[lain + "_head"].matrix_world; balik = (h.to_3x3() @ Vector((0, 1, 0))).dot(sc.camera.matrix_world.translation - h.translation) < 0      # dari balik bahu: memang sengaja
+                    if not balik and (tertutup(ob[nm + "_head"].matrix_world, titik_kepala[nm], nm + "_head", lain + "_head") or 0) > .1: timpa.setdefault((lain, nm), []).append(t)
+                for n, nm in (S.dipegang(t) if PUNYA_LETAK else {}).items():
+                    if n not in nama or n not in isi_benda: continue
+                    dkt = sorted((((tangan[nm, d] - ob[n].matrix_world @ isi_benda[n][0]).length, d) for d in "RL")); pakai = [d for j, d in dkt if j < 1.2] or [dkt[0][1]]
+                    k = [x for d in pakai if (x := tertutup(ob[f"{nm}_hand{d}"].matrix_world, titik_tangan[nm, d], f"{nm}_hand{d}", n)) is not None]
+                    if k and min(k) > .8: hilang_tangan.setdefault((n, nm), []).append(t)
             if PUNYA_LETAK:
                 bebas = [n for n in sorted(nama) if n in LETAK and n in isi_benda and n not in S.dipegang(t)]; jn = lambda n: re.sub(r"[\d.]+$", "", n)
                 for i, n in enumerate(bebas):
@@ -175,6 +202,13 @@ def awasi():
     lama = lambda titik, batas: [(x, y) for x, y in rentang(titik) if y - x >= batas]
     for (n, m), titik in tutup.items():
         if kali := lama(titik, 1): hasil.append(f"detik {', '.join(f'{x:.1f}-{y:.1f}' for x, y in kali)}: {n} dan {m} saling menutupi, dari kamera terlihat seperti satu benda; jajarkan ke samping, bukan ke belakang")
+    for (n, nm), titik in hilang_tangan.items():
+        for x, y in rentang(titik, .5):
+            if y - x >= .9: hasil.append(f"detik {x:.1f}-{y:.1f}: {n} menutupi hampir seluruh tangan {nm} yang memegangnya, jadi bendanya terlihat melayang; kecilkan atau putar bendanya, pegang dari samping atau bawah sampai jarinya terlihat, atau pindahkan kamera")
+    for (lain, nm), titik in timpa.items():
+        for x, y in rentang(titik, .5):
+            if y - x >= .9: hasil.append(f"detik {x:.1f}-{y:.1f}: kepala {lain} menutupi kepala {nm}; jauhkan dengan x, kurangi lean, atau putar kameranya")
+    for x, y in rentang(sentuh): hasil.append(f"detik {x:.1f}-{y:.1f}: kepala dika dan rafi bersentuhan atau hampir bersentuhan; kurangi lean atau jauhkan dengan x")
     for s, v in kosong.items(): hasil.append(f"detik {v[0][0]:.1f}-{v[-1][0]:.1f} (shot {s}): {max(k for _, k in v):.0%} gambar kosong tanpa latar, kameranya melewati tepi latar; kurangi putarannya atau dekatkan")
     for (nm, d), titik in potong.items():
         for x, y in lama(titik, .5): hasil.append(f"detik {x:.1f}-{y:.1f}: tangan {'kanan' if d == 'R' else 'kiri'} {nm} terpotong tepi gambar padahal sedang bergerak; turunkan kamera, lebarkan, atau naikkan tangannya")

@@ -8,6 +8,19 @@ ESP, LINEN, CREAM, TERA, DEEP, SAGE, SAND = "#4A372B", "#FBF5E9", "#FFFBF0", "#C
 FN = {"A": ("baloo-2", 800, 1.0, .06), "B": ("grandstander", 800, .90, .02)}                # A = pilihan yang disetujui; nama, tebal, skala, geser vertikal
 
 
+def bagi_baris(kata, lebar, batas):
+    """Nomor kata per baris: sesedikit mungkin baris yang muat di batas, lalu lebarnya diratakan supaya tidak ada satu kata pendek yang tertinggal sendirian. lebar(teks) -> piksel."""
+    def isi(b):
+        r = [[]]
+        for j in range(len(kata)):
+            if r[-1] and lebar(" ".join(kata[x] for x in r[-1] + [j])) > b: r.append([])
+            r[-1].append(j)
+        return r
+    n = len(isi(batas)); a = max(map(lebar, kata), default=0)
+    while a < batas and len(isi(a)) > n: a += 10
+    return isi(min(a, batas))
+
+
 def F(p, w, s): return ImageFont.truetype(f"{H}/../font/{p}-latin-{w}-normal.woff", int(round(s)))
 def J(s, w=700): return F("plus-jakarta-sans", w, s)
 def blank(): return Image.new("RGBA", (W, HH), (0, 0, 0, 0))

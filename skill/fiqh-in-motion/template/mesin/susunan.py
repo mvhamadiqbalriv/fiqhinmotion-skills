@@ -12,10 +12,7 @@ def potong_subtitle(T, k):
     """Bagi satu baris narator jadi bagian berisi paling banyak dua baris yang muat di layar."""
     d = ImageDraw.Draw(Image.new("L", (1, 1))); f = B(88); ws = [w[0] for w in T.W[k]["words"]]; bagian, i = [], 0
     for ph, _, _ in T.phrases(k):
-        n = len([w for w in ph.split() if any(c.isalnum() for c in w)]); baris = [[]]
-        for j in range(i, i + n):
-            if baris[-1] and d.textlength(" ".join(ws[x] for x in baris[-1] + [j]), font=f) > 900: baris.append([])
-            baris[-1].append(j)
+        n = len([w for w in ph.split() if any(c.isalnum() for c in w)]); baris = [[i + j for j in b] for b in G.bagi_baris(ws[i:i + n], lambda x: d.textlength(x, font=f), 900)]
         i += n; bagian += [baris[x:x + 2] for x in range(0, len(baris), 2)]
     w = lambda j: T.T[k] + T.W[k]["words"][j][1]; habis = min([t for _, t, _ in T.SHOTS if t > T.T[k] + T.end(k) - .01] + [T.T[k] + T.end(k) + .5])
     return [(b, w(bagian[x + 1][0][0]) - .06 if x + 1 < len(bagian) else habis) for x, b in enumerate(bagian)]
