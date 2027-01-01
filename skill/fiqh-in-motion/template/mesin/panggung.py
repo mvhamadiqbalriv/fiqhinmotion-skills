@@ -47,6 +47,17 @@ def suap(mulai, tangan="R", lama=1.0):
     return ubah(mulai, .5, **{tangan: MULUT, "nod": 8}) + ubah(mulai + lama, .5, **{tangan: "rest", "nod": 2})
 
 
+def pungut(mulai, titik, tangan="R", lean=17, yaw=38):
+    """Tangan menuju titik di ruangan, mengambil, lalu kembali ke depan dada. Bendanya di LETAK pindah ke tangan di mulai + 0,6."""
+    return ubah(mulai, .5, **{tangan: RUANG(titik, (-.3, .3, -.9)), "lean": lean, "yaw": yaw}) + ubah(mulai + .75, .55, **{tangan: PEGANG, "lean": 0, "yaw": 14})
+
+
+def bersihkan(mulai, lama=1.6):
+    """Benda di tangan kanan diusap tangan kiri di depan dada, bolak-balik, sambil menunduk melihatnya."""
+    a, b = (BADAN((-.18 + x, 1.22, 3.78), (-.80, .45, -.10), (0, .1, -1)) for x in (-.16, .22)); n = max(2, round(lama / .4))
+    return ubah(mulai, .35, R=PEGANG, L=a, nod=17) + [k for i in range(n) for k in ubah(mulai + .35 + i * .3, .28, L=b if i % 2 == 0 else a)] + ubah(mulai + .4 + n * .3, .4, L="rest", nod=4)
+
+
 def frasa(i): return T.phrases("n2")[i][1] - SH["hadis"]
 
 
@@ -173,6 +184,22 @@ def tempat(di):
     kaki = di[1].startswith("kaki"); return bpy.data.objects[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ M.Translation((0, 0, 0) if kaki else GRIP)
 
 
+def dipegang(t):
+    """{benda: tokoh yang memegangnya} menurut LETAK."""
+    r = {}
+    for n, d in _["LETAK"].items():
+        di = None
+        for s, a, w in d:
+            if t >= SH[s] + a - 1e-6: di = w
+        if di and isinstance(di[0], str) and not di[1].startswith("kaki"): r[n] = di[0]
+    return r
+
+
+def jatuh(l, m):
+    """Lama jatuh (detik) kalau tempat barunya kira-kira tepat di bawah tempat lama; kalau tidak, 0 dan bendanya melompat."""
+    d = l.translation - m.translation; return .12 + .25 * d.z ** .5 if d.z > DEKAT and d.xy.length < 1.6 else 0
+
+
 def taruh(t):
     """Benda di LETAK: {nama: [(shot, detik sejak shot, tempat)]}; tempat = (x, y, z) | (x, y, z, putar) | ("dika", "R") | ("dika", "kakiR") | None."""
     ob = bpy.data.objects; awal = shot(t)[1]
@@ -184,9 +211,10 @@ def taruh(t):
         for c in o.children_recursive: c.hide_render = di is None
         if di is None: continue
         m = tempat(di); q = (t - kapan) / .2
-        if dari and q < 1 and kapan > awal + .01:                  # diambil atau ditaruh: meluncur kalau tangannya memang sudah di sana
+        if dari and q < 5 and kapan > awal + .01:                  # diambil atau ditaruh: meluncur kalau tangannya memang sudah di sana
             l = tempat(dari)
-            if (l.translation - m.translation).length < DEKAT: m = l.lerp(m, ease(q))
+            if (l.translation - m.translation).length < DEKAT: m = m if q > 1 else l.lerp(m, ease(q))
+            elif not isinstance(di[0], str) and jatuh(l, m) and (z := (t - kapan) / jatuh(l, m)) < 1: b = m.translation; a = l.translation; m = M.LocRotScale((a.x + (b.x - a.x) * z, a.y + (b.y - a.y) * z, a.z + (b.z - a.z) * z * z), l.to_quaternion().slerp(m.to_quaternion(), z), None)
         o.matrix_world = m
 
 
@@ -222,6 +250,12 @@ def piring(nama, warna="#F6F0E2", warna_gelap="#D8CCB4"):
 def kurma(nama):
     """Kurma. Titik nolnya di bawah."""
     p = K.piv(nama); K.ball((.30, .16, .16), (0, 0, .16), p, K.mat("#8A4B2A", "#5E2F1B"), line=.022); return p
+
+
+def pisang(nama):
+    """Pisang goreng: melengkung, berbalut tepung keemasan. Titik nolnya di bawah."""
+    p = K.piv(nama); k = [K.capsule((x0, y0, .15), (x1, y1, .15), .15, .15) for x0, y0, x1, y1 in ((-.34, .10, -.13, 0), (-.13, 0, .13, 0), (.13, 0, .34, .10))]
+    v, f = K.join(k); K.mesh(v, f, p, K.mat("#D99A45", "#B4702A"), remesh=.035, sub=0, line=.022); return p
 
 
 def bola(nama, jari, warna, warna_gelap=None): p = K.piv(nama); K.ball((jari,) * 3, (0, 0, jari), p, K.mat(warna, warna_gelap)); return p

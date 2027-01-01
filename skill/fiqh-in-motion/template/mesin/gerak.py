@@ -4,7 +4,7 @@ import sys
 import time
 
 a = sys.argv[sys.argv.index("--") + 1:]; __file__ = a[0] + "/adegan.py"; s = open(__file__, encoding="utf-8").read()
-exec(compile(s[:s.index('if __name__ == "__main__":')], __file__, "exec"))
+__name__ = "adegan"; exec(compile(s, __file__, "exec"))      # bukan __main__, jadi bagian render di akhir adegan.py tidak ikut jalan
 G.siapkan(); sc = bpy.context.scene; r = sc.render; mulai = time.time()
 r.engine = "BLENDER_WORKBENCH"; r.resolution_percentage = 20; r.use_compositing = False; r.film_transparent = False
 sc.display.shading.light = "STUDIO"; sc.display.shading.color_type = "MATERIAL"; sc.display.render_aa = "OFF"

@@ -74,6 +74,12 @@ LETAK = {
  "kurma": [("dua1", 0, (.45, .6, 2.38)), ("dua1", .75, ("dika", "R")), ("dua2", 1.55, None)],         # in the hand until it is at the mouth (start + .75), then gone
 }
 ```
+- Food falls, is picked up, wiped and eaten. Tested on the balcony, in a shot of at least 6.5 seconds:
+```python
+"dika": (dict(yaw=14, R=PEGANG), ubah(.6, .3, nod=20) + pungut(1.6, (1.0, 2.0, .25), lean=78, yaw=25) + bersihkan(3.0) + suap(5.2)),
+"pisang0": [("dua1", 0, ("dika", "R")), ("dua1", .5, (1.0, 2.0, 0)), ("dua1", 2.2, ("dika", "R")), ("dua1", 5.95, None)],     # in LETAK: hand, floor, hand again at pungut + .6, eaten at suap + .75
+```
+  A thing whose new place is below the old one falls by itself. From a plate use `pungut(mulai, (.5, .6, 2.55))` without `lean`. Ready food: `S.kurma`, `S.pisang` (fried banana); three of them are `pisang0 pisang1 pisang2`.
 - `dasar balkon`: both sit on a bench, bare feet. `R="rest"` means a hand on the lap. `ayun`, `kR`, `kL` and `langkah()` do not work there, nor does walking in.
 - `python buat.py <episode> awas` reports jumps, things that vanish, a hand at the mouth without a thing, and three seconds of standing still. A hand that covers a yawn or a sneeze
   is reported too: that note may stay, but say so. No notes does not mean it looks good: still look at the pictures.
@@ -95,6 +101,7 @@ The Shorts buttons cover the right side and roughly the bottom fifth: keep words
 - [ ] The thing the line talks about is really in the picture: the sandal, the hand, the door
 - [ ] Bubble tail ends at the right head and covers no face, hands or hat
 - [ ] Who eats or drinks really holds something, and nothing moves by itself between two pictures
+- [ ] `cocok.md` is filled for every line, from the pictures and not from the code: who does what, one by one. "Both eat" is wrong when one of them only sits there
 - [ ] Nobody cut off at the edge, no empty wall without a reason
 - [ ] Hands: number and direction of fingers, no arm through the body
 - [ ] Hat on the right head in every shot
