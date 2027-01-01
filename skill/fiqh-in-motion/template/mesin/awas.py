@@ -121,7 +121,7 @@ def awasi():
                 for n, nm in (S.dipegang(t) if PUNYA_LETAK else {}).items():
                     if n not in nama or n not in isi_benda: continue
                     dkt = sorted((((tangan[nm, d] - ob[n].matrix_world @ isi_benda[n][0]).length, d) for d in "RL")); pakai = [d for j, d in dkt if j < 1.2] or [dkt[0][1]]
-                    if (ob[f"{nm}_head"].matrix_world @ MULUT_DI - tangan[nm, dkt[0][1]]).length > .9 and (ob[nm + "_body"].matrix_world.to_3x3().inverted() @ arah_sendi(f"{nm}_arm{dkt[0][1]}")).normalized().z > -.25: siku.setdefault((nm, dkt[0][1]), []).append(t)
+                    if (ob[f"{nm}_head"].matrix_world @ MULUT_DI - tangan[nm, dkt[0][1]]).length > .9 and (ob[nm + "_body"].matrix_world.to_3x3().inverted() @ arah_sendi(f"{nm}_arm{dkt[0][1]}")).normalized().z > -.25 and not any(w and not isinstance(w[0], str) and abs(w[2] - ob[n].matrix_world.translation.z) < .15 for _s, _a, w in LETAK[n]): siku.setdefault((nm, dkt[0][1]), []).append(t)
                     k = [x for d in pakai if (x := tertutup(ob[f"{nm}_hand{d}"].matrix_world, titik_tangan[nm, d], f"{nm}_hand{d}", n)) is not None]
                     if k and min(k) > .8: hilang_tangan.setdefault((n, nm), []).append(t)
             if PUNYA_LETAK:

@@ -3,7 +3,7 @@ memakai gerak otomatis: yang bicara membuka tangan, yang mendengar menengok dan 
 import os
 import sys
 import time
-from math import cos, exp, pi, sin
+from math import atan2, cos, degrees, exp, pi, sin
 from math import radians as rad
 
 import bpy
@@ -41,7 +41,7 @@ def kata(baris, ke=0, shot=None):
 
 PEGANG = BADAN((.12, 1.16, 3.42), (-.86, .30, .20), (0, .12, .97))                             # benda kecil di atas jari, di depan dada
 TELAPAK = BADAN((-.05, 1.35, 3.25), (-.82, .55, .08), (0, -.1, 1))                             # telapak terbuka di depan perut; benda yang didaftarkan dengan sisi() berdiri di atasnya
-SAMPING = BADAN((.42, 1.35, 3.45), (-.12, .95, .15), (-1, 0, .1))                              # telapak menempel di sisi benda, siku turun; bendanya harus didaftarkan dengan sisi()
+SAMPING = ("S", (.42, 1.35, 3.70), (-.12, .95, .15), (-1, 0, .1))                              # telapak menempel di sisi benda, siku turun, bendanya menghadap kamera walau badannya serong sampai 35 derajat; bendanya harus didaftarkan dengan sisi()
 MULUT = BADAN((.02, 1.16, 4.92), (-.85, -.25, .32), (.1, -.15, .95))                            # benda di ujung jari tepat di depan mulut
 
 
@@ -197,7 +197,9 @@ def raih(nm, s, spek, badan):
     """Titik tujuan -> pose lengan dalam arah badan; sikunya jatuh ke luar-bawah."""
     jenis, at, h, n = spek; ke = badan.inverted(); arah = lambda v: V((v[0] * s, v[1], v[2]))
     if jenis == "W": at, h, n = ke @ V(at), (ke.to_3x3() @ V(h)).normalized(), (ke.to_3x3() @ V(n)).normalized()
-    else: at, h, n = arah(at), arah(h).normalized(), arah(n).normalized()
+    else:
+        at, h, n = arah(at), arah(h).normalized(), arah(n).normalized()
+        if jenis == "S": maju = badan.to_3x3() @ V((0, 1, 0)); y = degrees(atan2(-maju.x, maju.y)); r = ke.to_3x3() @ RZ(y - max(-35, min(35, y))).to_3x3(); h, n = (r @ h).normalized(), (r @ n).normalized()
     b = V((s * .60, 0, 3.98)); a1, a2 = .72, .77 if nm == "dika" else .93
     def lengan(h, n):
         d = at - K.aim(h, n) @ V((s * GRIP.x, GRIP.y, GRIP.z)) - b; L = max(.25, min(a1 + a2 - .01, d.length)); d.normalize(); c = max(-1, min(1, (a1 * a1 + L * L - a2 * a2) / (2 * a1 * L)))
