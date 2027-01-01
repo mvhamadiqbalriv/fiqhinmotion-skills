@@ -20,7 +20,7 @@ Sesudah disetujui, tabel ini dan Kartu hadis tidak diubah tanpa persetujuan baru
 Satu baris = satu potongan di layar, dan artinya milik Arab di baris itu. `episode.json` memakai potongan yang sama persis.
 
 ## Catatan adegan
-- Benda, arah jalan, dan jumlah barang yang harus sama di tiap gambar.
+- Benda, arah jalan, dan jumlah barang yang harus sama di tiap gambar. Tiap butir di sini ikut ditanyakan di `cocok.md`, jadi tulis hanya yang harus terlihat.
 
 ## Gerbang
 Persetujuan resmi ada di `persetujuan.json`. Tulis di sini apa yang masih terbuka dan ucapan pemilik saat menyetujui.

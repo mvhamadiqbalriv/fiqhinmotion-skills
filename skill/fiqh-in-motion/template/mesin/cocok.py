@@ -101,11 +101,12 @@ def lembar(akar, stills):
         mesin = "; ".join([f"{n} {m}" for m, n in sorted(jumlah.items())] + catat) or "-"
         beda += [f"baris {nama} ({x:.1f}-{y:.1f} detik): {q}" for q in salah]; gambar = " ".join(f"{t:.2f}" for t in stills if x <= t < y) or "-"
         isi.append(f"| {nama} | {x:.1f}-{y:.1f} | {gambar} | {r['gambar']} | {r.get('benda') or '-'} | {mesin}{' **BEDA:** ' + '; '.join(salah) if salah else ''} | |")
+    isi += [f"| catatan {i} | semua | - | {c} | - | - | |" for i, c in enumerate(P.catatan_adegan(akar), 1)]
     f = os.path.join(akar, BERKAS); s = sidik(akar)
     if os.path.exists(f) and P.baca(f).startswith(f"<!-- {s} -->"): return beda                            # isi yang sudah ditulis untuk gambar yang sama tidak dihapus
     with open(f, "w", encoding="utf-8", newline="\n") as h:
         h.write(f"<!-- {s} -->\n# Naskah dan gambar\nBuka gambar tiap baris di `lembar.png`, lalu isi kolom terakhir dengan `ya, ...` atau `tidak, ...` ditambah siapa melakukan apa di gambar itu. "
-                "Baca kolom naskah kata demi kata: siapa, berapa, dan melakukan apa. Gerak di antara dua gambar dilihat dengan `gerak 4 mulai-selesai`.\n"
+                "Baca kolom naskah kata demi kata: siapa, berapa, dan melakukan apa. Baris `catatan` berisi janji dari Catatan adegan, berlaku untuk seluruh cerita. Gerak di antara dua gambar dilihat dengan `gerak 4 mulai-selesai`.\n"
                 "`tidak` berarti gambarnya diperbaiki, atau perubahan naskahnya diajukan ke pemilik. Baris bertanda **BEDA** hanya boleh `tidak, ...` atau `ya, karena ...` dengan bukti dari gambarnya.\n\n"
                 "| Baris | Detik | Gambar diam | Yang diminta naskah | Benda diminta | Hitungan mesin | Cocok? Siapa melakukan apa? |\n|---|---|---|---|---|---|---|\n" + "\n".join(isi) + "\n")
     return beda
