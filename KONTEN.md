@@ -35,11 +35,12 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465, Syarh Sahih Muslim 6/71 | Toko buku | 1:10 | `besok` |
 | "Eh, lagi puasa!" (Ramadan) | Makan atau minum karena lupa saat puasa | Sahih al-Bukhari 1933, Syarh Sahih Muslim 8/35 | Bengkel motor, siang | 0:57 | `lupa` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Kok Rasulullah sering puasa di Sya’ban?" | Memperbanyak puasa sunnah di bulan Sya’ban | Sahih al-Bukhari 1969, Sahih Muslim 1156 | Rumah, persiapan Ramadan | Naskah | 30 Des 2026 | `puasa-syaban` |
+| "Bentar, nanggung!" (Ramadan) | Menyegerakan buka puasa begitu Magrib masuk | Sahih al-Bukhari 1957 | Tempat mancing, menjelang Magrib | Naskah | 1 Jan 2027 | `nanggung` |
 
 ## Ide yang belum diambil
 
