@@ -2,7 +2,7 @@
 
 Satu daftar untuk semua PC. **Cek dulu di sini sebelum memilih topik**, supaya tidak ada episode yang dikerjakan dua kali.
 
-Terakhir diperbarui: 31 Desember 2026
+Terakhir diperbarui: 1 Januari 2027
 
 ## Selesai dirender (23)
 
@@ -34,11 +34,12 @@ Review fikih video yang dijadwalkan di `unggah/jadwal.json` dicatat setelah pers
 | "Kok baru qadha sekarang?" | Mengqadha puasa Ramadan di bulan Sya’ban | Sahih al-Bukhari 1950, Sahih Muslim 1146 | Rumah, menjelang Ramadan | 0:44 | `qadha-syaban` |
 | "Mulai besok!" (Tahun Baru) | Resolusi: amal sedikit tapi rutin | Sahih al-Bukhari 6465, Syarh Sahih Muslim 6/71 | Toko buku | 1:10 | `besok` |
 
-## Sedang dikerjakan (1)
+## Sedang dikerjakan (2)
 
 | Judul | Pembahasan | Sumber utama | Latar | Tahap | Mulai | Folder |
 |---|---|---|---|---|---|---|
 | "Kok Rasulullah sering puasa di Sya’ban?" | Memperbanyak puasa sunnah di bulan Sya’ban | Sahih al-Bukhari 1969, Sahih Muslim 1156 | Rumah, persiapan Ramadan | Naskah | 30 Des 2026 | `puasa-syaban` |
+| "Eh, lagi puasa!" | Makan atau minum karena lupa saat puasa | Sahih al-Bukhari 1933 | Perpustakaan kampus, siang | Naskah | 1 Jan 2027 | `lupa` |
 
 ## Ide yang belum diambil
 
