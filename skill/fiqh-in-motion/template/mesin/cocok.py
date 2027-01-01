@@ -73,6 +73,11 @@ def momen(akar, stills, paling=12):
 def sidik(akar): return P.sidik(akar, "gambar") + "-" + P.sidik_berkas([os.path.join(akar, "naskah.md")])
 
 
+def isi_lembar(akar):
+    """Baris cocok.md yang ada sekarang: [[sel]]. Baris yang tabelnya rusak menjadi []."""
+    return [[k.strip() for k in b.strip()[1:-1].split("|")] if b.strip().endswith("|") else [] for b in P.baca(os.path.join(akar, BERKAS)).splitlines() if b.startswith("| ") and not b.startswith("| Baris")]
+
+
 def lembar(akar, stills):
     """Tulis cocok.md. Kembalikan yang diminta naskah tapi tidak ditemukan mesin."""
     baris = P.tabel_naskah(akar)
@@ -81,7 +86,7 @@ def lembar(akar, stills):
     a = awasan(akar); beda, isi = [], []
     for r in baris:
         ks = [k for k in r["baris"] if k in mulai]; nama = ", ".join(ks) or r.get("shot") or "?"
-        if not ks: isi.append(f"| {nama} | ? | - | {r['gambar']} | {r.get('benda') or '-'} | - | |"); continue
+        if not ks: isi.append((nama, "?", "-", r["gambar"], r.get("benda") or "-", "-")); continue
         x, y = mulai[ks[0]], habis[ks[-1]]; antara = lambda q: [v for t, v in a.get(q, []) if x <= t < y]; lihat, semua = antara("terlihat"), antara("ada") or antara("terlihat")
         minta = benda(r.get("benda") or ""); banyak = lambda b, d: max((sum(cocok(b, m) for m in s) for s in d), default=0); salah, catat = [], []
         for n, b in minta:
@@ -100,14 +105,17 @@ def lembar(akar, stills):
             for m in {jenis(m) for m in s if m in a["benda"] or any(cocok(b, m) for _, b in minta)}: jumlah[m] = max(jumlah.get(m, 0), sum(jenis(z) == m for z in s))
         mesin = "; ".join([f"{n} {m}" for m, n in sorted(jumlah.items())] + catat) or "-"
         beda += [f"baris {nama} ({x:.1f}-{y:.1f} detik): {q}" for q in salah]; gambar = " ".join(f"{t:.2f}" for t in stills if x <= t < y) or "-"
-        isi.append(f"| {nama} | {x:.1f}-{y:.1f} | {gambar} | {r['gambar']} | {r.get('benda') or '-'} | {mesin}{' **BEDA:** ' + '; '.join(salah) if salah else ''} | |")
-    f = os.path.join(akar, BERKAS); s = sidik(akar)
-    if os.path.exists(f) and P.baca(f).startswith(f"<!-- {s} -->"): return beda                            # isi yang sudah ditulis untuk gambar yang sama tidak dihapus
+        isi.append((nama, f"{x:.1f}-{y:.1f}", gambar, r["gambar"], r.get("benda") or "-", mesin + (" **BEDA:** " + "; ".join(salah) if salah else "")))
+    isi += [(f"catatan {i}", "semua", "-", c, "-", "-") for i, c in enumerate(P.catatan_adegan(akar), 1)]
+    f = os.path.join(akar, BERKAS); s = sidik(akar); lama = P.baca(f) if os.path.exists(f) else ""; jawab = {}
+    if lama.startswith(f"<!-- {s} -->"):                       # gambarnya sama: isi yang sudah ditulis tidak dihapus, baris yang kurang atau berubah ditambahkan
+        if all(any(b.startswith(f"| {k[0]} |") and f"| {' | '.join(k[3:])} |" in b for b in lama.splitlines()) for k in isi): return beda
+        jawab = {(k[0], k[3]): k[6] for k in isi_lembar(akar) if len(k) == 7}
     with open(f, "w", encoding="utf-8", newline="\n") as h:
         h.write(f"<!-- {s} -->\n# Naskah dan gambar\nBuka gambar tiap baris di `lembar.png`, lalu isi kolom terakhir dengan `ya, ...` atau `tidak, ...` ditambah siapa melakukan apa di gambar itu. "
-                "Baca kolom naskah kata demi kata: siapa, berapa, dan melakukan apa. Gerak di antara dua gambar dilihat dengan `gerak 4 mulai-selesai`.\n"
+                "Baca kolom naskah kata demi kata: siapa, berapa, dan melakukan apa. Baris `catatan` berisi janji dari Catatan adegan, berlaku untuk seluruh cerita. Gerak di antara dua gambar dilihat dengan `gerak 4 mulai-selesai`.\n"
                 "`tidak` berarti gambarnya diperbaiki, atau perubahan naskahnya diajukan ke pemilik. Baris bertanda **BEDA** hanya boleh `tidak, ...` atau `ya, karena ...` dengan bukti dari gambarnya.\n\n"
-                "| Baris | Detik | Gambar diam | Yang diminta naskah | Benda diminta | Hitungan mesin | Cocok? Siapa melakukan apa? |\n|---|---|---|---|---|---|---|\n" + "\n".join(isi) + "\n")
+                "| Baris | Detik | Gambar diam | Yang diminta naskah | Benda diminta | Hitungan mesin | Cocok? Siapa melakukan apa? |\n|---|---|---|---|---|---|---|\n" + "\n".join(f"| {' | '.join(k)} | {jawab.get((k[0], k[3]), '')} |" for k in isi) + "\n")
     return beda
 
 
@@ -116,7 +124,8 @@ def periksa(akar):
     if not P.tabel_naskah(akar): return None, []
     f = os.path.join(akar, BERKAS)
     if not os.path.exists(f) or not P.baca(f).startswith(f"<!-- {sidik(akar)} -->"): return "cocok.md belum dibuat untuk isi yang sekarang; jalankan 'cek semua'", []
-    r = [[k.strip() for k in b.strip()[1:-1].split("|")] if b.strip().endswith("|") else [] for b in P.baca(f).splitlines() if b.startswith("| ") and not b.startswith("| Baris")]
+    r = isi_lembar(akar); ada = {k[3] for k in r if len(k) == 7}; kurang = [c for c in [q["gambar"] for q in P.tabel_naskah(akar)] + P.catatan_adegan(akar) if c not in ada]
+    if kurang and all(r): return f"{BERKAS} tidak memuat semua yang diminta naskah, misalnya \"{kurang[0]}\"; jalankan 'cek semua' lagi, isian yang ada tidak hilang", []
     pakai = lambda k: re.fullmatch(r"(?:ya|tidak)\b\W+(.{10,})", k[-1], re.I) if len(k) == 7 else None
     kosong = [k[0] if k else "?" for k in r if not pakai(k)]
     if kosong: return f"{BERKAS} belum diisi untuk baris: {'; '.join(kosong)}. Lihat gambarnya, lalu tulis 'ya, ...' atau 'tidak, ...' dan siapa melakukan apa di sana", []

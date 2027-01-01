@@ -93,6 +93,12 @@ def tabel_naskah(akar):
     return [{**d, "baris": re.findall(r"[a-z]\d+", d["baris"])} for d in tabel(akar, {"baris", "gambar"})]
 
 
+def catatan_adegan(akar):
+    """Butir di bagian Catatan adegan: janji tentang gambarnya yang juga harus dicocokkan."""
+    p = Path(akar) / "naskah.md"; m = re.search(r"^## Catatan adegan\s*\n(.*?)(?=^## |\Z)", baca(p), re.S | re.M) if p.is_file() else None
+    return [" ".join(x.split()).replace("|", "/") for x in re.findall(r"^[-*] +(.+(?:\n[ \t]+\S.*)*)", m[1], re.M)] if m else []
+
+
 def tabel_kartu(akar):
     """Tabel kartu hadis: [(Arab, terjemahan)], tanpa baris kosong."""
     return [(d["arab"], next((v for k, v in d.items() if k.startswith("terjemahan")), "")) for d in tabel(akar, {"frasa", "arab"}) if d["arab"]]
