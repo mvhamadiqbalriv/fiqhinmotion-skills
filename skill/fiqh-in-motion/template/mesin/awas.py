@@ -81,7 +81,8 @@ def awasi():
             d = m @ p - mata; k = sc.ray_cast(dg, mata, d.normalized(), distance=d.length + .5)
             if k[0]: q = {x.name for x in turunan(k[4])}; a += lain in q; b += sendiri in q and lain not in q
         return a / (a + b) if a + b > 7 else None
-    tutup, kosong, potong, hilang_tangan, timpa, sentuh = {}, {}, {}, {}, {}, []
+    tutup, kosong, potong, hilang_tangan, timpa, sentuh, patah, siku = {}, {}, {}, {}, {}, [], {}, {}
+    arah_sendi = lambda n: ob[n].matrix_world.to_3x3() @ Vector((0, 0, -1))
     def layar(v): return world_to_camera_view(bpy.context.scene, bpy.context.scene.camera, v)
     def tepi_kosong():
         """Bagian gambar yang tidak berisi apa pun: sinar dari kamera tidak mengenai latar."""
@@ -111,6 +112,8 @@ def awasi():
         if not buku:
             if round(t * 10) % 5 == 0 and (k := tepi_kosong()) > .02: kosong.setdefault(shot_di(t), []).append((t, k))
             if jarak_kepala() < .15: sentuh.append(t)
+            for nm, d in tangan:
+                if arah_sendi(f"{nm}_elbow{d}").angle(arah_sendi(f"{nm}_hand{d}")) > 1.48: patah.setdefault((nm, d), []).append(t)      # 85 derajat
             if round(t * 10) % 5 == 0:
                 for nm, lain in (("dika", "rafi"), ("rafi", "dika")):
                     h = ob[lain + "_head"].matrix_world; balik = (h.to_3x3() @ Vector((0, 1, 0))).dot(sc.camera.matrix_world.translation - h.translation) < 0      # dari balik bahu: memang sengaja
@@ -118,6 +121,7 @@ def awasi():
                 for n, nm in (S.dipegang(t) if PUNYA_LETAK else {}).items():
                     if n not in nama or n not in isi_benda: continue
                     dkt = sorted((((tangan[nm, d] - ob[n].matrix_world @ isi_benda[n][0]).length, d) for d in "RL")); pakai = [d for j, d in dkt if j < 1.2] or [dkt[0][1]]
+                    if (ob[f"{nm}_head"].matrix_world @ MULUT_DI - tangan[nm, dkt[0][1]]).length > .9 and (ob[nm + "_body"].matrix_world.to_3x3().inverted() @ arah_sendi(f"{nm}_arm{dkt[0][1]}")).normalized().z > -.25 and not any(w and not isinstance(w[0], str) and abs(w[2] - ob[n].matrix_world.translation.z) < .15 for _s, _a, w in LETAK[n]): siku.setdefault((nm, dkt[0][1]), []).append(t)
                     k = [x for d in pakai if (x := tertutup(ob[f"{nm}_hand{d}"].matrix_world, titik_tangan[nm, d], f"{nm}_hand{d}", n)) is not None]
                     if k and min(k) > .8: hilang_tangan.setdefault((n, nm), []).append(t)
             if PUNYA_LETAK:
@@ -161,6 +165,7 @@ def awasi():
                 siapa = di(ke) or di(dari)
                 if (not ke or not dari) and any(abs(SH[s] + x - k) < .02 and di(w) == siapa for m, q in LETAK.items() if m != n for s, x, w in q): continue      # utuh diganti terkupas di tangan yang sama
                 lepas = not di(ke); jarak = []
+                if dari and not di(dari) and (q := ob[n].get("sisi")): dari = (dari[0] + q[0] * (1 if siapa[1] == "R" else -1), dari[1] + q[1], dari[2] + q[2])      # dipegang dari sisinya
                 if lepas or not dari: pindah.append((k, n, siapa[0], "lepas" if lepas else "ambil", True)); continue
                 for i in range(max(0, int((k - 1) * 30)), int((k + .6) * 30)): pose(i / 30); jarak.append(((genggaman()[siapa] - Vector(dari[:3])).length, i / 30))
                 pose(k); kini = (genggaman()[siapa] - Vector(dari[:3])).length; dkt, saat = min(jarak); pindah.append((k, n, siapa[0], "ambil", kini < .75))
@@ -205,6 +210,11 @@ def awasi():
     for (n, nm), titik in hilang_tangan.items():
         for x, y in rentang(titik, .5):
             if y - x >= .9: hasil.append(f"detik {x:.1f}-{y:.1f}: {n} menutupi hampir seluruh tangan {nm} yang memegangnya, jadi bendanya terlihat melayang; kecilkan atau putar bendanya, pegang dari samping atau bawah sampai jarinya terlihat, atau pindahkan kamera")
+    for (nm, d), titik in siku.items():
+        for x, y in rentang(titik, .5):
+            if y - x >= .4: hasil.append(f"detik {x:.1f}-{y:.1f}: siku {'kanan' if d == 'R' else 'kiri'} {nm} naik setinggi bahu waktu memegang benda, kelihatan kaku; turunkan bendanya ke depan perut (pose PEGANG untuk benda kecil, S.TELAPAK untuk benda besar) dan jauhkan sedikit dari badan")
+    for (nm, d), titik in patah.items():
+        for x, y in lama(titik, .3): hasil.append(f"detik {x:.1f}-{y:.1f}: pergelangan tangan {'kanan' if d == 'R' else 'kiri'} {nm} menekuk terlalu tajam, tangannya terlihat lepas dari lengan; pakai RUANG, BADAN, atau pose bawaan, atau searahkan telapak dengan lengan bawahnya")
     for (lain, nm), titik in timpa.items():
         for x, y in rentang(titik, .5):
             if y - x >= .9: hasil.append(f"detik {x:.1f}-{y:.1f}: kepala {lain} menutupi kepala {nm}; jauhkan dengan x, kurangi lean, atau putar kameranya")

@@ -29,6 +29,7 @@ Collected from the owner's own feedback, December 2026. Read this before writing
 - Count objects in every shot: three dates, one taken, two left. The same tree or gate marks the same place.
 - Smell, wind and pain are shown by body movement, not by green smoke or symbols.
 - Hands may not pass through each other, a knee, a branch or the other person. Heads keep a clear distance.
+- **Holding something looks relaxed:** shoulders low, elbow down beside the body, the thing in front of the belly and a little away from the body, the hand visible and continuing from the sleeve. Accepted: the palm against the side of the toy car (`ambil_samping`, `SAMPING`). Rejected twice: a hand hanging straight down that looked cut off from the arm, and an elbow raised to the shoulder to fix it.
 - No face, so "Kok cemberut?" and other stories about facial expression are hard. Prefer stories told by posture and objects.
 
 ## Hadith card
