@@ -11,6 +11,7 @@ __name__ = "adegan"; exec(compile(s, __file__, "exec"))      # bukan __main__, j
 import waktu as T
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 LANGKAH, LOMPAT, DIAM = .1, .65, 3.0                         # detik antar contoh; satuan per 1/30 detik; detik
 GENGGAM, MULUT_DI = Vector((.05, .17, -.56)), Vector((0, .75, .75))
 
@@ -31,6 +32,7 @@ def rentang(titik):
     return r
 
 
+AMBANG_BAJU = .55                                            # bagian tangan yang boleh tertutup baju
 TERLIHAT, ADA, PEGANG_T, MOMEN = [], [], [], []
 PUNYA_LETAK = "panggung" in sys.modules and isinstance(globals().get("LETAK"), dict)
 
@@ -43,6 +45,21 @@ def awasi():
         pose(t); return {o.name: (o.matrix_world.translation.copy(), not o.hide_render) for o in benda}
     bernama = [o for o in benda if o.parent]
     genggaman = lambda: {(nm, d): ob[f"{nm}_hand{d}"].matrix_world @ Vector((z * GENGGAM.x, GENGGAM.y, GENGGAM.z)) for nm in jejak for d, z in (("R", 1), ("L", -1))}
+    baju = {}; badan_bvh = {}; titik_tangan = {}
+    for nm in jejak:
+        akr = ob[nm + "_body"]; v, f = [], []; stop = {ob[f"{nm}_{b}{d}"] for b in ("arm", "elbow", "hand") for d in "RL"} | {ob[nm + "_head"]}; ke = akr.matrix_world.inverted()
+        for o in akr.children_recursive:
+            if o.type == "MESH" and not set(turunan(o)) & stop and max(o.dimensions) > 1.2: n0 = len(v); m = ke @ o.matrix_world; v += [m @ x.co for x in o.data.vertices]; f += [[n0 + i for i in p.vertices] for p in o.data.polygons]
+        badan_bvh[nm] = BVHTree.FromPolygons(v, f)
+        for d in "RL":
+            h = ob[f"{nm}_hand{d}"]; ke = h.matrix_world.inverted(); q = [ke @ o.matrix_world @ x.co for o in h.children_recursive if o.type == "MESH" and max(o.dimensions) < 1.5 for x in o.data.vertices]; titik_tangan[nm, d] = q[::max(1, len(q) // 40)]
+    def terbenam(nm, d):
+        """Bagian tangan (0-1) yang tertutup baju karena masuk ke dalamnya."""
+        m = ob[nm + "_body"].matrix_world.inverted() @ ob[f"{nm}_hand{d}"].matrix_world; q = titik_tangan[nm, d]; n = 0
+        for x in q:
+            p = m @ x; k = badan_bvh[nm].ray_cast(Vector((p.x, 3, p.z)), Vector((0, -1, 0)))[0]      # permukaan depan baju di titik itu
+            n += k is not None and k.y > .25 and .05 < p.y < k.y - .02
+        return n / max(1, len(q))
     ts = [round(i * LANGKAH, 3) for i in range(int(T.END / LANGKAH))]; semua = []
     for t in ts:
         p = potret(t); semua.append(p); buku = bpy.context.scene.camera.location.x > 30; tangan = genggaman()
@@ -52,6 +69,9 @@ def awasi():
                 g = tangan[nm, d]; letak.append(badan @ g)
                 if (g - h @ MULUT_DI).length < .62 and not buku: mulut.setdefault((nm, d), []).append(t)
             jejak[nm].append((t, buku, shot_di(t), [ob[nm].matrix_world.translation.copy()] + letak))
+            for d in "RL":
+                lain = "L" if d == "R" else "R"                        # dua tangan bertumpuk di depan perut: yang di belakang wajar tertutup
+                if not buku and terbenam(nm, d) > AMBANG_BAJU and ((tangan[nm, d] - tangan[nm, lain]).length > .8 or terbenam(nm, lain) > AMBANG_BAJU): baju.setdefault((nm, d), []).append(t)
         semua[-1]["@"] = tangan; sc = bpy.context.scene; nama = set(); ada = set()
         for o in bernama:
             if not o.hide_render and (n := akar(o)).name not in ada:
@@ -78,7 +98,22 @@ def awasi():
             if x and (x - y).length > LOMPAT * .7 and not (z and z == dipegang): nyata.append((i / 30, nama)); break
             x, z = y, dipegang
     jenis = lambda n: re.sub(r"[\d.]+$", "", n); sering = {jenis(n) for _, n in nyata if sum(jenis(m) == jenis(n) for _, m in nyata) > 3}; kumpul = {}      # daun terbang, gelembung: memang berputar terus
-    hasil += [f"detik {t:.1f}: {nama} melompat ke tempat lain; perlihatkan tangan yang memindahkannya" for t, nama in nyata if jenis(nama) not in sering]
+    pindah = []                                               # (detik persis, benda, tokoh, "ambil"/"lepas", sampai)
+    if PUNYA_LETAK:
+        SH = {n: a for n, a, _ in T.SHOTS}
+        for n, d in LETAK.items():
+            for (s0, a0, dari), (s1, a1, ke) in zip(d, d[1:]):
+                k = SH[s1] + a1; di = lambda w: w and isinstance(w[0], str) and not w[1].startswith("kaki") and (w[0], w[1][-1])
+                if k <= SH[shot_di(k)] + .01 or bool(di(dari)) == bool(di(ke)): continue
+                siapa = di(ke) or di(dari)
+                if (not ke or not dari) and any(abs(SH[s] + x - k) < .02 and di(w) == siapa for m, q in LETAK.items() if m != n for s, x, w in q): continue      # utuh diganti terkupas di tangan yang sama
+                lepas = not di(ke); jarak = []
+                if lepas or not dari: pindah.append((k, n, siapa[0], "lepas" if lepas else "ambil", True)); continue
+                for i in range(max(0, int((k - 1) * 30)), int((k + .6) * 30)): pose(i / 30); jarak.append(((genggaman()[siapa] - Vector(dari[:3])).length, i / 30))
+                pose(k); kini = (genggaman()[siapa] - Vector(dari[:3])).length; dkt, saat = min(jarak); pindah.append((k, n, siapa[0], "ambil", kini < .75))
+                if kini >= .75: hasil.append(f"detik {k:.1f}: {n} pindah ke tangan {siapa[0]} padahal tangannya belum sampai. " + (f"Tangannya baru sampai di detik {saat:.2f}; samakan waktu di LETAK" if dkt < .7 else
+                    f"Jarak terdekatnya {dkt:.1f}, harus di bawah 0,7. Yang salah jangkauannya, bukan waktunya: " + ("terlalu jauh untuk dijangkau, jadi dekatkan bendanya ke tokohnya (atau tokohnya, dengan x dan y), lalu pakai pungut(mulai, titik)" if dkt > 2.2 else "pakai pungut(mulai, titik) tanpa lean, supaya badannya membungkuk secukupnya")))
+    hasil += [f"detik {t:.1f}: {nama} melompat ke tempat lain; perlihatkan tangan yang memindahkannya" for t, nama in nyata if jenis(nama) not in sering and not any(n == nama and abs(k - t) < .3 and a == "ambil" for k, n, _, a, _ in pindah)]
     for (nama, apa), t in ganti.items():
         if jenis(nama) not in sering: kumpul.setdefault((round(t, 1), apa), []).append(nama)
     for (t, apa), nama in kumpul.items(): hasil.append(f"detik {t:.1f}: {', '.join(nama)} {apa} {'' if 'tengah' in apa else 'saat gambar berganti'}".rstrip() + "; pastikan penonton melihat sebabnya")
@@ -87,16 +122,30 @@ def awasi():
             ada = any((semua[i][o.name][0] - semua[i]["@"][nm, d]).length < .9 and semua[i][o.name][1] for i, t in enumerate(ts) if x <= t <= y for o in benda)
             if ada and y - x >= .2 and PUNYA_LETAK and nm in {v for t, p in PEGANG_T if x - .15 <= t <= y for v in p.values()}: MOMEN.append((round(x + .15, 2), nm, "makan"))
             if not ada and y - x >= .2: hasil.append(f"detik {x:.1f}-{y:.1f}: tangan {nm} di mulut tanpa benda; kalau sedang makan atau minum, bendanya tidak kelihatan")
-    # momen yang harus ikut dipotret dan dicocokkan dengan naskah: mengambil, melepas, mengusap
-    for (t0, p), (t1, r) in zip(PEGANG_T, PEGANG_T[1:]):
-        if shot_di(t0) != shot_di(t1): continue
-        for n in {*p, *r}:
-            if p.get(n) != r.get(n): MOMEN.append((round(t1 + (.05 if n in r else .15), 2), r.get(n) or p[n], "ambil" if n in r else "lepas"))
+    # momen yang harus ikut dipotret dan dicocokkan dengan naskah: mengambil (tepat saat tangan menyentuh), melepas, mengusap
+    for k, n, siapa, apa, sampai in pindah:
+        if sampai: MOMEN.append((round(k - .03 if apa == "ambil" else k + .15, 2), siapa, apa))
+        i = min(range(len(ts)), key=lambda i: abs(ts[i] - k + .05))
+        if apa == "ambil" and sampai and n in ADA[i][1] and n not in TERLIHAT[i][1]: hasil.append(f"detik {k:.1f}: {siapa} mengambil {n} di luar gambar (shot {shot_di(k)}); pindahkan ke shot dua..., atau rendahkan dan lebarkan KAMERA shot itu")
+    sisa = lambda w: w[2] if w and isinstance(w[0], str) and len(w) > 2 else 1
+    for x, siapa, apa in MOMEN:
+        if apa != "makan": continue
+        for n, d in LETAK.items():                            # digigit tapi tetap utuh
+            w = [(SH[s] + a, v) for s, a, v in d]; kini = [v for t, v in w if t <= x + .01]
+            if kini and kini[-1] and kini[-1][0] == siapa and not any(x - .3 < t < x + 1.5 and (v is None or sisa(v) < sisa(kini[-1])) for t, v in w): hasil.append(f'detik {x:.1f}: {siapa} menggigit {n}, tapi bendanya tetap utuh; tulis di LETAK ("{siapa}", "{kini[-1][1]}", .6) saat di mulut, ganti dengan S.pisang(..., kupas=True, sisa=.62) kalau pisang, atau None kalau habis')
+    for n, d in LETAK.items() if PUNYA_LETAK else ():
+        habis = None
+        for s, a, w in d:
+            if w is None: habis = next((SH[s] + a for x, _, apa in MOMEN if apa == "makan" and -.3 < SH[s] + a - x < 1.5), None)
+            elif habis: hasil.append(f"detik {SH[s] + a:.1f}: {n} sudah habis dimakan di detik {habis:.1f}, lalu muncul lagi; pakai benda lain, atau biarkan tersisa di tangan dan makan habis di akhir"); habis = None
     for nm in jejak if PUNYA_LETAK else ():
         jarak = lambda i: semua[i]["@"][nm, "R"] - semua[i]["@"][nm, "L"]
         for x, y in rentang([t for i, t in enumerate(ts) if nm in PEGANG_T[i][1].values() and jarak(i).length < 1.0]):
             i, j = round(x / LANGKAH), round(y / LANGKAH); jalan = sum((jarak(k + 1) - jarak(k)).length for k in range(i, j))
             if y - x >= .6 and jalan > .8: MOMEN.append((round((x + y) / 2, 2), nm, "usap"))
+    for (nm, d), titik in baju.items():
+        for x, y in rentang(titik):
+            if y - x >= .3: hasil.append(f"detik {x:.1f}-{y:.1f}: tangan {'kanan' if d == 'R' else 'kiri'} {nm} masuk ke badan atau bajunya; pakai pose rest atau pose lain, atau jauhkan titik tangannya ke depan")
     # diam: tangan, kepala, dan badan hampir tidak bergerak
     diam = []; i = 0
     beda = lambda p, r: max((a - b).length for a, b in zip(p[3], r[3]))
@@ -104,7 +153,7 @@ def awasi():
         if jejak["dika"][i][1]: i += 1; continue                 # gambar buku: tokohnya tidak terlihat
         j = i
         while j + 1 < len(ts) and not jejak["dika"][j + 1][1] and all(beda(jejak[n][i], jejak[n][j + 1]) < .22 for n in jejak): j += 1
-        if ts[j] - ts[i] >= DIAM: diam.append(f"detik {ts[i]:.1f}-{ts[j]:.1f} (shot {shot_di(ts[i])}): Dika dan Rafi hampir diam; beri gerak yang memperagakan ucapannya")
+        if ts[j] - ts[i] >= DIAM: diam.append(f"detik {ts[i]:.1f}-{ts[j]:.1f} (shot {shot_di(ts[i])}): Dika dan Rafi hampir diam; beri gerak yang memperagakan ucapannya. Mengulang pose yang sama tidak terlihat sebagai gerak" + (". Mulai geraknya di frasa(i): detik " + ", ".join(f"{p[1]:.1f}" for p in T.phrases("n2")) if shot_di(ts[i]) == "hadis" else ""))
         i = j + 1
     return hasil + diam
 

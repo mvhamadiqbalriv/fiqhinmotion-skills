@@ -48,6 +48,7 @@ jobs:
           python ../../../tests/isi_kartu.py ../../../episode/uji
           python buat.py uji taksir && python buat.py uji cek 1.25,15.5
           sed -i "s/\"__main__\"/'__main__'/" ../../../episode/uji/adegan.py && python buat.py uji awas
+          python ../../../tests/uji_pungut.py ../../../episode/uji
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: lembar-cek, path: skill/fiqh-in-motion/template/contoh-bersin/hasil/cek/lembar.png}

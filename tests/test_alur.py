@@ -84,6 +84,7 @@ class Suara(unittest.TestCase):
                 self.assertEqual(minta, []); S.rekam(e, ["d2"], 2, True)
             self.assertEqual(minta, [P.suara_resmi()["Dika"]] * 2); S.pasang(e, ["d2=b"]); self.assertTrue((e / "suara/d2.wav").is_file()); self.assertEqual(P.periksa(e)["errors"], [])
             with self.assertRaises(SystemExit): S.pasang(e, ["d2=z"])
+            m = e / "suara/take/d2_a.mp3"; self.assertEqual(S.suara_luar(m, [["Oh", .05, 1.95]]), []); self.assertEqual(len(S.suara_luar(m, [["Oh", .9, 1.95]])), 1)      # suara sebelum kata pertama: kata terucap dua kali
 
 
 if __name__ == "__main__": unittest.main()

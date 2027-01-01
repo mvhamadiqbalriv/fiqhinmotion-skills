@@ -191,8 +191,9 @@ if __name__ == "__main__":
         if f and (lagi := C.momen(e, [float(t) for t in ts])): print("momen penting yang belum terpotret:", ",".join(lagi)); jalan(e, bagi(lagi), 50); ts = sorted(ts + lagi, key=float)
         py(e, "susun.py", "cek", d, d + "/lembar.png"); catat(d + "/sidik.txt", P.sidik(e, "gambar")); print(d + "/lembar.png")
         if f:
-            cetak_awas(f); beda = C.lembar(e, [float(t) for t in ts])
-            if P.tabel_naskah(e): print(f"NASKAH DAN GAMBAR: {len(beda)} hal tidak cocok"); [print("  - " + b) for b in beda]; print(f"Sekarang buka lembar.png dan isi kolom terakhir di {d}/cocok.md, satu per satu tiap baris, sebelum menunjukkan storyboard ke pemilik.")
+            beda = C.lembar(e, [float(t) for t in ts]); isi = ["gerak, " + x for x in open(f, encoding="utf-8").read().splitlines()] + ["naskah, " + b for b in beda]
+            print(f"HARUS DIBERESKAN: {len(isi)} hal. Perbaiki, atau sebutkan satu per satu ke pemilik beserta alasannya. Yang diawali 'naskah' berarti gambarnya belum menurut naskah:" if isi else "PENGAWAS GERAK dan NASKAH: 0 catatan (tetap lihat gambarnya)"); [print(f"  {i}. {x}") for i, x in enumerate(isi, 1)]
+            if P.tabel_naskah(e): print(f"BELUM SELESAI sebelum cocok.md terisi. Sekarang buka lembar.png dan isi kolom terakhir di {d}/cocok.md, satu per satu tiap baris, sebelum menunjukkan storyboard ke pemilik.")
             x = P.status(e, "naskah")
             if x and "berubah" in x: print(f"NASKAH BERUBAH sesudah disetujui. Sebutkan perubahannya ke pemilik dan minta persetujuan lagi.\n  - {x}")
     elif c == "awas": cetak_awas(awas(e))

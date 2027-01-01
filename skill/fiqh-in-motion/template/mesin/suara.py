@@ -72,6 +72,22 @@ def waktu_kata(huruf, mulai, selesai, kelompok):
     return hasil
 
 
+def suara_luar(mp3, ws, batas=.22):
+    """Suara di luar kata yang tercatat: kata yang terucap dua kali, tawa, atau helaan napas. [(mulai, selesai, detik bersuara)]. Batasnya dari 90 rekaman."""
+    import numpy as np
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    if len(x) < 3200: return []
+    r = np.sqrt((x[:len(x) // 160 * 160].reshape(-1, 160) ** 2).mean(1)); keras = r > np.percentile(r, 95) * .12; hasil = []
+    for a, b in zip([0] + [w[2] for w in ws], [w[1] for w in ws] + [len(x) / 16000]):
+        n = float(keras[round(a * 100) + 5:max(0, round(b * 100) - 5)].sum()) / 100
+        if n >= batas: hasil.append((round(a, 2), round(b, 2), n))
+    return hasil
+
+
+def awas_luar(nama, mp3, ws):
+    for a, b, n in suara_luar(mp3, ws): print(f"  PERIKSA {nama}: ada suara {n:.1f} detik di {a:.2f}-{b:.2f} yang bukan kata di naskah. Bisa kata yang terucap dua kali, tawa, atau helaan napas: dengarkan, lalu ganti catatan gaya di [ ] dan rekam lagi kalau mengganggu")
+
+
 def panggil(voice, teks, kunci):
     r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128", method="POST",
                                data=json.dumps({"text": teks, "model_id": MODEL, "language_code": "id"}).encode(), headers={"xi-api-key": kunci, "Content-Type": "application/json"})
@@ -98,7 +114,7 @@ def rekam(e, pilih, take, ya):
             (d / f"{k}_{n}.mp3").write_bytes(base64.b64decode(r["audio_base64"]))
             try: ws = waktu_kata(a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"], kel)
             except ValueError as x: print(f"{k}_{n}: {x}; suaranya disimpan, isi {k}_{n}.json sendiri"); continue
-            tulis(d / f"{k}_{n}.json", {"words": ws}); print(f"{k}_{n}: {ws[-1][2]:.2f} detik")
+            tulis(d / f"{k}_{n}.json", {"words": ws}); print(f"{k}_{n}: {ws[-1][2]:.2f} detik"); awas_luar(f"{k}_{n}", d / f"{k}_{n}.mp3", ws)
     print("Dengarkan semuanya bersama pemilik, lalu: pasang d1=a r1=b ...")
 
 
@@ -118,6 +134,6 @@ def pasang(e, pilihan):
         x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(f.with_suffix(".mp3")), "-ac", "1", "-ar", "44100", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
         r = np.sqrt(np.convolve(x ** 2, np.ones(882) / 882, "same")); v = x[r > r.max() * .04]
         if not len(v): sys.exit(f"{f.name}: rekamannya hening")
-        naik = -17 - 20 * np.log10(np.sqrt((v ** 2).mean()))
+        awas_luar(f.name, f.with_suffix(".mp3"), ws); naik = -17 - 20 * np.log10(np.sqrt((v ** 2).mean()))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f.with_suffix(".mp3")), "-af", f"volume={naik:.2f}dB,alimiter=limit=0.89:level=false", "-ac", "1", "-ar", "44100", str(Path(e) / f"suara/{k}.wav")], check=True); W[k] = {"words": ws}
     tulis(p, {k: W[k] for k in L["urutan"]}); print("Terpasang:", " ".join(pilihan))

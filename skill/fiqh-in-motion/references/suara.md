@@ -16,6 +16,8 @@ Two ways, same result: `suara/take/<line>_<a, b>.mp3` plus a `.json` with the wo
 - **ElevenLabs connector (Claude):** record there, save the files in `suara/take/` in the same form.
 - Text for the voice that differs from the subtitle goes in `"ucapan"` in `lines.json`: notes in square brackets, other spelling as `{subtitle|spoken}`, for example
   `"n1": "[warmly] Dalam Sahih al-Bukhari ... Rasulullah {shallallahu 'alaihi wasallam|صلى الله عليه وسلم} bersabda:"`. Word times are matched to the subtitle by itself.
+- `rekam` and `pasang` print `PERIKSA` when a take has sound outside the words: a word said twice, a laugh, a sigh. Notes such as `[realizing]` made the voice say "Oh" twice; listen, change the note, record that line again.
+  It hears that there is sound, not what is said, so the owner still listens to every take.
 - With the ElevenLabs connector no key is needed: model `eleven_v4`, `language_code` `id`, delivery notes in brackets such as `[warmly]`, `[Indonesian accent]`.
 - Two takes per line. The whole example cost about 630 credits; give an estimate before recording and re-record single lines only.
 - Write Arabic phrases in Arabic script in the text for the voice. The subtitle keeps the Latin spelling from `lines.json`.
