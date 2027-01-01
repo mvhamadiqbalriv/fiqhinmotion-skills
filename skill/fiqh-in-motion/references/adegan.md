@@ -83,7 +83,7 @@ LETAK = {
   The arm is short: put the thing within about 1.5 of the boy, never behind him. The floor is outside a close `dika…`/`rafi…` shot: pick up in a `dua…` shot, or lower and widen the camera of that shot,
   for example `KAMERA = {"dika1": (((1.5, 22, 5.8), (1.95, 0, 4.4), 7.2, 0, .4), ((1.5, 22, 5.8), (1.95, 0, 4.4), 7.0, 0, .4))}`, then move the bubble of that shot to the lower head.
 - "tangannya belum sampai" from `awas` names the nearest distance. Moving the time does not help then: change the reach or the place of the thing.
-- Food that is eaten up (`None` at the mouth) stays gone. For a last bite together at the end, keep it in the hand until then, or make another piece.
+- After a bite the food gets smaller: `("dika1", 4.7, ("dika", "R", .6))` at `suap + .75`, next bite `.3`, then `None`. What is eaten up (`None` at the mouth) stays gone: for a last bite together at the end, leave a part in the hand until then, or make another piece.
 - Ready food: `S.kurma`, `S.pisang` (fried banana); three of them are `pisang0 pisang1 pisang2`.
 - `dasar balkon`: both sit on a bench, bare feet. `R="rest"` means a hand on the lap. `ayun`, `kR`, `kL` and `langkah()` do not work there, nor does walking in.
 - `python buat.py <episode> awas` reports jumps, a hand that never reaches the thing, a pick-up outside the picture, eaten food that comes back, a hand inside the shirt, things that vanish, a hand at the mouth without a thing, and three seconds of standing still. A hand that covers a yawn or a sneeze

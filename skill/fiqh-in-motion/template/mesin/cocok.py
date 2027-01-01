@@ -49,6 +49,14 @@ def pelaku(gambar):
     return r
 
 
+def mulai_baris(T, shots):
+    """Baris pertama di sebuah shot dihitung sejak shot itu mulai, supaya gerak sebelum kalimatnya ikut. T = [(baris, detik)] berurutan."""
+    r = {}
+    for i, (k, t) in enumerate(T):
+        s = max((x[1] for x in shots if x[1] <= t + 1e-6), default=0); r[k] = 0 if i == 0 else s if s > T[i - 1][1] else t
+    return r
+
+
 def awasan(akar): return json.loads(P.baca(os.path.join(akar, "hasil/awas.json")))
 
 
@@ -69,7 +77,7 @@ def lembar(akar, stills):
     """Tulis cocok.md. Kembalikan yang diminta naskah tapi tidak ditemukan mesin."""
     baris = P.tabel_naskah(akar)
     if not baris: return []
-    g = P.garis_waktu(akar); T = sorted(g["T"].items(), key=lambda x: x[1]); mulai = {k: 0 if i == 0 else t for i, (k, t) in enumerate(T)}; habis = {k: T[i + 1][1] if i + 1 < len(T) else g["END"] for i, (k, _) in enumerate(T)}
+    g = P.garis_waktu(akar); T = sorted(g["T"].items(), key=lambda x: x[1]); mulai = mulai_baris(T, g["SHOTS"]); habis = {k: mulai[T[i + 1][0]] if i + 1 < len(T) else g["END"] for i, (k, _) in enumerate(T)}
     a = awasan(akar); beda, isi = [], []
     for r in baris:
         ks = [k for k in r["baris"] if k in mulai]; nama = ", ".join(ks) or r.get("shot") or "?"

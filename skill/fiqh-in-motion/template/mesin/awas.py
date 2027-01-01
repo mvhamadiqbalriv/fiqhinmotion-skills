@@ -125,6 +125,12 @@ def awasi():
         if sampai: MOMEN.append((round(k - .03 if apa == "ambil" else k + .15, 2), siapa, apa))
         i = min(range(len(ts)), key=lambda i: abs(ts[i] - k + .05))
         if apa == "ambil" and sampai and n in ADA[i][1] and n not in TERLIHAT[i][1]: hasil.append(f"detik {k:.1f}: {siapa} mengambil {n} di luar gambar (shot {shot_di(k)}); pindahkan ke shot dua..., atau rendahkan dan lebarkan KAMERA shot itu")
+    sisa = lambda w: w[2] if w and isinstance(w[0], str) and len(w) > 2 else 1
+    for x, siapa, apa in MOMEN:
+        if apa != "makan": continue
+        for n, d in LETAK.items():                            # digigit tapi tetap utuh
+            w = [(SH[s] + a, v) for s, a, v in d]; kini = [v for t, v in w if t <= x + .01]
+            if kini and kini[-1] and kini[-1][0] == siapa and not any(x - .3 < t < x + 1.5 and (v is None or sisa(v) < sisa(kini[-1])) for t, v in w): hasil.append(f'detik {x:.1f}: {siapa} menggigit {n}, tapi bendanya tetap utuh; tulis di LETAK ("{siapa}", "{kini[-1][1]}", .6) saat di mulut, atau None kalau habis')
     for n, d in LETAK.items() if PUNYA_LETAK else ():
         habis = None
         for s, a, w in d:

@@ -106,6 +106,10 @@ class Cocok(Dasar):
         C.lembar(self.e, [1.0]); self.assertIsNone(C.periksa(self.e)[0])                                    # gambar sama: isian tidak hilang
         (self.e / "adegan.py").write_text(P.baca(self.e / "adegan.py") + "# ubah\n", encoding="utf-8"); self.assertIn("belum dibuat", C.periksa(self.e)[0])
 
+    def test_mulai_shot(self):
+        shots = [("dua1", 0, 0), ("rafi1", 2.0, .2), ("dua2", 5.0, .2)]
+        self.assertEqual(C.mulai_baris([("d1", .2), ("r1", 2.6), ("d2", 3.5), ("n3", 5.5)], shots), {"d1": 0, "r1": 2.0, "d2": 3.5, "n3": 5.0})
+
     def test_momen(self):
         self.assertEqual(C.momen(self.e, [9.0]), ["0.50"]); self.assertEqual(C.momen(self.e, [.6]), [])
 

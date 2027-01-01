@@ -43,7 +43,7 @@ MULUT = BADAN((.02, 1.16, 4.92), (-.85, -.25, .32), (.1, -.15, .95))            
 
 
 def suap(mulai, tangan="R", lama=1.0):
-    """Tangan dari dada ke mulut lalu turun. Bendanya ditulis di LETAK: di tangan sebelum mulai, lalu None di mulai + 0,75."""
+    """Tangan dari dada ke mulut lalu turun. Bendanya ditulis di LETAK: di tangan sebelum mulai, lalu di mulai + 0,75: None kalau habis, atau (tokoh, tangan, .6) kalau baru digigit."""
     return ubah(mulai, .5, **{tangan: MULUT, "nod": 8}) + ubah(mulai + lama, .5, **{tangan: "rest", "nod": 2})
 
 
@@ -204,7 +204,7 @@ def sikap(nm, t):
 
 def tempat(di):
     if not isinstance(di[0], str): return M.Translation(di[:3]) @ RZ(di[3] if len(di) > 3 else 0).to_4x4()
-    kaki = di[1].startswith("kaki"); return bpy.data.objects[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ M.Translation((0, 0, 0) if kaki else GRIP)
+    kaki = di[1].startswith("kaki"); return bpy.data.objects[f"{di[0]}_{'foot' if kaki else 'hand'}{di[1][-1]}"].matrix_world @ M.Translation((0, 0, 0) if kaki else GRIP) @ M.Diagonal((di[2] if len(di) > 2 else 1, 1, 1, 1))
 
 
 def dipegang(t):
@@ -224,7 +224,7 @@ def jatuh(l, m):
 
 
 def taruh(t):
-    """Benda di LETAK: {nama: [(shot, detik sejak shot, tempat)]}; tempat = (x, y, z) | (x, y, z, putar) | ("dika", "R") | ("dika", "kakiR") | None."""
+    """Benda di LETAK: {nama: [(shot, detik sejak shot, tempat)]}; tempat = (x, y, z) | (x, y, z, putar) | ("dika", "R") | ("dika", "R", .6) setelah digigit, tinggal 60% | ("dika", "kakiR") | None."""
     ob = bpy.data.objects; awal = shot(t)[1]
     for n, d in _["LETAK"].items():
         di = dari = None; kapan = 0
