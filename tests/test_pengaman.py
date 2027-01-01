@@ -13,6 +13,7 @@ TEMPLATE = AKAR / "skill/fiqh-in-motion/template"
 sys.path.insert(0, str(TEMPLATE / "mesin"))
 import cocok as C
 import periksa as P
+import teks
 
 
 class Dasar(unittest.TestCase):
@@ -53,6 +54,12 @@ class Isi(Dasar):
     def test_suara(self): self.ubah("lines.json", lambda q: q["voices"]["d"].update(id="SALAH")); self.gagal("suara Dika")
     def test_dialog(self): self.ubah("lines.json", lambda q: q["lines"].update(d2="Kan gede-gede.")); self.gagal("kata d2 beda")
     def test_waktu_mundur(self): self.ubah("suara/waktu.json", lambda q: q["d1"]["words"][1].__setitem__(1, 0)); self.gagal("tidak berurutan")
+
+    def test_bagi_baris(self):
+        """Subtitle: tidak ada satu kata pendek yang tertinggal di baris terakhir."""
+        bagi = lambda q, batas: [" ".join(q.split()[j] for j in b) for b in teks.bagi_baris(q.split(), len, batas)]
+        self.assertEqual(bagi("Dia juga pengin Rafi ngerasain hal yang sama.", 41), ["Dia juga pengin Rafi", "ngerasain hal yang sama."]); self.assertEqual(bagi("Muat satu baris.", 20), ["Muat satu baris."])
+        self.assertEqual(bagi("satu sangatpanjangsekali", 10), ["satu", "sangatpanjangsekali"])
 
     def test_terbilang(self):
         for n, t in ((855, "delapan ratus lima puluh lima"), (1146, "seribu seratus empat puluh enam"), (2012, "dua ribu dua belas"), (110, "seratus sepuluh")): self.assertEqual(P.terbilang(n), t)
