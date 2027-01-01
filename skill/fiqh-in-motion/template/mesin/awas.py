@@ -69,8 +69,9 @@ def awasi():
     def tepi_kosong():
         """Bagian gambar yang tidak berisi apa pun: sinar dari kamera tidak mengenai latar."""
         sc = bpy.context.scene; c = sc.camera; dg = bpy.context.evaluated_depsgraph_get(); k = c.data.view_frame(scene=sc); m = c.matrix_world; x0, x1 = min(v.x for v in k), max(v.x for v in k); y0, y1 = min(v.y for v in k), max(v.y for v in k); n = 0
-        for i in range(7):
-            for j in range(11): n += not sc.ray_cast(dg, m.translation, (m.to_3x3() @ Vector((x0 + (x1 - x0) * (.02 + .16 * i), y0 + (y1 - y0) * (.02 + .096 * j), k[0].z))).normalized())[0]
+        def kena(u, v): return sc.ray_cast(dg, m.translation, (m.to_3x3() @ Vector((x0 + (x1 - x0) * u, y0 + (y1 - y0) * v, k[0].z))).normalized())[0]
+        for i in range(7):                                    # celah tipis (nat ubin, sela papan) bukan tepi latar: di sekelilingnya masih ada yang kena
+            for j in range(11): u, v = .02 + .16 * i, .02 + .096 * j; n += not any(kena(u + a, v + b) for a, b in ((0, 0), (.015, 0), (-.015, 0), (0, .01), (0, -.01)))
         return n / 77
     ts = [round(i * LANGKAH, 3) for i in range(int(T.END / LANGKAH))]; semua = []
     for t in ts:
@@ -106,7 +107,8 @@ def awasi():
     # benda yang pernah pindah atau hilang
     ikut = [o for o in benda if len({p[o.name][1] for p in semua}) > 1 or max((p[o.name][0] - semua[0][o.name][0]).length for p in semua) > .05]
     dekat = lambda p, n: next((k for k, g in p["@"].items() if (p[n][0] - g).length < .75), None); lompat = {}; ganti = {}
-    for (t0, p), (t1, r) in zip(zip(ts, semua), zip(ts[1:], semua[1:])):
+    tampak = [(t, p) for t, p, q in zip(ts, semua, jejak["dika"]) if not q[1] and q[2] not in ("buku", "nomor", "rasul", "hadis")]      # sisipan hadis dilewati: yang dibandingkan gambar sebelum dan sesudahnya
+    for (t0, p), (t1, r) in zip(tampak, tampak[1:]):
         for o in ikut:
             n = o.name; nama = akar(o).name; (x, lihat), (y, lihat1) = p[n], r[n]; sama = shot_di(t0) == shot_di(t1)
             if not sama:

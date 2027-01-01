@@ -130,6 +130,12 @@ class Cocok(Dasar):
         self.assertIn("catatan 1; catatan 2", self.isi("tidak, cuma Dika yang makan", "ya, pisang di tangan Dika")[0]); (self.e / C.BERKAS).unlink(); C.lembar(self.e, [1.0])
         tahan, tahu = self.isi("tidak, cuma Dika yang makan", "ya, pisang di tangan Dika", "tidak, semua kue tampak sama", "ya, langitnya jingga"); self.assertIsNone(tahan); self.assertIn("catatan 1: tidak, semua kue tampak sama", tahu)
 
+    def test_lembar_lama(self):
+        """Lembar dari kode lama, tanpa baris catatan: ditahan, lalu dilengkapi tanpa menghapus isian."""
+        f = self.e / "naskah.md"; f.write_text(P.baca(f) + "\n## Catatan adegan\n- Balkon sore.\n", encoding="utf-8"); C.lembar(self.e, [1.0]); self.isi("tidak, cuma Dika yang makan", "ya, pisang di tangan Dika", "ya, langitnya jingga")
+        q = self.e / C.BERKAS; q.write_text("".join(b for b in P.baca(q).splitlines(True) if not b.startswith("| catatan")), encoding="utf-8"); self.assertIn("Balkon sore.", C.periksa(self.e)[0])
+        C.lembar(self.e, [1.0]); self.assertIn("belum diisi untuk baris: catatan 1", C.periksa(self.e)[0]); self.assertIn("| tidak, cuma Dika yang makan |", P.baca(q))
+
     def test_menjatuhkan(self):
         (self.e / "adegan.py").write_text(P.baca(self.e / "adegan.py") + "# panggung\n", encoding="utf-8")
         for teks, ada in (("Dika menjatuhkan pisang", True), ("Pisang terlepas dari tangan Dika", False)):
